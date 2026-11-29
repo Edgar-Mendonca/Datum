@@ -49,7 +49,7 @@ async function get(url: string, kind: "text" | "json" | "bytes" = "text"): Promi
 
 // Public text never names other products (FAMILY.md, "How we talk about Datum"). Lines in an app's
 // CHANGELOG or site.json that do are left out of the site and listed in the build log for rewording.
-export const NAMES = /\b(MS Project|Microsoft Project|MSP|Primavera|P6|GraphPad|Prism|OriginPro|Origin(?=[- ](power|style|like|look))|Granta|Ansys)\b/i;
+export const NAMES = /\b(MS Project|Microsoft Project|MSP|Primavera|P6|GraphPad|Prism|OriginPro|Origin(?=[- ](power|style|like|look))|Granta|Ansys|SolidCraft|FieldCraft|solidcore|tangency[- ]?labs)\b/i;
 export const flagged: string[] = [];
 const plain = (text: string, where: string) => {
   if (!NAMES.test(text)) return true;

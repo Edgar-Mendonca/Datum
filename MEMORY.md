@@ -22,7 +22,7 @@
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
 | Datum Calc | `Edgar-Mendonca/Datum-Calc` | Amber `#A8650F` | 0.1.11 | ✅ | **Yes** |
-| Datum Mesh | `Edgar-Mendonca/Datum-Mesh` | Petrol `#0F6E8C` (crimson before 0.10.0) | 0.9.1 | ✅ | Not yet |
+| Datum Mesh | `Edgar-Mendonca/Datum-Mesh` | Petrol `#0F6E8C` (crimson before 0.10.0) | 0.10.15 | ✅ | Not yet |
 | Datum Schema | `Edgar-Mendonca/Datum-Schema` | Magenta `#9C1F84` | 0.5.0 | ✅ | Not yet |
 | Datum Layout | `Edgar-Mendonca/Datum-Layout` | Steel `#3A5A78` | 0.1.4 (2026-11-03) | ✅ | Not yet |
 | Datum Flow | `Edgar-Mendonca/Datum-Flow` | Cobalt `#2F45B5` | 0.1.1 (2026-11-12) | ✅ | Not yet |
@@ -137,6 +137,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 | 2026-11-13 (s48) | **Every 0.x app is "Alpha"** on the site (was Beta from 0.2); Stable from 1.0; apps.json `status` overrides (the hub decides before an app's site.json). **Stats as badges** (`site/src/components/Stats.astro`): stars amber, forks the app accent, downloads green, releases blue, issues closed teal; icon square, bold number, mono label; each links to its GitHub page; on hover the badge lifts and its icon moves (star turns and sparkles, fork and tag swing, arrow drops, tick draws); none with reduced motion | The user: all apps are still alpha; the plain text stats looked boring. |
 | 2026-11-16 (s49) | **04 In use redesigned.** Figures get an icon, a colour bar, "+N in the last 7 days" and a sparkline (from `stats/history.json`, each app carried forward and never lower than the day before, since a failed read can make a day dip); a new **downloads-over-time** area chart (all apps, from zero, labels in HTML so they stay readable on phones, CSS hover tooltips); **downloads by app** with icons and shares; the stacked releases chart (ten colours piled up) became a **release activity grid** (rows = apps, cells = days or weeks, four shades, totals at the end). Lines wipe in and bars grow as the section scrolls into view; nothing moves with reduced motion. No new client JavaScript | The user found the section dull; a 10-colour stacked bar is hard to read. |
 | 2026-11-27 (s50) | **The site's numbers cover every Datum repository and every release.** Family totals add the hub repository (its stars, forks and closed issues) and Datum Home (its releases and installer downloads, also a row in "downloads by app"); the history and sparklines include them too. Releases are read **page by page** in the site (`releasesOf`) and in `stats/snapshot.mjs` (GitHub returns at most 100 per page; Plan has more than 100, so its older releases and their downloads were missing). The In use bar says when the numbers were read ("read 27 Nov, 05:43 UTC") instead of "updated every hour", and the stats workflow now triggers a site rebuild, as GitHub skips many hourly scheduled runs | The user counted more stars by hand than the site showed (the hub's 6 were left out). |
+| 2026-11-29 (s51) | **Outside project names stay out of the hub's public text.** Datum Mesh 0.10.15 renamed its geometry engine (`app/` is now `geometry/`); the engine's original project names appear only in Mesh's (and Datum Flow's) licence and notice files. In the hub they are written as "an open-source geometry engine": `brain/brain.mjs` replaces them in every node before writing `graph.json`, and the site's `NAMES` filter drops any line that still carries them | The user asked for the names to be removed from the hub as Mesh and Flow did in their own repos. |
 
 ## 4. Roadmap (hub)
 
@@ -317,6 +318,11 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 
 ### 2026-11-05: Session 44 (from Datum Plan's chat: 0.5.25, full-spreadsheet Sheets and an overnight bug hunt)
 - Plan 0.5.25: Sheets gain right-click menus, Format Cells, notes, filters, drop-down lists, remove duplicates, find all and go to (GridCraft's checklist as reference); Sheet Tools always on the ribbon as one Format tab; task basics on Home and Schedule. Four parallel audits (sheet calculations, dashboards/reports, Gantt/scheduling/file exchange, spreadsheet parity) fixed 51 bugs, each with a test. Brain regenerated.
+
+### 2026-11-29: Session 51 (geometry engine names out of the hub)
+- Datum Mesh 0.10.15 renamed its geometry engine (`app/` → `geometry/`); Datum Flow did the same. The hub's own text (MEMORY, status reports, briefs, site sources) had none of the old names; only `brain/graph.json` did (7 places, gathered from the apps' files before they changed). Regenerated: none left. Added a guard in `brain/brain.mjs` (replaced by "an open-source geometry engine") and the names to the site's `NAMES` filter, so they cannot come back from an app's files.
+- Mesh's roadmap (from its own site.json): 0.10.15 "our own name throughout"; the geometry tools are now 0.10.16.
+- Checked: brain regenerated (2844 nodes), site build, no matches in `site/dist`.
 
 ### 2026-11-27: Session 50 (site numbers check)
 - User: the site's stars were lower than a manual count. Found from the Pages build log and the stats history: (1) the hub repository's stars (6) and Datum Home's downloads and releases were not in the family totals; (2) releases were fetched as one page of 100, so Plan (about 124 releases) lost its oldest releases and their downloads, in the site and in the daily snapshot; (3) "updated every hour" was not true (scheduled runs were hours apart).

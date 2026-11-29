@@ -193,6 +193,10 @@ async function defaultGet(url) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const g = await buildBrain();
   const out = fileURLToPath(new URL("graph.json", import.meta.url));
+  // Names of outside projects that must not appear in the hub's public text (Datum Mesh's geometry engine is credited only in
+  // Mesh's own licence and notice files): any that still come in from an app's files are replaced with a plain description.
+  const OUTSIDE = /\b(SolidCraft|FieldCraft|solidcore|tangency[- ]?labs)(?:'s)?\b/gi;
+  for (const n of g.nodes) for (const k of Object.keys(n)) if (typeof n[k] === "string") n[k] = n[k].replace(OUTSIDE, "an open-source geometry engine");
   writeFileSync(out, `${JSON.stringify(g, null, 1)}\n`);
   const count = Object.keys(TYPES).map(t => `${g.nodes.filter(n => n.type === t).length} ${t}`).join(", ");
   console.log(`brain/graph.json: ${g.nodes.length} nodes (${count}), ${g.edges.length} edges`);
