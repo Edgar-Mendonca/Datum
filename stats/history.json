@@ -2280,6 +2280,88 @@
      "releases": 9
     }
    }
+  },
+  {
+   "date": "2026-12-02",
+   "apps": {
+    "plan": {
+     "stars": 12,
+     "forks": 2,
+     "openIssues": 1,
+     "downloads": 568,
+     "releases": 126
+    },
+    "plot": {
+     "stars": 9,
+     "forks": 1,
+     "openIssues": 3,
+     "downloads": 370,
+     "releases": 92
+    },
+    "atlas": {
+     "stars": 1,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 199,
+     "releases": 31
+    },
+    "sim": {
+     "stars": 4,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 89,
+     "releases": 44
+    },
+    "calc": {
+     "stars": 5,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 158,
+     "releases": 27
+    },
+    "mesh": {
+     "stars": 2,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 188,
+     "releases": 70
+    },
+    "pipe": {
+     "stars": 1,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 134,
+     "releases": 59
+    },
+    "schema": {
+     "stars": 2,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 185,
+     "releases": 64
+    },
+    "layout": {
+     "stars": 1,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 95,
+     "releases": 34
+    },
+    "flow": {
+     "stars": 0,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 40,
+     "releases": 10
+    },
+    "home": {
+     "stars": 8,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 69,
+     "releases": 9
+    }
+   }
   }
  ]
 }
