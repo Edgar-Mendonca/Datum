@@ -322,6 +322,9 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 ### 2026-11-05: Session 44 (from Datum Plan's chat: 0.5.25, full-spreadsheet Sheets and an overnight bug hunt)
 - Plan 0.5.25: Sheets gain right-click menus, Format Cells, notes, filters, drop-down lists, remove duplicates, find all and go to (GridCraft's checklist as reference); Sheet Tools always on the ribbon as one Format tab; task basics on Home and Schedule. Four parallel audits (sheet calculations, dashboards/reports, Gantt/scheduling/file exchange, spreadsheet parity) fixed 51 bugs, each with a test. Brain regenerated.
 
+### 2026-12-03: Session 52 (status report)
+- Wrote `status/2026-12-03.md` from shallow clones of all ten app repos and the stats history: versions, code size, tests, releases, downloads, progress, gaps and priorities. Main findings: the apps in use (Plan, Plot, Calc) still lead; validation reports for Plot and Calc and Pipe's comparison with real projects remain open from 2026-11-01; Schema's plant package (0.12) is what makes the Schema → Layout → Pipe chain real; Atlas has been quiet since 2026-11-19; the real-PC test week has not happened.
+
 ### 2026-11-29: Session 51 (geometry engine names out of the hub)
 - Datum Mesh 0.10.15 renamed its geometry engine (`app/` → `geometry/`); Datum Flow did the same. The hub's own text (MEMORY, status reports, briefs, site sources) had none of the old names; only `brain/graph.json` did (7 places, gathered from the apps' files before they changed). Regenerated: none left. Added a guard in `brain/brain.mjs` (replaced by "an open-source geometry engine") and the names to the site's `NAMES` filter, so they cannot come back from an app's files.
 - Mesh's roadmap (from its own site.json): 0.10.15 "our own name throughout"; the geometry tools are now 0.10.16.

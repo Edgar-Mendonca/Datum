@@ -22,6 +22,14 @@ async function allReleases(repo) {
   return all;
 }
 
+function perRelease(list) {
+  const dl = list.map(r => ({ tag: r.tag_name, date: String(r.published_at).slice(0, 10), n: r.assets.filter(installer).reduce((m, a) => m + a.download_count, 0) }));
+  if (!dl.length) return {};
+  const byDate = [...dl].sort((a, b) => a.date.localeCompare(b.date));
+  const peak = dl.reduce((p, r) => (r.n > p.n ? r : p));
+  return { first: byDate[0].n, newest: byDate[byDate.length - 1].n, peak: peak.n, peakTag: peak.tag };
+}
+
 async function numbers(repo, tagPrefix) {
   const [info, rels] = await Promise.all([get(`https://api.github.com/repos/${repo}`), allReleases(repo)]);
   const list = rels.filter(r => !r.draft && !r.prerelease && (tagPrefix ? r.tag_name.startsWith(tagPrefix) : true));
@@ -29,6 +37,9 @@ async function numbers(repo, tagPrefix) {
     stars: info.stargazers_count, forks: info.forks_count, openIssues: info.open_issues_count,
     downloads: list.reduce((n, r) => n + r.assets.filter(installer).reduce((m, a) => m + a.download_count, 0), 0),
     releases: list.length,
+    // Downloads are not people: updates and re-downloads count again. These help estimate real installs:
+    // the first release (before any update existed), the newest one, and the busiest single release.
+    ...perRelease(list),
   };
 }
 
