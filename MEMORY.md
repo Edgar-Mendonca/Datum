@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.8 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.9 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -273,6 +273,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.6 (2026-11-28, quality of life 2): editing a wrapped cell fixed (the box covers and wraps the cell, as the Sheets fix did), rows dragged into place by their ID, Undo and Redo lists by name, Replace in the task sheet (Ctrl+H), a choice of bar label (task name, resources, dates, %), dialogs that remember their choices. Parity with the desktop scheduler moves to 0.11.7.
 - Plan 0.11.7 (2026-12-03): critical chain — safe and focused durations, the chain over links and people, project and feeding buffers, buffer status with a fever chart, finish odds from focused to safe; chosen after a comparison with two new open-source schedulers that had it. Next proposed: Mac/Linux builds; parity with the desktop scheduler is 0.11.8.
 - Plan 0.11.8 (2026-12-03): critical chain II — a buffer for every chain end (phase buffers for phases held by dates), milestone buffers before phase gates, feeding chains started as late as their buffers allow, resource alerts, buffers sized by a share of the chain or from the risk analysis, a smallest buffer, warnings for unprotected ends and overlapping phases, buffer columns, and Project XML that keeps it all; after reviewing a critical chain request on another open-source planner. Parity with the desktop scheduler moves to 0.11.9.
+- Plan 0.11.9 (2026-12-03): a cleaner timeline strip (date scale above a framed band, names inside bars, milestone names without overlaps, a TODAY flag, start and finish columns set off by lines), the timeline, formula bar and task sheet set apart, and the project summary row renamed in place; from the user's screenshots. Parity moves to 0.11.10.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
 - Issues found in Datum Plot's testing were checked against Plan; the ones that apply became three releases.
