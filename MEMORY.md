@@ -23,7 +23,7 @@
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
 | Datum Calc | `Edgar-Mendonca/Datum-Calc` | Amber `#A8650F` | 0.1.11 | ✅ | **Yes** |
 | Datum Mesh | `Edgar-Mendonca/Datum-Mesh` | Petrol `#0F6E8C` (crimson before 0.10.0) | 0.10.15 | ✅ | Not yet |
-| Datum Schema | `Edgar-Mendonca/Datum-Schema` | Magenta `#9C1F84` | 0.5.0 | ✅ | Not yet |
+| Datum Schema | `Edgar-Mendonca/Datum-Schema` | Magenta `#9C1F84` | 0.11.17 | ✅ | **Being tested by the user on real drawing sets** (from 2026-12; old PDF and DXF P&IDs converted, fixes from real drawings in 0.11.13–0.11.17) |
 | Datum Layout | `Edgar-Mendonca/Datum-Layout` | Steel `#3A5A78` | 0.1.4 (2026-11-03) | ✅ | Not yet |
 | Datum Flow | `Edgar-Mendonca/Datum-Flow` | Cobalt `#2F45B5` | 0.1.1 (2026-11-12) | ✅ | Not yet |
 | Datum Pipe | `Edgar-Mendonca/Datum-Pipe` | Moss `#4D7C0F` | 0.3.0 | ✅ | Not yet |
@@ -324,6 +324,9 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 
 ### 2026-11-05: Session 44 (from Datum Plan's chat: 0.5.25, full-spreadsheet Sheets and an overnight bug hunt)
 - Plan 0.5.25: Sheets gain right-click menus, Format Cells, notes, filters, drop-down lists, remove duplicates, find all and go to (GridCraft's checklist as reference); Sheet Tools always on the ribbon as one Format tab; task basics on Home and Schedule. Four parallel audits (sheet calculations, dashboards/reports, Gantt/scheduling/file exchange, spreadsheet parity) fixed 51 bugs, each with a test. Brain regenerated.
+
+### 2026-12-05: Session 53 (ranking; Schema on real data)
+- Ranked the apps for the user. Correction from the user: **Datum Schema is being tested on real data and real drawings** (the 2026-12-03 report said it had not been tried on real projects). Schema 0.11.13–0.11.17 (3–5 Dec) are fixes and features from a real drawing set: old PDF P&IDs converted whole (as drawing, picture or both), symbols drawn as loose lines recognised, pipes made only on evidence, drafting tools, more valves and actuators. 34,400 lines of Rust, 227 tests. Ranked third, after Plan and Plot. Apps table updated.
 
 ### 2026-12-03: Session 52 (status report)
 - Wrote `status/2026-12-03.md` from shallow clones of all ten app repos and the stats history: versions, code size, tests, releases, downloads, progress, gaps and priorities. Main findings: the apps in use (Plan, Plot, Calc) still lead; validation reports for Plot and Calc and Pipe's comparison with real projects remain open from 2026-11-01; Schema's plant package (0.12) is what makes the Schema → Layout → Pipe chain real; Atlas has been quiet since 2026-11-19; the real-PC test week has not happened.

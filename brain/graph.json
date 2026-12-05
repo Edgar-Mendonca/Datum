@@ -1109,13 +1109,22 @@
    "id": "hub-session-20",
    "type": "session",
    "app": "hub",
+   "label": "Session 53 (ranking; Schema on real data)",
+   "date": "2026-12-05",
+   "text": "· Ranked the apps for the user. Correction from the user: Datum Schema is being tested on real data and real drawings (the 2026-12-03 report said it had not been tried on real projects). Schema 0.11.13–0.11.17 (3–5 Dec) are fixes and features from a real drawing set: old PDF P&IDs converted whole (as drawing, picture or both), symbols drawn as loose lines recognised, pipes made only on evidence, drafting tools, more valves and actuators. 34,400 lines of Rust, 227 tests. Ranked third, after Plan and Plot. Apps table updated.",
+   "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
+  },
+  {
+   "id": "hub-session-21",
+   "type": "session",
+   "app": "hub",
    "label": "Session 52 (status report)",
    "date": "2026-12-03",
    "text": "· Wrote status/2026-12-03.md from shallow clones of all ten app repos and the stats history: versions, code size, tests, releases, downloads, progress, gaps and priorities. Main findings: the apps in use (Plan, Plot, Calc) still lead; validation reports for Plot and Calc and Pipe's comparison with real projects remain open from 2026-11-01; Schema's plant package (0.12) is what makes the Schema → Layout → Pipe chain real; Atlas has been quiet since 2026-11-19; the real-PC test week has not happened.",
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-21",
+   "id": "hub-session-22",
    "type": "session",
    "app": "hub",
    "label": "Session 51 (geometry engine names out of the…",
@@ -1124,7 +1133,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-22",
+   "id": "hub-session-23",
    "type": "session",
    "app": "hub",
    "label": "Session 50 (site numbers check)",
@@ -1133,7 +1142,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-23",
+   "id": "hub-session-24",
    "type": "session",
    "app": "hub",
    "label": "Session 49 (the In use section, redesigned)",
@@ -1142,7 +1151,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-24",
+   "id": "hub-session-25",
    "type": "session",
    "app": "hub",
    "label": "Session 48 (Alpha everywhere; stats badges)",
@@ -1151,7 +1160,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-25",
+   "id": "hub-session-26",
    "type": "session",
    "app": "hub",
    "label": "Session 47 (Datum Flow joins the site and…",
@@ -1160,7 +1169,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-26",
+   "id": "hub-session-27",
    "type": "session",
    "app": "hub",
    "label": "Session 46 (Datum Flow planned; the build…",
@@ -1169,7 +1178,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-27",
+   "id": "hub-session-28",
    "type": "session",
    "app": "hub",
    "label": "Session 45 (Datum Home 0.1.7: retries when…",
@@ -1178,7 +1187,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-28",
+   "id": "hub-session-29",
    "type": "session",
    "app": "hub",
    "label": "Session 44 (virus-scanner false positives)",
@@ -1187,7 +1196,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-29",
+   "id": "hub-session-30",
    "type": "session",
    "app": "hub",
    "label": "Session 43 (brag-slim skill; an intro video)",
@@ -1196,7 +1205,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-30",
+   "id": "hub-session-31",
    "type": "session",
    "app": "hub",
    "label": "Session 43 (from Datum Plan's chat: 0.5.24…",
@@ -1205,7 +1214,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-31",
+   "id": "hub-session-32",
    "type": "session",
    "app": "hub",
    "label": "Session 42 (from Datum Plan's chat: 0.5.23…",
@@ -1214,7 +1223,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-32",
+   "id": "hub-session-33",
    "type": "session",
    "app": "hub",
    "label": "Session 41 (from Datum Plan's chat: 0.5.22…",
@@ -1223,7 +1232,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-33",
+   "id": "hub-session-34",
    "type": "session",
    "app": "hub",
    "label": "Session 40 (from Datum Plan's chat: 0.5.21…",
@@ -1232,7 +1241,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-34",
+   "id": "hub-session-35",
    "type": "session",
    "app": "hub",
    "label": "Session 39 (from Datum Plan's chat: 0.5.20…",
@@ -1241,7 +1250,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-35",
+   "id": "hub-session-36",
    "type": "session",
    "app": "hub",
    "label": "Session 38 (from Datum Plan's chat: 0.5.19…",
@@ -1250,7 +1259,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-36",
+   "id": "hub-session-37",
    "type": "session",
    "app": "hub",
    "label": "Session 37 (from Datum Plan's chat: 0.5.18…",
@@ -1259,7 +1268,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-37",
+   "id": "hub-session-38",
    "type": "session",
    "app": "hub",
    "label": "Session 36 (from Datum Plan's chat: 0.5.17…",
@@ -1268,7 +1277,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-38",
+   "id": "hub-session-39",
    "type": "session",
    "app": "hub",
    "label": "Session 35 (from Datum Plan's chat: public…",
@@ -1277,7 +1286,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-39",
+   "id": "hub-session-40",
    "type": "session",
    "app": "hub",
    "label": "Session 34, continued (Plan §13 cleanup)",
@@ -1286,7 +1295,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-40",
+   "id": "hub-session-41",
    "type": "session",
    "app": "hub",
    "label": "Session 35 (from Datum Plan's chat: 0.5.16…",
@@ -1295,7 +1304,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-41",
+   "id": "hub-session-42",
    "type": "session",
    "app": "hub",
    "label": "Session 34, continued (Plot dates brief)",
@@ -1304,7 +1313,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-42",
+   "id": "hub-session-43",
    "type": "session",
    "app": "hub",
    "label": "Session 34 (from Datum Plan's chat: 0.5.15…",
@@ -1313,7 +1322,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-43",
+   "id": "hub-session-44",
    "type": "session",
    "app": "hub",
    "label": "Session 33 (from Datum Plan's chat: 0.5.14…",
@@ -1322,7 +1331,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-44",
+   "id": "hub-session-45",
    "type": "session",
    "app": "hub",
    "label": "Session 32 (from Datum Plan's chat: 0.5.13…",
@@ -1331,7 +1340,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-45",
+   "id": "hub-session-46",
    "type": "session",
    "app": "hub",
    "label": "Session 31 (from Datum Plan's chat: 0.5.12…",
@@ -1340,7 +1349,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-46",
+   "id": "hub-session-47",
    "type": "session",
    "app": "hub",
    "label": "Session 30 (from Datum Plan's chat: 0.5.11…",
@@ -1349,7 +1358,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-47",
+   "id": "hub-session-48",
    "type": "session",
    "app": "hub",
    "label": "Session 29 (from Datum Plan's chat: 0.5.10…",
@@ -1358,7 +1367,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-48",
+   "id": "hub-session-49",
    "type": "session",
    "app": "hub",
    "label": "Session 28 (from Datum Plan's chat: 0.5.7…",
@@ -1367,7 +1376,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-49",
+   "id": "hub-session-50",
    "type": "session",
    "app": "hub",
    "label": "Session 27 (from Datum Plan's chat: 0.5.4 and…",
@@ -1376,7 +1385,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-50",
+   "id": "hub-session-51",
    "type": "session",
    "app": "hub",
    "label": "Session 26 (from Datum Plan's chat: 0.5.0…",
@@ -1385,7 +1394,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-51",
+   "id": "hub-session-52",
    "type": "session",
    "app": "hub",
    "label": "Session 25 (from Datum Plan's chat: 0.4.4, the…",
@@ -1394,7 +1403,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-52",
+   "id": "hub-session-53",
    "type": "session",
    "app": "hub",
    "label": "Session 32 (Datum Layout joins; transparent…",
@@ -1403,7 +1412,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-53",
+   "id": "hub-session-54",
    "type": "session",
    "app": "hub",
    "label": "Session 31 (Datum Layout brief)",
@@ -1412,7 +1421,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-54",
+   "id": "hub-session-55",
    "type": "session",
    "app": "hub",
    "label": "Session 28 (stats on the website)",
@@ -1421,7 +1430,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-55",
+   "id": "hub-session-56",
    "type": "session",
    "app": "hub",
    "label": "Session 26 (pre-exhibition check)",
@@ -1430,7 +1439,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-56",
+   "id": "hub-session-57",
    "type": "session",
    "app": "hub",
    "label": "Session 25 (status review of all eight apps)",
@@ -1439,7 +1448,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-57",
+   "id": "hub-session-58",
    "type": "session",
    "app": "hub",
    "label": "Session 24 (Datum Schema joins the family…",
@@ -1448,7 +1457,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-58",
+   "id": "hub-session-59",
    "type": "session",
    "app": "hub",
    "label": "Session 23 (Schema's direction: enterprise…",
@@ -1457,7 +1466,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-59",
+   "id": "hub-session-60",
    "type": "session",
    "app": "hub",
    "label": "Session 22 (Datum Schema brief)",
@@ -1466,7 +1475,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-60",
+   "id": "hub-session-61",
    "type": "session",
    "app": "hub",
    "label": "Session 21 (publisher \"Datum\")",
@@ -1475,7 +1484,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-61",
+   "id": "hub-session-62",
    "type": "session",
    "app": "hub",
    "label": "Session 20 (Datum Home: no more rate-limit…",
@@ -1484,7 +1493,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-62",
+   "id": "hub-session-63",
    "type": "session",
    "app": "hub",
    "label": "Session 19 (brainstorm: the brain, AI and…",
@@ -1493,7 +1502,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-63",
+   "id": "hub-session-64",
    "type": "session",
    "app": "hub",
    "label": "Session 18 (Datum Pipe joins the family)",
@@ -1502,7 +1511,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-64",
+   "id": "hub-session-65",
    "type": "session",
    "app": "hub",
    "label": "Session 16 (Datum Pipe brief)",
@@ -1511,7 +1520,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-65",
+   "id": "hub-session-66",
    "type": "session",
    "app": "hub",
    "label": "Session 14 (from Datum Plan's chat: 0.4.0…",
@@ -1520,7 +1529,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-66",
+   "id": "hub-session-67",
    "type": "session",
    "app": "hub",
    "label": "Session 14 (Calc and Mesh join the family)",
@@ -1529,7 +1538,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-67",
+   "id": "hub-session-68",
    "type": "session",
    "app": "hub",
    "label": "Session 13 (from Datum Plan's chat: 0.3.12…",
@@ -1538,7 +1547,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-68",
+   "id": "hub-session-69",
    "type": "session",
    "app": "hub",
    "label": "Session 9 (from Datum Plan's chat: the…",
@@ -1547,7 +1556,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-69",
+   "id": "hub-session-70",
    "type": "session",
    "app": "hub",
    "label": "Session 13 (brainstorm: Calc and Mesh for the…",
@@ -1556,7 +1565,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-70",
+   "id": "hub-session-71",
    "type": "session",
    "app": "hub",
    "label": "Session 12 (Datum Home)",
@@ -1565,7 +1574,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-71",
+   "id": "hub-session-72",
    "type": "session",
    "app": "hub",
    "label": "Session 11 (app pages, simpler hero, README)",
@@ -1574,7 +1583,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-72",
+   "id": "hub-session-73",
    "type": "session",
    "app": "hub",
    "label": "Session 10 (Datum Sim joins the family)",
@@ -1583,7 +1592,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-73",
+   "id": "hub-session-74",
    "type": "session",
    "app": "hub",
    "label": "Session 9 (Datum Sim and Datum Field)",
@@ -1592,7 +1601,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-74",
+   "id": "hub-session-75",
    "type": "session",
    "app": "hub",
    "label": "Session 8 (live site 404)",
@@ -1601,7 +1610,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-75",
+   "id": "hub-session-76",
    "type": "session",
    "app": "hub",
    "label": "Session 7 (bucket list)",
@@ -1610,7 +1619,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-76",
+   "id": "hub-session-77",
    "type": "session",
    "app": "hub",
    "label": "Session 6 (capability bench, scroll features…",
@@ -6011,6 +6020,16 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot"
   },
   {
+   "id": "plot-v0.4.47",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.47",
+   "version": "0.4.47",
+   "date": "2026-12-05",
+   "text": "AI Link: every command in Datum Plot now has a tool, so your AI assistant never needs the screen.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.47"
+  },
+  {
    "id": "plot-v0.4.46",
    "type": "release",
    "app": "plot",
@@ -6961,13 +6980,13 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.1.0"
   },
   {
-   "id": "plot-plan-0-4-47",
+   "id": "plot-plan-0-4-x",
    "type": "roadmap",
    "app": "plot",
-   "label": "0.4.47 AI Link",
-   "version": "0.4.47",
+   "label": "0.4.x Your requests",
+   "version": "0.4.x",
    "when": "Next",
-   "text": "Every command: layouts, imports, exports, templates",
+   "text": "Fixes and requests from GitHub issues\nThe AI Link without the window, on .dplot files, when asked",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -7033,7 +7052,7 @@
    "app": "plot",
    "label": "assist.rs",
    "path": "crates/core/src/assist.rs",
-   "text": "AI Link tools (0.4.44, copied from Datum Plan): tools() (schemas, annotations computed from changes() and WRITES), INSTRUCTIONS, prompts()/prompt(), call(doc, &New, name, args) through Doc::apply (each change one Undo step), WINDOW_TOOLS (run by ai.rs), blank(kind) and graph_for(kind) (shared with main.rs's new_table). 0.4.45: catalogue() (the analyses: analyses.json, also read by ui/src/results.tsx for its names and default options), draws, add_analysis/set_analysis (options merged by name and checked against the catalogue), list_analyses. 0.4.46: get_graph/add_graph/set_graph (graph_settings: settings merged by name, snake_case or camelCase, sets by data set number; names, changed values, the graph type for the table kind and the palette checked against graph_settings.json, which also gives the assistant each setting's meaning). new_table pastes its data into the table before adding it (one step); doc::exec is pub(crate) for that.",
+   "text": "AI Link tools (0.4.44, copied from Datum Plan): tools() (schemas, annotations computed from changes() and WRITES), INSTRUCTIONS, prompts()/prompt(), call(doc, &New, name, args) through Doc::apply (each change one Undo step), WINDOW_TOOLS (run by ai.rs), blank(kind) and graph_for(kind) (shared with main.rs's new_table). 0.4.45: catalogue() (the analyses: analyses.json, also read by ui/src/results.tsx for its names and default options), draws, add_analysis/set_analysis (options merged by name and checked against the catalogue), list_analyses. 0.4.46: get_graph/add_graph/set_graph (graph_settings: settings merged by name, snake_case or camelCase, sets by data set number; names, changed values, the graph type for the table kind and the palette checked against graph_settings.json, which also gives the assistant each setting's meaning). 0.4.47: list_templates, apply_template (the window's Analysis Template), add_layout/get_layout/set_layout (arrange and stack as the window's Layout tab, check_layout). The 0.4.47 tool schemas are a second json! list (one was too long for the macro). new_table pastes its data into the table before adding it (one step); doc::exec is pub(crate) for that.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/crates/core/src/assist.rs"
   },
   {
@@ -7042,7 +7061,7 @@
    "app": "plot",
    "label": "ai.rs",
    "path": "src-tauri/src/ai.rs",
-   "text": "AI Link (0.4.44, copied from Datum Plan's ai.rs): start/stop/keep/ours (127.0.0.1, random port, 128-bit key in ai-link.json with the pid), listen/serve (one call at a time, 8 MB, 10 s, constant-time key), run (window tools, else assist::call; guard; emits ai-change {out, tool, table} and ai-ui), bridge/answer/forward (--mcp, stdio MCP), extension (Datum Plot.mcpb: manifest 0.3, binary server, tools_generated), setup_claude, info. 0.4.45: results (get_results: the Python analyze answer, rows paged), list_fit_models, set_formula (through main.rs's formula_now; calc asks the Python calculator). 0.4.46: see_graph (a PNG; answer sends _image as MCP image content) and export_graph (a full path, overwrite only when asked), through main.rs's draw and graph_req. ui/src/ai.tsx: the dialog, aiOn, initAi (toasts from DID, formulas recalculated, ai_view_state). Coverage: docs/AI-TOOLS.md.",
+   "text": "AI Link (0.4.44, copied from Datum Plan's ai.rs): start/stop/keep/ours (127.0.0.1, random port, 128-bit key in ai-link.json with the pid), listen/serve (one call at a time, 8 MB, 10 s, constant-time key), run (window tools, else assist::call; guard; emits ai-change {out, tool, table} and ai-ui), bridge/answer/forward (--mcp, stdio MCP), extension (Datum Plot.mcpb: manifest 0.3, binary server, tools_generated), setup_claude, info. 0.4.45: results (get_results: the Python analyze answer, rows paged), list_fit_models, set_formula (through main.rs's formula_now; calc asks the Python calculator). 0.4.46: see_graph (a PNG; answer sends _image as MCP image content) and export_graph (a full path, overwrite only when asked), through main.rs's draw and graph_req. 0.4.47: see_layout/export_layout (page_req), results_to_table, import_file/import_files (the engine's read/read_many, main.rs's import_now), export_project (by extension: workbook, slides, document, notebook; calc_ask, never cached), export_all_graphs, new_project/open_project (new_project_now; refused over unsaved changes unless discard); change applies under the lock and tells the window; in_file/out_file (full paths, existing folders, overwrite only when asked). ui/src/ai.tsx: the dialog, aiOn, initAi (toasts from DID, formulas recalculated, ai_view_state). Coverage: docs/AI-TOOLS.md.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/src-tauri/src/ai.rs"
   },
   {
@@ -8966,13 +8985,22 @@
    "id": "plot-decision-148",
    "type": "decision",
    "app": "plot",
+   "label": "0.4.47 AI Link: every command (J15): Batch Process is…",
+   "date": "Session 16",
+   "text": "0.4.47 AI Link: every command (J15): Batch Process is import_files (separate) then apply_template, as the window does, rather than one tool; exports pick their kind by the file's extension (one export_project); new and open replace the project only when it has no unsaved changes or the user said to discard them; files only at full paths the user gives, never replaced unasked. Left without a tool on purpose: Print, Copy Picture, Options, Zoom, Theme, Digitize (the user's clicks), the Python console (decided 2026-12-04).\n\nWhy: Plan: every ribbon command has a tool (docs/AI-TOOLS.md).",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-149",
+   "type": "decision",
+   "app": "plot",
    "label": "Dated audit exceptions (audit-allow.json + scripts/audit.cjs…",
    "date": "Session 14",
    "text": "Dated audit exceptions (audit-allow.json + scripts/audit.cjs, used by the CI audit job and the checks before pushing): npm audit fails on any high or critical advisory not listed, and on any listed one past its review date; npm audit --omit=dev (what ships) stays strict. First entry: GHSA-fc5q-39xc-vjpf (picomatch ReDoS, published 2026-11-17, no fixed version, only in the build tool through vite), until 2026-12-17\n\nWhy: The user chose option 2 (\"a narrow 30-day exception\") over leaving CI red; the shipped app had 0 advisories. When picomatch publishes a fix: update and empty the list.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-149",
+   "id": "plot-decision-150",
    "type": "decision",
    "app": "plot",
    "label": "Wavelets are operations of the Signals analysis (op: cwt…",
@@ -20599,6 +20627,16 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema"
   },
   {
+   "id": "schema-v0.11.17",
+   "type": "release",
+   "app": "schema",
+   "label": "Schema 0.11.17",
+   "version": "0.11.17",
+   "date": "2026-12-05",
+   "text": "More valves and piping items, and any valve with any actuator.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Schema/releases/tag/v0.11.17"
+  },
+  {
    "id": "schema-v0.11.16",
    "type": "release",
    "app": "schema",
@@ -21385,7 +21423,7 @@
    "label": "0.11 Old drawings and exchange",
    "version": "0.11",
    "when": "Now",
-   "text": "0.11.0: old DXF P&IDs turned into live drawings: blocks mapped to symbols, lines traced and connected, with a review (done)\n0.11.1: vector PDF P&IDs the same way; scanned drawings traced with help (done)\n0.11.2: your own symbols and codes (symbol editor, libraries per project or for all projects, abbreviations from the legend sheet), DWG drawings, and a workspace you arrange (done)\n0.11.3: easier to work with: one rail on the left, the drawing and its lists together, datasheets as tabs stepped one by one, colours for screen and print, a better symbol editor (done)\n0.11.4: fixes and fit: the ribbon folds on a laptop screen, nothing cut off at 1280 × 640, the Checks pane out of the way, New symbol fixed (done)\n0.11.5: the workspace: a Selection tab and a quick bar with the commands for what is picked, one drawer under the drawing, the lists as one set in their own tab (done)\n0.11.6: drawing feel: the target named before a line joins it, recently placed symbols, Locate and Back (done)\n0.11.7: the symbol editor as a full tab with guides, typed sizes and lines that chain (done)\n0.11.8: speed and keyboard (done)\n0.11.9: calm and clear: nothing opens or moves unless you ask, messages that come and go, a ribbon where every button says what it does (done)\n0.11.10: old PDF P&IDs open, fast and complete: every page on a sheet of its own, named from its title block, with the page itself behind it (done)\n0.11.11: the PDF understood: bubbles, valves, interlocks, signal lines and off-page pairs drawn as loose lines become live symbols and lines; tables, notes and the frame left alone; the page's own frame (done)\n0.11.12: tools to finish a converted sheet: how much is converted and what is left, Box to Symbol for every one drawn the same way, Join Ends, Remove Stubs (done)\n0.11.13: fixes from testing on a real drawing set: File › Import, a clearer Home, sheet tabs that fit, outlines not read as pipes (done)\n0.11.14: an old PDF becomes the drawing itself: every line, text and fill as editable drawing objects, identical to the page (the picture behind it an option), with a drafting layer to select, move, copy, delete, edit text and use layers (done)\n0.11.15: faithful first: a PDF comes in as it was drawn, its lines made pipes only on evidence, its text read even when its fonts do not name their letters, and Make Pipe for the rest (done)\n0.11.16: drafting tools: draw, snap, trim, extend, offset, fillet, mirror, rotate, scale, array; copy and paste; everything exported (done)\n0.11.17: DEXPI in both current schema versions, tested with the official examples; tested on a 50-sheet project\n0.11.18: recorded steps replayed, and design variants: a working copy compared and merged back",
+   "text": "0.11.0: old DXF P&IDs turned into live drawings: blocks mapped to symbols, lines traced and connected, with a review (done)\n0.11.1: vector PDF P&IDs the same way; scanned drawings traced with help (done)\n0.11.2: your own symbols and codes (symbol editor, libraries per project or for all projects, abbreviations from the legend sheet), DWG drawings, and a workspace you arrange (done)\n0.11.3: easier to work with: one rail on the left, the drawing and its lists together, datasheets as tabs stepped one by one, colours for screen and print, a better symbol editor (done)\n0.11.4: fixes and fit: the ribbon folds on a laptop screen, nothing cut off at 1280 × 640, the Checks pane out of the way, New symbol fixed (done)\n0.11.5: the workspace: a Selection tab and a quick bar with the commands for what is picked, one drawer under the drawing, the lists as one set in their own tab (done)\n0.11.6: drawing feel: the target named before a line joins it, recently placed symbols, Locate and Back (done)\n0.11.7: the symbol editor as a full tab with guides, typed sizes and lines that chain (done)\n0.11.8: speed and keyboard (done)\n0.11.9: calm and clear: nothing opens or moves unless you ask, messages that come and go, a ribbon where every button says what it does (done)\n0.11.10: old PDF P&IDs open, fast and complete: every page on a sheet of its own, named from its title block, with the page itself behind it (done)\n0.11.11: the PDF understood: bubbles, valves, interlocks, signal lines and off-page pairs drawn as loose lines become live symbols and lines; tables, notes and the frame left alone; the page's own frame (done)\n0.11.12: tools to finish a converted sheet: how much is converted and what is left, Box to Symbol for every one drawn the same way, Join Ends, Remove Stubs (done)\n0.11.13: fixes from testing on a real drawing set: File › Import, a clearer Home, sheet tabs that fit, outlines not read as pipes (done)\n0.11.14: an old PDF becomes the drawing itself: every line, text and fill as editable drawing objects, identical to the page (the picture behind it an option), with a drafting layer to select, move, copy, delete, edit text and use layers (done)\n0.11.15: faithful first: a PDF comes in as it was drawn, its lines made pipes only on evidence, its text read even when its fonts do not name their letters, and Make Pipe for the rest (done)\n0.11.16: drafting tools: draw, snap, trim, extend, offset, fillet, mirror, rotate, scale, array; copy and paste; everything exported (done)\n0.11.17: more symbols: any valve with any actuator, more valves and piping items, read better from old drawings (done)\n0.11.18: more symbols: instruments to ISA-5.1, calculation blocks, lights and push buttons, flow elements\n0.11.19: more symbols: pumps, compressors, drivers, tanks, exchangers by type, flares and stacks\n0.11.20: DEXPI in both current schema versions, tested with the official examples; tested on a 50-sheet project\n0.11.21: recorded steps replayed, and design variants: a working copy compared and merged back",
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -21543,6 +21581,15 @@
    "path": "crates/core/src/drawing.rs",
    "text": "A sheet's drawing layer (0.11.14): Style, Geom, Shape, Layer, Drawing, DrawingRef (shared by undo); bbox, distance, pick, boxes, svg/shape_svg, view (what sheet_drawing sends), new_rev, shift, normalize. Ops: Move/Delete take shape ids, SetShapes, SetLayers (doc.rs drawing_edit, drawing_delete). Commands sheet_drawing, pick_shape, drawing_shapes (main.rs, serve.rs). Saved in the drawings table. UI: ui/src/drawtools.tsx (ShapePanel, LayersSection, editText), store drawings/loadDrawing/drawingNow/isShape, canvas .dw group, print and DXF include it",
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/crates/core/src/drawing.rs"
+  },
+  {
+   "id": "schema-file-crates-core-src-symbols-rs-0-11-17",
+   "type": "file",
+   "app": "schema",
+   "label": "symbols.rs (0.11.17)",
+   "path": "crates/core/src/symbols.rs (0.11.17)",
+   "text": "Adds BODIES, Actuator/ACTUATORS, with_actuator and the variant, body, act fields of Sym and SymInfo; the new valves and piping items in defs(). Classes for them in classes.json; classes::for_symbol falls back for variants. UI: the Inspector's Actuator (select.swapact), variants left out of the palette and lists",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/crates/core/src/symbols.rs (0.11.17)"
   },
   {
    "id": "schema-file-crates-core-src-drafting-rs",
@@ -22637,13 +22684,40 @@
    "id": "schema-decision-32",
    "type": "decision",
    "app": "schema",
+   "label": "The symbol library grows from the user's two project legends…",
+   "date": "0.11.17",
+   "text": "The symbol library grows from the user's two project legends (local only, never in the repository): what they show is only a list of what is missing; each symbol is drawn new from ISO 10628-2 and ISA-5.1, on our grid and line weights, never traced. Public text cites only the standards\n\nWhy: Our own library, complete enough for real projects",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "schema-decision-33",
+   "type": "decision",
+   "app": "schema",
+   "label": "A valve's actuator is a choice, not a symbol each…",
+   "date": "0.11.17",
+   "text": "A valve's actuator is a choice, not a symbol each: symbols::BODIES × symbols::ACTUATORS are generated (with_actuator: the body's drawing and ports, the actuator on its stem, a signal port on top when powered, centred on the body), keyed body-actuator, marked variant (and rare, so tag-prefix guesses and the query words prefer plain bodies). Powered ones are Control valves of class OperatedValve (classes::for_symbol falls back by body), by hand their body's class. The palette, ribbon menus, spec and library lists leave variants out; the searches (quick insert with words typed, Convert's map, Box to Symbol) keep them. The Inspector's Actuator is a Swap Symbol (tag, data and lines kept); the old cv_pneu, cv_motor and cv_solenoid stay as they were, read as a gate with diaphragm, motor or solenoid. api::Library.actuators sends the list\n\nWhy: Hundreds of real valves from 12 bodies and 8 actuators",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "schema-decision-34",
+   "type": "decision",
+   "app": "schema",
+   "label": "Converting reads names better (symlib::words): \"BL\" with…",
+   "date": "0.11.17",
+   "text": "Converting reads names better (symlib::words): \"BL\" with \"FUNCT\" is a function block, not a battery limit; actuator words (act, cyl, SOV, MOV, EH, HW, operated), DBB, blank (blind), figure-8 (spectacle) and 2/3/4-way; an actuator drawn alone (no \"valve\" in its name) is left to the valve under it. On the user's legend (local check only): 117 of its blocks recognised, 94 before, none of the wrong ones it had\n\nWhy: Fewer wrong symbols on import",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "schema-decision-35",
+   "type": "decision",
+   "app": "schema",
    "label": "Drafting is the engine's (drafting.rs): Sketch → build makes a…",
    "date": "0.11.16",
    "text": "Drafting is the engine's (drafting.rs): Sketch → build makes a shape from the points clicked (typed len, size, r stand in for the last point), preview gives its SVG while drawing, snap finds the point the pointer snaps to (ends, middles, centres, quadrants and crossings first, ties going to the end before the crossing; then the perpendicular from the point before; then the nearest point on a line), Edit makes the changes as similarities (a mirrored text still reads forwards; a picture keeps its box upright) or by cutting strokes (trim and extend against every shown object round it; fillet joins the ends of two lines). Ops Draw, AddShapes (paste, new ids, moved by d), EditShapes; new objects go on a Drafting layer, refused while it is hidden or locked. Angles a user gives are counter-clockwise and arrays run right and up, as on paper; the sheet's y runs down inside\n\nWhy: One place for the geometry",
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-33",
+   "id": "schema-decision-36",
    "type": "decision",
    "app": "schema",
    "label": "The window's drafting is a tool ({ k: \"draft\", cmd }) in…",
@@ -22652,7 +22726,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-34",
+   "id": "schema-decision-37",
    "type": "decision",
    "app": "schema",
    "label": "A crash on Windows when converting a PDF, not reproduced here…",
@@ -22661,7 +22735,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-35",
+   "id": "schema-decision-38",
    "type": "decision",
    "app": "schema",
    "label": "A PDF's lines become pipes only on evidence (convert.rs, PDF…",
@@ -22670,7 +22744,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-36",
+   "id": "schema-decision-39",
    "type": "decision",
    "app": "schema",
    "label": "Text a PDF font does not map (no ToUnicode, no encoding) is…",
@@ -22679,7 +22753,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-37",
+   "id": "schema-decision-40",
    "type": "decision",
    "app": "schema",
    "label": "Sheet numbers from one PDF's title blocks are made unique as…",
@@ -22688,7 +22762,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-38",
+   "id": "schema-decision-41",
    "type": "decision",
    "app": "schema",
    "label": "A sheet has a drawing layer (drawing.rs): Drawing { layers…",
@@ -22697,7 +22771,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-39",
+   "id": "schema-decision-42",
    "type": "decision",
    "app": "schema",
    "label": "A PDF page's look is read with it: each entity's colour, line…",
@@ -22706,7 +22780,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-40",
+   "id": "schema-decision-43",
    "type": "decision",
    "app": "schema",
    "label": "No code is copied from the open-source drafting program the…",
@@ -22715,7 +22789,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-41",
+   "id": "schema-decision-44",
    "type": "decision",
    "app": "schema",
    "label": "The File page follows Datum Plan's structure (Import after…",
@@ -22724,7 +22798,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-42",
+   "id": "schema-decision-45",
    "type": "decision",
    "app": "schema",
    "label": "Direction for 0.11.14–0.11.15 (agreed): a converted PDF page…",
@@ -22733,7 +22807,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-43",
+   "id": "schema-decision-46",
    "type": "decision",
    "app": "schema",
    "label": "A converted PDF page keeps what is left to convert…",
@@ -22742,7 +22816,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-44",
+   "id": "schema-decision-47",
    "type": "decision",
    "app": "schema",
    "label": "Box to Symbol (Op::BoxToSymbol { sheet, b, sym, all }): the…",
@@ -22751,7 +22825,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-45",
+   "id": "schema-decision-48",
    "type": "decision",
    "app": "schema",
    "label": "Join Ends (Op::JoinEnds { sheet, tol }): each free end to the…",
@@ -22760,7 +22834,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-46",
+   "id": "schema-decision-49",
    "type": "decision",
    "app": "schema",
    "label": "Shapes printed to PDF are found from loose geometry: a circle…",
@@ -22769,7 +22843,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-47",
+   "id": "schema-decision-50",
    "type": "decision",
    "app": "schema",
    "label": "tidy.rs runs after recognise for PDF pages only: hops (half…",
@@ -22778,7 +22852,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-48",
+   "id": "schema-decision-51",
    "type": "decision",
    "app": "schema",
    "label": "A tag the project has on the same symbol is another view of…",
@@ -22787,7 +22861,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-49",
+   "id": "schema-decision-52",
    "type": "decision",
    "app": "schema",
    "label": "Sheet.own_frame: the old drawing brings its own frame. Set for…",
@@ -22796,7 +22870,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-50",
+   "id": "schema-decision-53",
    "type": "decision",
    "app": "schema",
    "label": "Test data never echoes a user's private drawings: tests…",
@@ -22805,7 +22879,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-51",
+   "id": "schema-decision-54",
    "type": "decision",
    "app": "schema",
    "label": "PDF pages are read and drawn with hayro (Apache-2.0 or MIT)…",
@@ -22814,7 +22888,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-52",
+   "id": "schema-decision-55",
    "type": "decision",
    "app": "schema",
    "label": "Each PDF page converts into its own sheet; the sheet's number…",
@@ -22823,7 +22897,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-53",
+   "id": "schema-decision-56",
    "type": "decision",
    "app": "schema",
    "label": "A long edit runs off the document: Doc::run works it out on a…",
@@ -22832,7 +22906,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-54",
+   "id": "schema-decision-57",
    "type": "decision",
    "app": "schema",
    "label": "Text runs that carry on from the previous run on their…",
@@ -22841,7 +22915,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-55",
+   "id": "schema-decision-58",
    "type": "decision",
    "app": "schema",
    "label": "Speed: gap joins use a grid of end cells; free ends onto lines…",
@@ -22850,7 +22924,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-56",
+   "id": "schema-decision-59",
    "type": "decision",
    "app": "schema",
    "label": "The user's rules for the window (agreed in chat): nothing…",
@@ -22859,7 +22933,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-57",
+   "id": "schema-decision-60",
    "type": "decision",
    "app": "schema",
    "label": "A line number with parts missing shows its sequence alone…",
@@ -22868,7 +22942,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-58",
+   "id": "schema-decision-61",
    "type": "decision",
    "app": "schema",
    "label": "A class's safety row is its own, else its nearest parent's…",
@@ -22877,7 +22951,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-59",
+   "id": "schema-decision-62",
    "type": "decision",
    "app": "schema",
    "label": "The symbol editor takes Datum Mesh's sketching interaction…",
@@ -22886,7 +22960,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-60",
+   "id": "schema-decision-63",
    "type": "decision",
    "app": "schema",
    "label": "The line's target is named from the same rule that ends the…",
@@ -22895,7 +22969,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-61",
+   "id": "schema-decision-64",
    "type": "decision",
    "app": "schema",
    "label": "The commands for a selection are one list (selbar.tsx…",
@@ -22904,7 +22978,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-62",
+   "id": "schema-decision-65",
    "type": "decision",
    "app": "schema",
    "label": "One drawer under the drawing instead of two stacked panes: one…",
@@ -22913,7 +22987,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-63",
+   "id": "schema-decision-66",
    "type": "decision",
    "app": "schema",
    "label": "The design review after 0.11.3 (the user's own review and…",
@@ -22922,7 +22996,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-64",
+   "id": "schema-decision-67",
    "type": "decision",
    "app": "schema",
    "label": "A short window (under 760 px) folds the ribbon to its tabs by…",
@@ -22931,7 +23005,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-65",
+   "id": "schema-decision-68",
    "type": "decision",
    "app": "schema",
    "label": "The user found the window hard to work in (things on both…",
@@ -22940,7 +23014,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-66",
+   "id": "schema-decision-69",
    "type": "decision",
    "app": "schema",
    "label": "After comparing with the commercial smart P&ID tools: build…",
@@ -22949,7 +23023,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-67",
+   "id": "schema-decision-70",
    "type": "decision",
    "app": "schema",
    "label": "Working together keeps the app's policies: no server, no…",
@@ -22958,7 +23032,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-68",
+   "id": "schema-decision-71",
    "type": "decision",
    "app": "schema",
    "label": "Wiring objects are ordinary plant objects (classes…",
@@ -22967,7 +23041,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-69",
+   "id": "schema-decision-72",
    "type": "decision",
    "app": "schema",
    "label": "Tag formats (settings.tag_format: separator, digit-only unit…",
@@ -22976,7 +23050,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-70",
+   "id": "schema-decision-73",
    "type": "decision",
    "app": "schema",
    "label": "Project::obj is a binary search over objects kept in id order…",
@@ -22985,7 +23059,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-71",
+   "id": "schema-decision-74",
    "type": "decision",
    "app": "schema",
    "label": "An assembly (settings.assemblies) keeps its items, lines and…",
@@ -22994,7 +23068,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-72",
+   "id": "schema-decision-75",
    "type": "decision",
    "app": "schema",
    "label": "Implied items come from rules on the pipe class…",
@@ -23003,7 +23077,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-73",
+   "id": "schema-decision-76",
    "type": "decision",
    "app": "schema",
    "label": "Propagation runs in normalize (every edit and open), writing…",
@@ -23012,7 +23086,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-74",
+   "id": "schema-decision-77",
    "type": "decision",
    "app": "schema",
    "label": "Specs live in the project's settings; a component is matched…",
@@ -23021,7 +23095,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-75",
+   "id": "schema-decision-78",
    "type": "decision",
    "app": "schema",
    "label": "After 0.3.4 the user asked for a detailed review of what a…",
@@ -23030,7 +23104,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-76",
+   "id": "schema-decision-79",
    "type": "decision",
    "app": "schema",
    "label": "Family integration: use Datum Calc (its packs) for calculation…",
@@ -23039,7 +23113,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-77",
+   "id": "schema-decision-80",
    "type": "decision",
    "app": "schema",
    "label": "The user will share the repository of an open-source CAD…",
@@ -23048,7 +23122,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-78",
+   "id": "schema-decision-81",
    "type": "decision",
    "app": "schema",
    "label": "The user guide is built from the help topics (HELP in…",
@@ -23057,7 +23131,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-79",
+   "id": "schema-decision-82",
    "type": "decision",
    "app": "schema",
    "label": "Review without a server: each reviewer works on a copy of the…",
@@ -23066,7 +23140,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-80",
+   "id": "schema-decision-83",
    "type": "decision",
    "app": "schema",
    "label": "The standard title block is data (frame::standard()); a…",
@@ -23075,7 +23149,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-81",
+   "id": "schema-decision-84",
    "type": "decision",
    "app": "schema",
    "label": "The user asked to step the 0.4 roadmap as 0.3.1, 0.3.2, … (one…",
@@ -23084,7 +23158,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-82",
+   "id": "schema-decision-85",
    "type": "decision",
    "app": "schema",
    "label": "Take-off groups by (category, type, size, line pipe class, own…",
@@ -23093,7 +23167,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-83",
+   "id": "schema-decision-86",
    "type": "decision",
    "app": "schema",
    "label": "Compositions are mass fractions in each stream's data under…",
@@ -23102,7 +23176,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-84",
+   "id": "schema-decision-87",
    "type": "decision",
    "app": "schema",
    "label": "I/O kind from the I/O channel first, then the signal, then…",
@@ -23111,7 +23185,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-85",
+   "id": "schema-decision-88",
    "type": "decision",
    "app": "schema",
    "label": "Check 18 reads only ranges it understands (a unit of the right…",
@@ -23120,7 +23194,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-86",
+   "id": "schema-decision-89",
    "type": "decision",
    "app": "schema",
    "label": "One bigger release (0.2.0) instead of several small ones, as…",
@@ -23129,7 +23203,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-87",
+   "id": "schema-decision-90",
    "type": "decision",
    "app": "schema",
    "label": "Client symbols come from DXF, the open drawing exchange format…",
@@ -23138,7 +23212,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-88",
+   "id": "schema-decision-91",
    "type": "decision",
    "app": "schema",
    "label": "A project carries copies of the library symbols it uses…",
@@ -23147,7 +23221,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-89",
+   "id": "schema-decision-92",
    "type": "decision",
    "app": "schema",
    "label": "Large per-sheet data (an old drawing's shapes, issued…",
@@ -23156,7 +23230,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-90",
+   "id": "schema-decision-93",
    "type": "decision",
    "app": "schema",
    "label": "A PFD is a sheet flag; line objects on it get the Stream class…",
@@ -23165,7 +23239,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-91",
+   "id": "schema-decision-94",
    "type": "decision",
    "app": "schema",
    "label": "Heat balance: out − in must be zero (both sides of an…",
@@ -23174,7 +23248,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-92",
+   "id": "schema-decision-95",
    "type": "decision",
    "app": "schema",
    "label": "The .dpipe and .dsim files were opened, analysed and run with…",
@@ -23183,7 +23257,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-93",
+   "id": "schema-decision-96",
    "type": "decision",
    "app": "schema",
    "label": "Revision clouds compare against a chosen issued revision; the…",
@@ -23192,7 +23266,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-94",
+   "id": "schema-decision-97",
    "type": "decision",
    "app": "schema",
    "label": "The Tell Me overlay was class=\"ov top\"; the title bar's .top {…",
@@ -23201,7 +23275,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-95",
+   "id": "schema-decision-98",
    "type": "decision",
    "app": "schema",
    "label": "DEXPI round trip: our export writes DatumSchemaSymbol…",
@@ -23210,7 +23284,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-96",
+   "id": "schema-decision-99",
    "type": "decision",
    "app": "schema",
    "label": "Check 8: a check valve counts only when the pump's flow…",
@@ -23219,7 +23293,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-97",
+   "id": "schema-decision-100",
    "type": "decision",
    "app": "schema",
    "label": "The canvas's drag overlay is a keyed Show: a non-keyed Show's…",
@@ -23228,7 +23302,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-98",
+   "id": "schema-decision-101",
    "type": "decision",
    "app": "schema",
    "label": "Quick insert is a popover at the point with a transparent…",
@@ -23237,7 +23311,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-99",
+   "id": "schema-decision-102",
    "type": "decision",
    "app": "schema",
    "label": "Cause and effect is derived from the drawing only: interlocks…",
@@ -23246,7 +23320,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-100",
+   "id": "schema-decision-103",
    "type": "decision",
    "app": "schema",
    "label": "DEXPI: one sheet per file (as DXF); components placed in the…",
@@ -23255,7 +23329,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-101",
+   "id": "schema-decision-104",
    "type": "decision",
    "app": "schema",
    "label": "Import reads with calamine (MIT; NOTICE lists its crates)…",
@@ -23264,7 +23338,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-102",
+   "id": "schema-decision-105",
    "type": "decision",
    "app": "schema",
    "label": "The datasheet layout is project data (Settings.ds_layout)…",
@@ -23273,7 +23347,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-103",
+   "id": "schema-decision-106",
    "type": "decision",
    "app": "schema",
    "label": "Loop = instruments with the same first letter and number…",
@@ -23282,7 +23356,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-104",
+   "id": "schema-decision-107",
    "type": "decision",
    "app": "schema",
    "label": "An issue (model::Issue, project-level issues, SQLite table…",
@@ -23291,7 +23365,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-105",
+   "id": "schema-decision-108",
    "type": "decision",
    "app": "schema",
    "label": "File format 3: 0.1.8 refuses 0.1.9 files (\"update Datum…",
@@ -23300,7 +23374,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-106",
+   "id": "schema-decision-109",
    "type": "decision",
    "app": "schema",
    "label": "Revisions: letters (A, B… Z, AA) for Preliminary and Issued…",
@@ -23309,7 +23383,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-107",
+   "id": "schema-decision-110",
    "type": "decision",
    "app": "schema",
    "label": "Datasheets are a view built by the engine from the object, its…",
@@ -23318,7 +23392,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-108",
+   "id": "schema-decision-111",
    "type": "decision",
    "app": "schema",
    "label": "Process source order: a process line on the instrument; a…",
@@ -23327,7 +23401,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-109",
+   "id": "schema-decision-112",
    "type": "decision",
    "app": "schema",
    "label": "Delete { ids, keep }: deleting views only purges the objects…",
@@ -23336,7 +23410,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-110",
+   "id": "schema-decision-113",
    "type": "decision",
    "app": "schema",
    "label": "Attribute keys stay the short internal keys (design_p, size…)…",
@@ -23345,7 +23419,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-111",
+   "id": "schema-decision-114",
    "type": "decision",
    "app": "schema",
    "label": "The class library replaces fields.rs; the window gets each…",
@@ -23354,7 +23428,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-112",
+   "id": "schema-decision-115",
    "type": "decision",
    "app": "schema",
    "label": "The release workflow's Windows tests found that saving failed…",
@@ -23363,7 +23437,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-113",
+   "id": "schema-decision-116",
    "type": "decision",
    "app": "schema",
    "label": "Objects own tags and data; items and line pieces point at them…",
@@ -23372,7 +23446,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-114",
+   "id": "schema-decision-117",
    "type": "decision",
    "app": "schema",
    "label": "Objects no view shows are deleted with their last view (until…",
@@ -23381,7 +23455,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-115",
+   "id": "schema-decision-118",
    "type": "decision",
    "app": "schema",
    "label": "The history is kept in the document (not in the undo…",
@@ -23390,7 +23464,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-116",
+   "id": "schema-decision-119",
    "type": "decision",
    "app": "schema",
    "label": "SQLite via rusqlite (bundled); objects and attribute values…",
@@ -23399,7 +23473,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-117",
+   "id": "schema-decision-120",
    "type": "decision",
    "app": "schema",
    "label": "Ids stay u32 inside the file; every object also has a uid…",
@@ -23408,7 +23482,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-118",
+   "id": "schema-decision-121",
    "type": "decision",
    "app": "schema",
    "label": "Versions stay consecutive (0.1.4 released, then 0.1.5…); the…",
@@ -23417,7 +23491,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-119",
+   "id": "schema-decision-122",
    "type": "decision",
    "app": "schema",
    "label": "Datum Schema becomes an object-based plant engineering tool…",
@@ -23426,7 +23500,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-120",
+   "id": "schema-decision-123",
    "type": "decision",
    "app": "schema",
    "label": "Everything in the brief §1 (name, magenta accent, identifier…",
@@ -23435,7 +23509,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-121",
+   "id": "schema-decision-124",
    "type": "decision",
    "app": "schema",
    "label": "The shell (main.rs, styles, ribbon, File page, print, help) is…",
@@ -23444,7 +23518,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-122",
+   "id": "schema-decision-125",
    "type": "decision",
    "app": "schema",
    "label": "Symbols are data in the engine (a small drawing language)…",
@@ -23453,7 +23527,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-123",
+   "id": "schema-decision-126",
    "type": "decision",
    "app": "schema",
    "label": "Positions are sheet millimetres (y down); text primitives are…",
@@ -23462,7 +23536,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-124",
+   "id": "schema-decision-127",
    "type": "decision",
    "app": "schema",
    "label": "Undo keeps the whole project before each edit (bounded to 200)…",
@@ -23471,7 +23545,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-125",
+   "id": "schema-decision-128",
    "type": "decision",
    "app": "schema",
    "label": "A run (one pipeline) is the process lines joined through…",
@@ -23480,7 +23554,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-126",
+   "id": "schema-decision-129",
    "type": "decision",
    "app": "schema",
    "label": "Data typed on a line goes to every drawn piece of its run…",
@@ -23489,7 +23563,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-127",
+   "id": "schema-decision-130",
    "type": "decision",
    "app": "schema",
    "label": "Lines are drawn and routed by the engine (Sim's router, ports…",
@@ -23498,7 +23572,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-128",
+   "id": "schema-decision-131",
    "type": "decision",
    "app": "schema",
    "label": "Instrument presets (PT, LIC, FIC…) in the palette; a new…",
@@ -23507,7 +23581,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-129",
+   "id": "schema-decision-132",
    "type": "decision",
    "app": "schema",
    "label": "Tags number 101 … on sheet 1, 201 … on sheet 2 (line sequence…",
@@ -23516,7 +23590,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-130",
+   "id": "schema-decision-133",
    "type": "decision",
    "app": "schema",
    "label": "Manual valves take the prefix HV (hand valve), not V",
@@ -23525,7 +23599,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-131",
+   "id": "schema-decision-134",
    "type": "decision",
    "app": "schema",
    "label": "The build ran ahead of the brief's step plan (checks, lists…",
@@ -23534,7 +23608,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-132",
+   "id": "schema-decision-135",
    "type": "decision",
    "app": "schema",
    "label": "An independent review of the engine before the exhibition…",
@@ -23543,7 +23617,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-133",
+   "id": "schema-decision-136",
    "type": "decision",
    "app": "schema",
    "label": "The DXF was read back with an independent reader (ezdxf…",
@@ -23552,7 +23626,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-134",
+   "id": "schema-decision-137",
    "type": "decision",
    "app": "schema",
    "label": "The router marks cells and edges inside symbols by index…",
@@ -23561,7 +23635,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-135",
+   "id": "schema-decision-138",
    "type": "decision",
    "app": "schema",
    "label": "One line number label and one hydraulic badge per run per…",
@@ -23570,7 +23644,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-136",
+   "id": "schema-decision-139",
    "type": "decision",
    "app": "schema",
    "label": "A process-type line with an end on an instrument bubble or a…",
@@ -23579,7 +23653,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-137",
+   "id": "schema-decision-140",
    "type": "decision",
    "app": "schema",
    "label": "Final elements for check 11 are control valves and regulators…",
@@ -23588,7 +23662,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "schema-decision-138",
+   "id": "schema-decision-141",
    "type": "decision",
    "app": "schema",
    "label": "The UI tests drive the real engine: examples/serve.rs answers…",
@@ -24263,6 +24337,15 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
   },
   {
+   "id": "schema-session-74",
+   "type": "session",
+   "app": "schema",
+   "label": "Session 1 (continued), 0.11.17 (symbols…",
+   "date": "2026-12-05",
+   "text": "· The user sent two of their projects' legends (a DWG legend and a set of legend sheets; kept local, never in the repository) to show the symbols we lack, as a reference only. Read privately: about 250 and 230 kinds of block, against our 84 symbols. Agreed plan: a private gap list, each symbol drawn new from ISO 10628-2 and ISA-5.1, valves as body plus actuator, better names on import, in three releases (valves and piping, instruments, equipment); DEXPI and recorded steps move to 0.11.20 and 0.11.21.\n· Built 0.11.17 (see the decisions): 11 valve bodies and specials, 19 piping items, 96 body-and-actuator valves (114 symbols, 84 before). Each new drawing checked by eye on a sheet of them all.\n· Tests: engine 224 (new: every body with every actuator, its ports, class, a swap to an actuator and back keeping lines, DXF and read back; legend words for the new symbols, function blocks not battery limits, an actuator alone not a valve), UI 384 (section 91: the Actuator in the Inspector, lines kept, the body shown, the palette's new symbols and no combinations).",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Schema/blob/HEAD/docs/MEMORY.md"
+  },
+  {
    "id": "app-layout",
    "type": "app",
    "app": "layout",
@@ -24270,6 +24353,26 @@
    "accent": "#3A5A78",
    "text": "3D plant layout and piping: place equipment, route lines, check and hand over.\n\nFor: Piping and layout designers, mechanical and process engineers, and students learning plant design.\n\nStack: Rust engine (crates/core, parry3d for clashes), Tauri 2, SolidJS + strict TypeScript, three.js for the 3D view; no Python",
    "url": "https://github.com/Edgar-Mendonca/Datum-Layout"
+  },
+  {
+   "id": "layout-v0.4.7",
+   "type": "release",
+   "app": "layout",
+   "label": "Layout 0.4.7",
+   "version": "0.4.7",
+   "date": "2026-12-05",
+   "text": "Compressors, drivers, gearboxes and positive-displacement pumps: the second step of the equipment library.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Layout/releases/tag/v0.4.7"
+  },
+  {
+   "id": "layout-v0.4.6",
+   "type": "release",
+   "app": "layout",
+   "label": "Layout 0.4.6",
+   "version": "0.4.6",
+   "date": "2026-12-05",
+   "text": "Pump types (API 610). The first step of a larger equipment library.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Layout/releases/tag/v0.4.6"
   },
   {
    "id": "layout-v0.4.5",
@@ -24735,10 +24838,10 @@
    "id": "layout-plan-0-4",
    "type": "roadmap",
    "app": "layout",
-   "label": "0.4 Routing",
+   "label": "0.4 Routing, and the equipment library",
    "version": "0.4",
-   "when": "Done",
-   "text": "Sloped lines: a fall per line, taken up by its vertical legs, in the PCF for Datum Pipe (0.4.0)\nRoute Again goes round what a line clashes with, keeping its valves and supports (0.4.1)\nAuto-route between two nozzles, along racks, with rests on the bents (0.4.2)\nNozzles moved and turned in 3D, and a line started from a nozzle (0.4.3)\nLine spacing on racks: Check finds lines too close on a tier, and the rack's card spaces them (0.4.4)\nRouting finished off: tier snap when dragging, guides and anchors on auto-routed lines, a wider search, riser clamps checked, quicker large plants (0.4.5)",
+   "when": "Now",
+   "text": "Sloped lines: a fall per line, taken up by its vertical legs, in the PCF for Datum Pipe (0.4.0)\nRoute Again goes round what a line clashes with, keeping its valves and supports (0.4.1)\nAuto-route between two nozzles, along racks, with rests on the bents (0.4.2)\nNozzles moved and turned in 3D, and a line started from a nozzle (0.4.3)\nLine spacing on racks: Check finds lines too close on a tier, and the rack's card spaces them (0.4.4)\nRouting finished off: tier snap when dragging, guides and anchors on auto-routed lines, a wider search, riser clamps checked, quicker large plants (0.4.5)\nPump types: API 610 OH1–OH6, BB1–BB5 and vertical VS1–VS7, chosen on the card (0.4.6)\nCompressor types (split, barrel, integrally geared, screw, 2–6 throw reciprocating), drivers, gearboxes and positive-displacement pumps (0.4.7)\nCompressors (centrifugal, integrally geared, screw, reciprocating), motors, turbines and gearboxes, and positive-displacement pumps\nMachinery trains: driver, gearbox and machine on one baseplate\nSkids: lube oil consoles, seal gas panels, dosing, instrument air, nitrogen, fuel gas and metering\nRefrigeration and cooling: chillers, refrigerant receivers, cooling towers, double-pipe and plate-fin coolers\nActuated valves (SDV, BDV, MOV, ROV), relief valves and double block-and-bleed",
    "url": "https://github.com/Edgar-Mendonca/Datum-Layout/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -24747,7 +24850,7 @@
    "app": "layout",
    "label": "0.5 Catalogue",
    "version": "0.5",
-   "when": "Now",
+   "when": "Next",
    "text": "More valve weights\nSpectacle blinds, spades and spacers\nControl and relief valves\nIn-line instruments\nSmall-bore fittings",
    "url": "https://github.com/Edgar-Mendonca/Datum-Layout/blob/HEAD/docs/MEMORY.md"
   },
@@ -25939,13 +26042,40 @@
    "id": "layout-decision-91",
    "type": "decision",
    "app": "layout",
+   "label": "The user, on a large project, asked for many more equipment…",
+   "date": "0.4.6 (2026-12-05)",
+   "text": "The user, on a large project, asked for many more equipment assets (machinery after API, skids, refrigeration, coolers) and shared private P&ID legend drawings (DWG). Their files are private: never committed, never quoted or named in anything public (code, CHANGELOG, help, site, commits); they stay in the session's uploads/scratchpad. The DWGs could not be read here (compressed DWG; building LibreDWG was refused by the session's permission check): ask for PDF or DXF exports. Agreed order, numbered on in 0.4: pumps (0.4.6), compressors/drivers/gearboxes/PD pumps, trains, skids, refrigeration and cooling, actuated valves and PSVs. Project-specific assets belong in a private pack of templates on the user's PC\n\nWhy: User's choice; privacy of their project",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Layout/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "layout-decision-92",
+   "type": "decision",
+   "app": "layout",
+   "label": "Equipment variants: Equipment.variant (code; empty = the…",
+   "date": "0.4.6",
+   "text": "Equipment variants: Equipment.variant (code; empty = the kind's first), equipment::variants(kind), new_variant, variant(e); shapes dispatch on it; Op::SetVariant keeps nozzle sizes, ratings and lines (moves typical nozzles to the variant's places) and routes skewed lines again (doc::set_and_square, shared with MoveNozzle). Pump OH2 (first, as before), OH1, BB1–BB5; InlinePump OH3–OH6; new EquipKind::VerticalPump VS1–VS7 whose column hangs below its base by elev (the only kind allowed below grade in the nozzle test). The catalogue output carries variants\n\nWhy: Many types without many kinds",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Layout/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "layout-decision-93",
+   "type": "decision",
+   "app": "layout",
+   "label": "Machinery by type on the variants framework: Compressor…",
+   "date": "0.4.7",
+   "text": "Machinery by type on the variants framework: Compressor split/barrel/geared/screw, RecipCompressor throws \"2\"/\"4\"/\"6\" (4 and 6 with pulsation bottles), new kinds Driver (motor, motor_large, steam_turbine, gas_turbine; a plain motor has no nozzles, the only kind allowed none), Gearbox (parallel, epicyclic; LO/LD), PdPump (plunger, screw, gear, metering). Op::SetVariant updates only the datasheet's own type key (\"API 610 type\", \"Type\", \"Throws\"). package::kind_of maps PD pumps before centrifugal, then motor/turbine and gearbox\n\nWhy: One framework for every machine",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Layout/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "layout-decision-94",
+   "type": "decision",
+   "app": "layout",
    "label": "Parked: a shared \"Datum Library\" (data only: tables with…",
    "date": "0.1.4 (2026-11-08)",
    "text": "Parked: a shared \"Datum Library\" (data only: tables with sources, checks, a browsable web page; no generator, no installer). The tables keep being built now in Layout's catalogue, in the plug-in-pack format, so they can move there unchanged. Build the library repo when a second app needs the same table (Schema's pipe classes, Pipe's flange and valve weights, Mesh's fasteners); each app then copies a fixed version into its own build (fully offline). An in-app download and update channel only if the data grows large (vendor models)\n\nWhy: The user, after weighing it: today the overlap is mostly pipe sizes, apps release often enough to carry data updates, and the download channel is the costly part. Generators stay in each app (each needs its own form: ports, solids, elements)",
    "url": "https://github.com/Edgar-Mendonca/Datum-Layout/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "layout-decision-92",
+   "id": "layout-decision-95",
    "type": "decision",
    "app": "layout",
    "label": "Everything built for 0.1 shipped in 0.1.0, because the engine…",
@@ -28296,6 +28426,11 @@
   {
    "source": "hub",
    "target": "hub-session-76",
+   "kind": "session"
+  },
+  {
+   "source": "hub",
+   "target": "hub-session-77",
    "kind": "session"
   },
   {
@@ -33019,17 +33154,22 @@
    "kind": "then"
   },
   {
+   "source": "plot-v0.4.46",
+   "target": "plot-v0.4.47",
+   "kind": "then"
+  },
+  {
    "source": "app-plot",
-   "target": "plot-v0.4.46",
+   "target": "plot-v0.4.47",
    "kind": "released"
   },
   {
-   "source": "plot-v0.4.46",
-   "target": "plot-plan-0-4-47",
+   "source": "plot-v0.4.47",
+   "target": "plot-plan-0-4-x",
    "kind": "next"
   },
   {
-   "source": "plot-plan-0-4-47",
+   "source": "plot-plan-0-4-x",
    "target": "plot-plan-0-5",
    "kind": "next"
   },
@@ -34790,8 +34930,13 @@
   },
   {
    "source": "plot-decision-148",
-   "target": "tech-vite",
+   "target": "tech-python",
    "kind": "about"
+  },
+  {
+   "source": "plot-decision-148",
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "app-plot",
@@ -34800,11 +34945,21 @@
   },
   {
    "source": "plot-decision-149",
+   "target": "tech-vite",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-150",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-150",
    "target": "tech-numpy",
    "kind": "about"
   },
   {
-   "source": "plot-decision-149",
+   "source": "plot-decision-150",
    "target": "tech-scipy",
    "kind": "about"
   },
@@ -46104,12 +46259,17 @@
    "kind": "then"
   },
   {
+   "source": "schema-v0.11.16",
+   "target": "schema-v0.11.17",
+   "kind": "then"
+  },
+  {
    "source": "app-schema",
-   "target": "schema-v0.11.16",
+   "target": "schema-v0.11.17",
    "kind": "released"
   },
   {
-   "source": "schema-v0.11.16",
+   "source": "schema-v0.11.17",
    "target": "schema-plan-0-4",
    "kind": "next"
   },
@@ -46231,6 +46391,11 @@
   {
    "source": "app-schema",
    "target": "schema-file-crates-core-src-drawing-rs",
+   "kind": "contains"
+  },
+  {
+   "source": "app-schema",
+   "target": "schema-file-crates-core-src-symbols-rs-0-11-17",
    "kind": "contains"
   },
   {
@@ -47025,13 +47190,8 @@
   },
   {
    "source": "schema-decision-32",
-   "target": "schema-v0.11.16",
+   "target": "schema-v0.11.17",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-32",
-   "target": "schema-file-crates-core-src-drafting-rs",
-   "kind": "touches"
   },
   {
    "source": "app-schema",
@@ -47040,7 +47200,7 @@
   },
   {
    "source": "schema-decision-33",
-   "target": "schema-v0.11.16",
+   "target": "schema-v0.11.17",
    "kind": "in"
   },
   {
@@ -47050,7 +47210,7 @@
   },
   {
    "source": "schema-decision-34",
-   "target": "schema-v0.11.16",
+   "target": "schema-v0.11.17",
    "kind": "in"
   },
   {
@@ -47060,23 +47220,13 @@
   },
   {
    "source": "schema-decision-35",
-   "target": "schema-v0.11.15",
+   "target": "schema-v0.11.16",
    "kind": "in"
   },
   {
    "source": "schema-decision-35",
-   "target": "schema-file-crates-core-src-cleanup-rs",
+   "target": "schema-file-crates-core-src-drafting-rs",
    "kind": "touches"
-  },
-  {
-   "source": "schema-decision-35",
-   "target": "schema-file-crates-core-src-convert-rs",
-   "kind": "touches"
-  },
-  {
-   "source": "schema-decision-35",
-   "target": "app-pipe",
-   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47085,13 +47235,8 @@
   },
   {
    "source": "schema-decision-36",
-   "target": "schema-v0.11.15",
+   "target": "schema-v0.11.16",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-36",
-   "target": "schema-file-crates-core-src-pdfin-rs",
-   "kind": "touches"
   },
   {
    "source": "app-schema",
@@ -47100,7 +47245,7 @@
   },
   {
    "source": "schema-decision-37",
-   "target": "schema-v0.11.15",
+   "target": "schema-v0.11.16",
    "kind": "in"
   },
   {
@@ -47110,13 +47255,23 @@
   },
   {
    "source": "schema-decision-38",
-   "target": "schema-v0.11.14",
+   "target": "schema-v0.11.15",
    "kind": "in"
   },
   {
    "source": "schema-decision-38",
-   "target": "schema-file-crates-core-src-drawing-rs",
+   "target": "schema-file-crates-core-src-cleanup-rs",
    "kind": "touches"
+  },
+  {
+   "source": "schema-decision-38",
+   "target": "schema-file-crates-core-src-convert-rs",
+   "kind": "touches"
+  },
+  {
+   "source": "schema-decision-38",
+   "target": "app-pipe",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47125,8 +47280,13 @@
   },
   {
    "source": "schema-decision-39",
-   "target": "schema-v0.11.14",
+   "target": "schema-v0.11.15",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-39",
+   "target": "schema-file-crates-core-src-pdfin-rs",
+   "kind": "touches"
   },
   {
    "source": "app-schema",
@@ -47135,7 +47295,7 @@
   },
   {
    "source": "schema-decision-40",
-   "target": "schema-v0.11.14",
+   "target": "schema-v0.11.15",
    "kind": "in"
   },
   {
@@ -47145,13 +47305,13 @@
   },
   {
    "source": "schema-decision-41",
-   "target": "schema-v0.11.13",
+   "target": "schema-v0.11.14",
    "kind": "in"
   },
   {
    "source": "schema-decision-41",
-   "target": "app-plan",
-   "kind": "mentions"
+   "target": "schema-file-crates-core-src-drawing-rs",
+   "kind": "touches"
   },
   {
    "source": "app-schema",
@@ -47160,13 +47320,8 @@
   },
   {
    "source": "schema-decision-42",
-   "target": "schema-v0.11.13",
+   "target": "schema-v0.11.14",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-42",
-   "target": "app-pipe",
-   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47175,7 +47330,7 @@
   },
   {
    "source": "schema-decision-43",
-   "target": "schema-v0.11.12",
+   "target": "schema-v0.11.14",
    "kind": "in"
   },
   {
@@ -47185,8 +47340,13 @@
   },
   {
    "source": "schema-decision-44",
-   "target": "schema-v0.11.12",
+   "target": "schema-v0.11.13",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-44",
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47195,8 +47355,13 @@
   },
   {
    "source": "schema-decision-45",
-   "target": "schema-v0.11.12",
+   "target": "schema-v0.11.13",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-45",
+   "target": "app-pipe",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47205,7 +47370,7 @@
   },
   {
    "source": "schema-decision-46",
-   "target": "schema-v0.11.11",
+   "target": "schema-v0.11.12",
    "kind": "in"
   },
   {
@@ -47215,13 +47380,8 @@
   },
   {
    "source": "schema-decision-47",
-   "target": "schema-v0.11.11",
+   "target": "schema-v0.11.12",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-47",
-   "target": "schema-file-crates-core-src-tidy-rs",
-   "kind": "touches"
   },
   {
    "source": "app-schema",
@@ -47230,7 +47390,7 @@
   },
   {
    "source": "schema-decision-48",
-   "target": "schema-v0.11.11",
+   "target": "schema-v0.11.12",
    "kind": "in"
   },
   {
@@ -47254,13 +47414,18 @@
    "kind": "in"
   },
   {
+   "source": "schema-decision-50",
+   "target": "schema-file-crates-core-src-tidy-rs",
+   "kind": "touches"
+  },
+  {
    "source": "app-schema",
    "target": "schema-decision-51",
    "kind": "decided"
   },
   {
    "source": "schema-decision-51",
-   "target": "schema-v0.11.10",
+   "target": "schema-v0.11.11",
    "kind": "in"
   },
   {
@@ -47270,7 +47435,7 @@
   },
   {
    "source": "schema-decision-52",
-   "target": "schema-v0.11.10",
+   "target": "schema-v0.11.11",
    "kind": "in"
   },
   {
@@ -47280,7 +47445,7 @@
   },
   {
    "source": "schema-decision-53",
-   "target": "schema-v0.11.10",
+   "target": "schema-v0.11.11",
    "kind": "in"
   },
   {
@@ -47310,7 +47475,7 @@
   },
   {
    "source": "schema-decision-56",
-   "target": "schema-v0.11.9",
+   "target": "schema-v0.11.10",
    "kind": "in"
   },
   {
@@ -47320,7 +47485,7 @@
   },
   {
    "source": "schema-decision-57",
-   "target": "schema-v0.11.9",
+   "target": "schema-v0.11.10",
    "kind": "in"
   },
   {
@@ -47330,7 +47495,7 @@
   },
   {
    "source": "schema-decision-58",
-   "target": "schema-v0.11.8",
+   "target": "schema-v0.11.10",
    "kind": "in"
   },
   {
@@ -47340,13 +47505,8 @@
   },
   {
    "source": "schema-decision-59",
-   "target": "schema-v0.11.7",
+   "target": "schema-v0.11.9",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-59",
-   "target": "app-mesh",
-   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47355,7 +47515,7 @@
   },
   {
    "source": "schema-decision-60",
-   "target": "schema-v0.11.6",
+   "target": "schema-v0.11.9",
    "kind": "in"
   },
   {
@@ -47365,13 +47525,8 @@
   },
   {
    "source": "schema-decision-61",
-   "target": "schema-v0.11.5",
+   "target": "schema-v0.11.8",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-61",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-schema",
@@ -47380,8 +47535,13 @@
   },
   {
    "source": "schema-decision-62",
-   "target": "schema-v0.11.5",
+   "target": "schema-v0.11.7",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-62",
+   "target": "app-mesh",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47390,13 +47550,8 @@
   },
   {
    "source": "schema-decision-63",
-   "target": "schema-v0.11.4",
+   "target": "schema-v0.11.6",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-63",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-schema",
@@ -47405,8 +47560,13 @@
   },
   {
    "source": "schema-decision-64",
-   "target": "schema-v0.11.4",
+   "target": "schema-v0.11.5",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-64",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-schema",
@@ -47415,13 +47575,8 @@
   },
   {
    "source": "schema-decision-65",
-   "target": "schema-v0.11.3",
+   "target": "schema-v0.11.5",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-65",
-   "target": "app-mesh",
-   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47430,13 +47585,23 @@
   },
   {
    "source": "schema-decision-66",
-   "target": "app-plan",
-   "kind": "mentions"
+   "target": "schema-v0.11.4",
+   "kind": "in"
+  },
+  {
+   "source": "schema-decision-66",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-schema",
    "target": "schema-decision-67",
    "kind": "decided"
+  },
+  {
+   "source": "schema-decision-67",
+   "target": "schema-v0.11.4",
+   "kind": "in"
   },
   {
    "source": "app-schema",
@@ -47445,8 +47610,13 @@
   },
   {
    "source": "schema-decision-68",
-   "target": "schema-v0.5.0",
+   "target": "schema-v0.11.3",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-68",
+   "target": "app-mesh",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47455,18 +47625,13 @@
   },
   {
    "source": "schema-decision-69",
-   "target": "schema-v0.4.4",
-   "kind": "in"
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
    "target": "schema-decision-70",
    "kind": "decided"
-  },
-  {
-   "source": "schema-decision-70",
-   "target": "schema-v0.4.4",
-   "kind": "in"
   },
   {
    "source": "app-schema",
@@ -47475,7 +47640,7 @@
   },
   {
    "source": "schema-decision-71",
-   "target": "schema-v0.4.3",
+   "target": "schema-v0.5.0",
    "kind": "in"
   },
   {
@@ -47485,7 +47650,7 @@
   },
   {
    "source": "schema-decision-72",
-   "target": "schema-v0.4.2",
+   "target": "schema-v0.4.4",
    "kind": "in"
   },
   {
@@ -47495,7 +47660,7 @@
   },
   {
    "source": "schema-decision-73",
-   "target": "schema-v0.4.1",
+   "target": "schema-v0.4.4",
    "kind": "in"
   },
   {
@@ -47505,7 +47670,7 @@
   },
   {
    "source": "schema-decision-74",
-   "target": "schema-v0.4.0",
+   "target": "schema-v0.4.3",
    "kind": "in"
   },
   {
@@ -47515,7 +47680,7 @@
   },
   {
    "source": "schema-decision-75",
-   "target": "schema-v0.3.4",
+   "target": "schema-v0.4.2",
    "kind": "in"
   },
   {
@@ -47525,23 +47690,8 @@
   },
   {
    "source": "schema-decision-76",
-   "target": "schema-v0.3.4",
+   "target": "schema-v0.4.1",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-76",
-   "target": "app-sim",
-   "kind": "mentions"
-  },
-  {
-   "source": "schema-decision-76",
-   "target": "app-calc",
-   "kind": "mentions"
-  },
-  {
-   "source": "schema-decision-76",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-schema",
@@ -47550,7 +47700,7 @@
   },
   {
    "source": "schema-decision-77",
-   "target": "schema-v0.3.4",
+   "target": "schema-v0.4.0",
    "kind": "in"
   },
   {
@@ -47564,19 +47714,29 @@
    "kind": "in"
   },
   {
-   "source": "schema-decision-78",
-   "target": "schema-file-ui-src-help-tsx",
-   "kind": "touches"
-  },
-  {
    "source": "app-schema",
    "target": "schema-decision-79",
    "kind": "decided"
   },
   {
    "source": "schema-decision-79",
-   "target": "schema-v0.3.3",
+   "target": "schema-v0.3.4",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-79",
+   "target": "app-sim",
+   "kind": "mentions"
+  },
+  {
+   "source": "schema-decision-79",
+   "target": "app-calc",
+   "kind": "mentions"
+  },
+  {
+   "source": "schema-decision-79",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-schema",
@@ -47585,7 +47745,7 @@
   },
   {
    "source": "schema-decision-80",
-   "target": "schema-v0.3.2",
+   "target": "schema-v0.3.4",
    "kind": "in"
   },
   {
@@ -47595,8 +47755,13 @@
   },
   {
    "source": "schema-decision-81",
-   "target": "schema-v0.3.1",
+   "target": "schema-v0.3.4",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-81",
+   "target": "schema-file-ui-src-help-tsx",
+   "kind": "touches"
   },
   {
    "source": "app-schema",
@@ -47605,7 +47770,7 @@
   },
   {
    "source": "schema-decision-82",
-   "target": "schema-v0.3.1",
+   "target": "schema-v0.3.3",
    "kind": "in"
   },
   {
@@ -47615,7 +47780,7 @@
   },
   {
    "source": "schema-decision-83",
-   "target": "schema-v0.3.0",
+   "target": "schema-v0.3.2",
    "kind": "in"
   },
   {
@@ -47625,7 +47790,7 @@
   },
   {
    "source": "schema-decision-84",
-   "target": "schema-v0.3.0",
+   "target": "schema-v0.3.1",
    "kind": "in"
   },
   {
@@ -47635,7 +47800,7 @@
   },
   {
    "source": "schema-decision-85",
-   "target": "schema-v0.3.0",
+   "target": "schema-v0.3.1",
    "kind": "in"
   },
   {
@@ -47645,7 +47810,7 @@
   },
   {
    "source": "schema-decision-86",
-   "target": "schema-v0.2.0",
+   "target": "schema-v0.3.0",
    "kind": "in"
   },
   {
@@ -47655,7 +47820,7 @@
   },
   {
    "source": "schema-decision-87",
-   "target": "schema-v0.2.0",
+   "target": "schema-v0.3.0",
    "kind": "in"
   },
   {
@@ -47665,7 +47830,7 @@
   },
   {
    "source": "schema-decision-88",
-   "target": "schema-v0.2.0",
+   "target": "schema-v0.3.0",
    "kind": "in"
   },
   {
@@ -47709,16 +47874,6 @@
    "kind": "in"
   },
   {
-   "source": "schema-decision-92",
-   "target": "app-sim",
-   "kind": "mentions"
-  },
-  {
-   "source": "schema-decision-92",
-   "target": "app-pipe",
-   "kind": "mentions"
-  },
-  {
    "source": "app-schema",
    "target": "schema-decision-93",
    "kind": "decided"
@@ -47735,13 +47890,8 @@
   },
   {
    "source": "schema-decision-94",
-   "target": "schema-v0.1.12",
+   "target": "schema-v0.2.0",
    "kind": "in"
-  },
-  {
-   "source": "schema-decision-94",
-   "target": "app-plan",
-   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47750,8 +47900,18 @@
   },
   {
    "source": "schema-decision-95",
-   "target": "schema-v0.1.12",
+   "target": "schema-v0.2.0",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-95",
+   "target": "app-sim",
+   "kind": "mentions"
+  },
+  {
+   "source": "schema-decision-95",
+   "target": "app-pipe",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47760,7 +47920,7 @@
   },
   {
    "source": "schema-decision-96",
-   "target": "schema-v0.1.12",
+   "target": "schema-v0.2.0",
    "kind": "in"
   },
   {
@@ -47770,8 +47930,13 @@
   },
   {
    "source": "schema-decision-97",
-   "target": "schema-v0.1.11",
+   "target": "schema-v0.1.12",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-97",
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -47780,7 +47945,7 @@
   },
   {
    "source": "schema-decision-98",
-   "target": "schema-v0.1.11",
+   "target": "schema-v0.1.12",
    "kind": "in"
   },
   {
@@ -47790,7 +47955,7 @@
   },
   {
    "source": "schema-decision-99",
-   "target": "schema-v0.1.11",
+   "target": "schema-v0.1.12",
    "kind": "in"
   },
   {
@@ -47810,7 +47975,7 @@
   },
   {
    "source": "schema-decision-101",
-   "target": "schema-v0.1.10",
+   "target": "schema-v0.1.11",
    "kind": "in"
   },
   {
@@ -47820,7 +47985,7 @@
   },
   {
    "source": "schema-decision-102",
-   "target": "schema-v0.1.10",
+   "target": "schema-v0.1.11",
    "kind": "in"
   },
   {
@@ -47830,7 +47995,7 @@
   },
   {
    "source": "schema-decision-103",
-   "target": "schema-v0.1.10",
+   "target": "schema-v0.1.11",
    "kind": "in"
   },
   {
@@ -47840,7 +48005,7 @@
   },
   {
    "source": "schema-decision-104",
-   "target": "schema-v0.1.9",
+   "target": "schema-v0.1.10",
    "kind": "in"
   },
   {
@@ -47850,7 +48015,7 @@
   },
   {
    "source": "schema-decision-105",
-   "target": "schema-v0.1.9",
+   "target": "schema-v0.1.10",
    "kind": "in"
   },
   {
@@ -47860,7 +48025,7 @@
   },
   {
    "source": "schema-decision-106",
-   "target": "schema-v0.1.9",
+   "target": "schema-v0.1.10",
    "kind": "in"
   },
   {
@@ -47870,7 +48035,7 @@
   },
   {
    "source": "schema-decision-107",
-   "target": "schema-v0.1.8",
+   "target": "schema-v0.1.9",
    "kind": "in"
   },
   {
@@ -47880,7 +48045,7 @@
   },
   {
    "source": "schema-decision-108",
-   "target": "schema-v0.1.8",
+   "target": "schema-v0.1.9",
    "kind": "in"
   },
   {
@@ -47890,7 +48055,7 @@
   },
   {
    "source": "schema-decision-109",
-   "target": "schema-v0.1.7",
+   "target": "schema-v0.1.9",
    "kind": "in"
   },
   {
@@ -47900,7 +48065,7 @@
   },
   {
    "source": "schema-decision-110",
-   "target": "schema-v0.1.6",
+   "target": "schema-v0.1.8",
    "kind": "in"
   },
   {
@@ -47910,7 +48075,7 @@
   },
   {
    "source": "schema-decision-111",
-   "target": "schema-v0.1.6",
+   "target": "schema-v0.1.8",
    "kind": "in"
   },
   {
@@ -47920,7 +48085,7 @@
   },
   {
    "source": "schema-decision-112",
-   "target": "schema-v0.1.5",
+   "target": "schema-v0.1.7",
    "kind": "in"
   },
   {
@@ -47930,7 +48095,7 @@
   },
   {
    "source": "schema-decision-113",
-   "target": "schema-v0.1.5",
+   "target": "schema-v0.1.6",
    "kind": "in"
   },
   {
@@ -47940,7 +48105,7 @@
   },
   {
    "source": "schema-decision-114",
-   "target": "schema-v0.1.5",
+   "target": "schema-v0.1.6",
    "kind": "in"
   },
   {
@@ -47980,7 +48145,7 @@
   },
   {
    "source": "schema-decision-118",
-   "target": "schema-v0.1.3",
+   "target": "schema-v0.1.5",
    "kind": "in"
   },
   {
@@ -47990,7 +48155,7 @@
   },
   {
    "source": "schema-decision-119",
-   "target": "schema-v0.1.3",
+   "target": "schema-v0.1.5",
    "kind": "in"
   },
   {
@@ -47999,34 +48164,29 @@
    "kind": "decided"
   },
   {
+   "source": "schema-decision-120",
+   "target": "schema-v0.1.5",
+   "kind": "in"
+  },
+  {
    "source": "app-schema",
    "target": "schema-decision-121",
    "kind": "decided"
   },
   {
    "source": "schema-decision-121",
-   "target": "schema-file-src-tauri-src-main-rs",
-   "kind": "touches"
-  },
-  {
-   "source": "schema-decision-121",
-   "target": "app-plan",
-   "kind": "mentions"
-  },
-  {
-   "source": "schema-decision-121",
-   "target": "app-pipe",
-   "kind": "mentions"
-  },
-  {
-   "source": "schema-decision-121",
-   "target": "hub",
-   "kind": "family-wide"
+   "target": "schema-v0.1.3",
+   "kind": "in"
   },
   {
    "source": "app-schema",
    "target": "schema-decision-122",
    "kind": "decided"
+  },
+  {
+   "source": "schema-decision-122",
+   "target": "schema-v0.1.3",
+   "kind": "in"
   },
   {
    "source": "app-schema",
@@ -48040,8 +48200,23 @@
   },
   {
    "source": "schema-decision-124",
+   "target": "schema-file-src-tauri-src-main-rs",
+   "kind": "touches"
+  },
+  {
+   "source": "schema-decision-124",
    "target": "app-plan",
    "kind": "mentions"
+  },
+  {
+   "source": "schema-decision-124",
+   "target": "app-pipe",
+   "kind": "mentions"
+  },
+  {
+   "source": "schema-decision-124",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-schema",
@@ -48060,7 +48235,7 @@
   },
   {
    "source": "schema-decision-127",
-   "target": "app-sim",
+   "target": "app-plan",
    "kind": "mentions"
   },
   {
@@ -48080,8 +48255,8 @@
   },
   {
    "source": "schema-decision-130",
-   "target": "schema-v0.1.0",
-   "kind": "in"
+   "target": "app-sim",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -48089,24 +48264,9 @@
    "kind": "decided"
   },
   {
-   "source": "schema-decision-131",
-   "target": "schema-v0.1.1",
-   "kind": "in"
-  },
-  {
    "source": "app-schema",
    "target": "schema-decision-132",
    "kind": "decided"
-  },
-  {
-   "source": "schema-decision-132",
-   "target": "schema-v0.1.3",
-   "kind": "in"
-  },
-  {
-   "source": "schema-decision-132",
-   "target": "app-pipe",
-   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -48115,7 +48275,7 @@
   },
   {
    "source": "schema-decision-133",
-   "target": "schema-v0.1.3",
+   "target": "schema-v0.1.0",
    "kind": "in"
   },
   {
@@ -48125,7 +48285,7 @@
   },
   {
    "source": "schema-decision-134",
-   "target": "schema-v0.1.2",
+   "target": "schema-v0.1.1",
    "kind": "in"
   },
   {
@@ -48135,8 +48295,13 @@
   },
   {
    "source": "schema-decision-135",
-   "target": "schema-v0.1.1",
+   "target": "schema-v0.1.3",
    "kind": "in"
+  },
+  {
+   "source": "schema-decision-135",
+   "target": "app-pipe",
+   "kind": "mentions"
   },
   {
    "source": "app-schema",
@@ -48145,7 +48310,7 @@
   },
   {
    "source": "schema-decision-136",
-   "target": "schema-v0.1.1",
+   "target": "schema-v0.1.3",
    "kind": "in"
   },
   {
@@ -48155,7 +48320,7 @@
   },
   {
    "source": "schema-decision-137",
-   "target": "schema-v0.1.1",
+   "target": "schema-v0.1.2",
    "kind": "in"
   },
   {
@@ -48165,16 +48330,46 @@
   },
   {
    "source": "schema-decision-138",
+   "target": "schema-v0.1.1",
+   "kind": "in"
+  },
+  {
+   "source": "app-schema",
+   "target": "schema-decision-139",
+   "kind": "decided"
+  },
+  {
+   "source": "schema-decision-139",
+   "target": "schema-v0.1.1",
+   "kind": "in"
+  },
+  {
+   "source": "app-schema",
+   "target": "schema-decision-140",
+   "kind": "decided"
+  },
+  {
+   "source": "schema-decision-140",
+   "target": "schema-v0.1.1",
+   "kind": "in"
+  },
+  {
+   "source": "app-schema",
+   "target": "schema-decision-141",
+   "kind": "decided"
+  },
+  {
+   "source": "schema-decision-141",
    "target": "schema-v0.1.0",
    "kind": "in"
   },
   {
-   "source": "schema-decision-138",
+   "source": "schema-decision-141",
    "target": "schema-file-crates-core-src-api-rs",
    "kind": "touches"
   },
   {
-   "source": "schema-decision-138",
+   "source": "schema-decision-141",
    "target": "schema-file-crates-core-examples-serve-rs",
    "kind": "touches"
   },
@@ -48939,6 +49134,16 @@
    "kind": "shipped"
   },
   {
+   "source": "app-schema",
+   "target": "schema-session-74",
+   "kind": "session"
+  },
+  {
+   "source": "schema-session-74",
+   "target": "schema-v0.11.17",
+   "kind": "shipped"
+  },
+  {
    "source": "hub",
    "target": "app-layout",
    "kind": "app"
@@ -49234,12 +49439,22 @@
    "kind": "then"
   },
   {
+   "source": "layout-v0.4.5",
+   "target": "layout-v0.4.6",
+   "kind": "then"
+  },
+  {
+   "source": "layout-v0.4.6",
+   "target": "layout-v0.4.7",
+   "kind": "then"
+  },
+  {
    "source": "app-layout",
-   "target": "layout-v0.4.5",
+   "target": "layout-v0.4.7",
    "kind": "released"
   },
   {
-   "source": "layout-v0.4.5",
+   "source": "layout-v0.4.7",
    "target": "layout-plan-0-1",
    "kind": "next"
   },
@@ -50590,23 +50805,8 @@
   },
   {
    "source": "layout-decision-91",
-   "target": "layout-v0.1.4",
+   "target": "layout-v0.4.6",
    "kind": "in"
-  },
-  {
-   "source": "layout-decision-91",
-   "target": "app-mesh",
-   "kind": "mentions"
-  },
-  {
-   "source": "layout-decision-91",
-   "target": "app-pipe",
-   "kind": "mentions"
-  },
-  {
-   "source": "layout-decision-91",
-   "target": "app-schema",
-   "kind": "mentions"
   },
   {
    "source": "app-layout",
@@ -50615,6 +50815,51 @@
   },
   {
    "source": "layout-decision-92",
+   "target": "layout-v0.4.6",
+   "kind": "in"
+  },
+  {
+   "source": "app-layout",
+   "target": "layout-decision-93",
+   "kind": "decided"
+  },
+  {
+   "source": "layout-decision-93",
+   "target": "layout-v0.4.7",
+   "kind": "in"
+  },
+  {
+   "source": "app-layout",
+   "target": "layout-decision-94",
+   "kind": "decided"
+  },
+  {
+   "source": "layout-decision-94",
+   "target": "layout-v0.1.4",
+   "kind": "in"
+  },
+  {
+   "source": "layout-decision-94",
+   "target": "app-mesh",
+   "kind": "mentions"
+  },
+  {
+   "source": "layout-decision-94",
+   "target": "app-pipe",
+   "kind": "mentions"
+  },
+  {
+   "source": "layout-decision-94",
+   "target": "app-schema",
+   "kind": "mentions"
+  },
+  {
+   "source": "app-layout",
+   "target": "layout-decision-95",
+   "kind": "decided"
+  },
+  {
+   "source": "layout-decision-95",
    "target": "layout-v0.1.0",
    "kind": "in"
   },
