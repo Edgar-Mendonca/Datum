@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.11 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.12 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -276,6 +276,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.9 (2026-12-03): a cleaner timeline strip (date scale above a framed band, names inside bars, milestone names without overlaps, a TODAY flag, start and finish columns set off by lines), the timeline, formula bar and task sheet set apart, and the project summary row renamed in place; from the user's screenshots. Parity moves to 0.11.10.
 - Plan 0.11.10 (2026-12-03): security update, the spreadsheet reader moved to calamine 0.39 after a new advisory (crafted .xls, .xlsb or .ods files could crash the import); found by the dependency check in CI.
 - Plan 0.11.11 (2026-12-05): dashboard progress cards follow the plan's percent decimals (no "-0.0%", signed variance); the timeline strip's height is adjustable and compact on short windows; from the user's screenshots of a real plan.
+- Plan 0.11.12 (2026-12-05): progress only when meant: Update Project defaults to moving the status date only and previews and confirms before recording progress as planned; a Status Date dialog; assumed progress is marked and listed by Check Schedule. From the user finding progress they had not entered in a real plan.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
