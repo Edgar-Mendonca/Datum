@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.19 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.20 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -284,6 +284,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.17 (2026-12-08): man-hours by package and discipline for a master and its subplans (planned from the baseline against earned, weekly or monthly, hours or people, histogram, workbook with Summary, Monthly, Weekly, By package and Detail).
 - Plan 0.11.18 (2026-12-08): calmer, square plan tabs (one line in the project's colour, the master marked ◆ M, no badges), short tab names, a project colour chosen from eight, Add to Project for a plain tab; a framed ribbon fold button and status bar dividers.
 - Plan 0.11.19 (2026-12-09): a project's tabs fold into one chip, tabs shrink to fit with a ▾ list of every open plan, more space above the timeline.
+- Plan 0.11.20 (2026-12-09): an HSE module (off until switched on): a monthly safety log, the HSE pyramid at six levels, LTIFR and TRIR per 1,000,000 h (or 200,000), days and man-hours since the last lost time injury, man-hours from the plan's earned hours unless typed, a master adding its subplans' logs, a workbook and a dashboard tile.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
