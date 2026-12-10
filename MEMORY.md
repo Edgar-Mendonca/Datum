@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.25 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.26 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -290,6 +290,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.23 (2026-12-10): the Home page in sections like the family's other apps (New, Templates with filter chips, Examples, Recent plans as cards grouped by project with Open all); % Complete as a thin bar, a filled cell or the number; unfavourable variances in red (an option); the project summary row takes formatting; Text Styles by row kind.
 - Plan 0.11.24 (2026-12-10): two-tone icons like Mesh and Flow (dark outline, a pale fill that means something, one accent; fills from CSS variables, darker in the dark theme): every side-bar view with its own icon, the ribbon's main buttons redrawn.
 - Plan 0.11.25 (2026-12-10): the rest of the ribbon's icons in the same two-tone style; border, line and alignment glyphs stay plain.
+- Plan 0.11.26 (2026-12-10): ▲▼ arrows on duration, date, percentage and number cells and Details boxes (dates by working day, % by 5; saved once on Enter or leaving the cell; Ctrl+Up/Down); fixed the filled % Complete (a CSS class clash drew a small square) and the Details General tab's shifted rows.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
