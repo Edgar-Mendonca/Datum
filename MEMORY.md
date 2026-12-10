@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.22 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.23 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -287,6 +287,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.20 (2026-12-09): an HSE module (off until switched on): a monthly safety log, the HSE pyramid at six levels, LTIFR and TRIR per 1,000,000 h (or 200,000), days and man-hours since the last lost time injury, man-hours from the plan's earned hours unless typed, a master adding its subplans' logs, a workbook and a dashboard tile.
 - Plan 0.11.21 (2026-12-09): HSE written out as Health, Safety and Environment (HSE); the pyramid copied and saved like the charts; LTIFR and TRIR targets; twelve-month rolling rates; the pyramid's ratios; By plan in a master; month names and the partial status month.
 - Plan 0.11.22 (2026-12-10): a second calendar beside the Gregorian dates (issue #12, closed): Hijri, Persian, Hebrew, Chinese and others, display only; Project XML that opens in other scheduling programs with the same dates (dated assignments, Fixed Duration, exact holds for links to other plans, level-of-effort as fixed bars, started tasks to their finish, week length from the calendar).
+- Plan 0.11.23 (2026-12-10): the Home page in sections like the family's other apps (New, Templates with filter chips, Examples, Recent plans as cards grouped by project with Open all); % Complete as a thin bar, a filled cell or the number; unfavourable variances in red (an option); the project summary row takes formatting; Text Styles by row kind.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
