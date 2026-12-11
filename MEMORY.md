@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.29 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.30 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -294,6 +294,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.27 (2026-12-10): a typed finish on a task under way holds (the work left after the status date ends on that day; the % stays, the duration follows).
 - Plan 0.11.28 (2026-12-10): Project Setup reworked in the Options look (eight steps, working days and hours set on the spot, a Scheduling step, a summary and Finish setup); Progress › Clear Baseline (also all baselines at once); Align left fixed on number columns; ▲▼ inside the cell, not on dates.
 - Plan 0.11.29 (2026-12-11): the File page bar in white on blue again (icon colours are now theme variables) and fitting any window height.
+- Plan 0.11.30 (2026-12-11): % Complete to 2 decimals (Mark on Track claims the exact planned %, so no false negative variance); Mark on Track clears an Expected Finish; ▲▼ flush inside number cells, none on %.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)

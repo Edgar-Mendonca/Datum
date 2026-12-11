@@ -994,7 +994,7 @@
    "app": "hub",
    "label": "Session 55 (from Datum Plan's chat…",
    "date": "2026-11-09",
-   "text": "· A full comparison of Datum Plan with the main planning tools. Ahead: reports, sheets, the registers, openness, speed. Gaps: XER exchange, schedule quality, delay analysis, what-if scenarios, risk depth. Not to do: a server or shared database (the user works alone), 4D, timesheets, enterprise finance.\n· Plan's new roadmap: 0.8.0 XER files you can send, 0.8.1 schedule quality, 0.8.2 and 0.8.3 delay analysis (neutral, by the data available), 0.8.4 what-if scenarios, 0.8.5 risk depth; numbering continues 0.8.6 and on. \"Working together\" dropped.\n· Plan 0.8.0: Export to XER asks the version, carries activity codes, custom fields, steps and notes, and reports what went in; import reads them back.\n· Plan 0.8.1: schedule quality: a health score (weighted checks, weights kept with the plan, a score in each snapshot and its trend), Compare Projects as a full change log with export, ghost bars, and a milestone trend chart.\n· Plan 0.8.2: delay analysis part one: what the plan holds and which methods can run, as-planned against as-built, windows between snapshots, export; neutral (measures, does not assign responsibility).\n· Plan 0.8.3: delay analysis part two: a register of delay events (extra days, holds, new activities) and time impact, impacted as-planned and collapsed as-built, each saying which plan it ran on.\n· Plan 0.8.4: what-if scenarios: copies saved beside the plan, compared with it (change log, ghost bars) and merged back kind by kind.\n· Plan 0.8.5: deeper schedule risk: tasks that move together, joint confidence of finish and cost, risks with their own chance and delay range. The 0.8 plan from the comparison is complete.\n· Plan 0.8.6: S-curves read planned and actual on the status date (they matched the KPIs, the curve did not look it); charts copied to documents are drawn page-wide and sharp.\n· Plan 0.8.7: risk register fixes: the probability × impact matrix follows the register; Link tasks… in the register.\n· Plan 0.8.8: sheet tabs can be dragged in the installed app (the window no longer takes drags for file drops); editing a merged cell no longer shows its text twice. Next: a Sheets overhaul (engine update, behaviour check, UI).\n· Plan 0.8.9: Sheets daily-use check with a live harness on the real engine (63 checks); fixed Percent Style, merge keeping hidden values, copy now pastes into Word as a table; added Sum/Average/Count of the selection.\n· Plan 0.8.10: the Gantt's Project Summary Task tick (and the other Show/Hide and bar ticks) is kept across restarts (user bug).\n· Plan 0.8.11: plans reopen the way they were left (each plan's view kept by its file, layout per computer; tabs no longer share a view).\n· Plan 0.8.12: S-curves drawn as in a progress report (period bars, cumulative curves on two axes, data date under a centred title) with a Format dialog (user: they looked unprofessional next to the spreadsheet's).\n· Plan 0.8.13: S-curves saved to a workbook (Weekly and Monthly sheets, figures and an editable native chart) and to a plan sheet (user: wanted spreadsheet-quality, editable S-curves).\n· Plan 0.8.14: baseline lock/unlock (Progress › Unlock Baseline lets baseline dates be typed; plans open locked).\n· Plan 0.8.15: project summary row shows Baseline % Complete; percentages with 0–2 decimals (Gantt Chart Tools › Format › Percent).\n· Plan 0.8.16: Spelling (Home › Proofing, F7) with English UK/US dictionaries and the user's own words.\n· Plan 0.9.0: AI Link: Claude (Claude Desktop) reads and changes the open plan live through the window (MCP, 25 tools, every change an Undo step; off by default, local only). Came out of a comparison with the open-source and commercial planners.\n· Plan 0.9.2: AI Link set 1, 26 more tools (51): resources and assignments, calendars and exceptions, activity codes, custom fields, constraints, deadlines, notes, filters and outline. Sets 2 and 3 (0.9.3, 0.9.4) follow.\n· Plan 0.9.3: Add to Claude, a one-click Claude Desktop extension (.mcpb) instead of editing Claude's settings file. Other apps could use the same pattern for their own AI links.\n· Plan 0.9.4: AI Link set 2 (76 tools: risks, delays, snapshots, reports, earned value, health, levelling, updating), tools marked read-only or changing, three ready-made requests (MCP prompts). Checked against PlanCraft's way (server + command line, no one-click install).\n· Plan 0.9.5: AI Link set 3, 101 tools (registers, baselines, sheets and formats, dashboards, exports). The AI tool plan (0.9.2–0.9.5) is complete; next is Task Path (0.9.6).\n· Plan 0.9.6: Task Path (Schedule › Paths: driving predecessors, predecessors, driven successors, successors coloured in the sheet and Gantt) and 7 more AI tools (108). Next: work contours (0.9.7).\n· Plan README rewritten (what makes it different; the AI Link in general words, Claude named once as the current link) and new pictures on its app page (Gantt, dashboards, sheets, schedule risk), taken with README=1 node tests_ui/guide_shots.cjs in the Plan repo.\n· Plan 0.9.7: the AI Link's labels in general words (AI group, AI Link on, Add to Claude Desktop), after checking Anthropic's legal page: MCP through Claude Desktop or Claude Code is fine; a panel driven by the user's Claude login is not (not built). Family rule for any app's AI link: name Claude only as the app it works with, never as our feature's name.\n· Plan 0.9.8: the AI Link's install steps as they really go (drag Datum Plan.mcpb onto Claude Desktop › Settings › Extensions; it opens by itself only on some computers); export tools marked as writing.\n· Plan 0.9.9: the AI Link survives a second copy of the app; columns tools (110). Lesson for every app's AI link: when a tool is missing, the assistant falls back to screen control, so cover every command with a tool, keep the link file per window, and tell the assistant to use only the tools. Next for Plan (user): an AI-tools drive before the roadmap.\n· Plan 0.9.10: AI tools batch 1 of 5 (127 tools): the assistant drives the window (views, filters, zoom, selection, panes) and opens, saves and closes plans; docs/AI-TOOLS.md maps every command to a tool (a pattern for the other apps). Extensions must declare tools_generated, or Claude Desktop shows only the manifest's tools.\n· Plan 0.9.11: AI tools batch 2 of 5 (147 tools): project settings and options, looks (titles, bar colours, conditional formatting), report notes, task and resource details, rules of credit, spelling, find and replace.\n· Plan 0.9.12: AI tools batch 3 of 5 (162 tools): Sheets in full (rows, columns, cells, merge, freeze, conditional formatting, notes, hide, tab colour, heights, sort, duplicates, pictures).\n· Plan 0.9.13: AI tools batch 4 of 5 (182 tools): many plans (links between plans, subplans, apply setup, scenarios, compare, portfolio, resource pool, import).\n· Plan 0.9.14: AI tools batch 5 of 5 (190 tools): print and reports (page setup, a view or report as PDF in Downloads, Report Builder, period notes); every window command now has a tool. Next: 0.9.15 work contours.\n· Plan 0.9.15: fix, printed Gantt links drawn whole (row lines had been painted over the links). Planned items after it move up by one (work contours 0.9.16).\n· Plan 0.9.16: print wraps long text in every column (predecessors and other text columns, long headings); work contours move to 0.9.17.\n· Plan 0.9.17: the status date in the status bar (bold, amber when over a week old, click to change). Approved next: spreadsheet-style charts for the whole app (0.9.18 engine and Sheets charts, 0.9.19 dashboards and views); dashboard layout after.\n· Plan 0.9.18: charts in Sheets (Insert › Chart, Format Chart, saved chart styles, vector print, native workbook charts; 193 AI tools). Next: 0.9.19 dashboards and views on the same charts.\n· Plan 0.9.19: every view and dashboard chart on the same vector engine, Format chart on each (look kept with the plan), old chart library removed. Next: dashboards (layout, filters, drill-down, templates), as the user decides.\n· Plan 0.9.20: work on a chart directly: values under the pointer, click a part to select it and double-click to format it, the chart's own right-click menu (type, select data, templates, pictures, order), title edited in place, Delete per part. Next: 0.9.21 Chart Tools tab + side buttons + chart type dialog; 0.9.22 select data, data table, chart sheets. Dashboards on hold.\n· Plan 0.9.21: Chart Tools: a Chart Design ribbon tab while a sheet chart is selected (elements, quick layouts, colours, styles drawn with the chart's data, switch row/column, select data, chart type), the + / brush / funnel buttons beside the chart (the funnel hides series or categories, cells unchanged), and a Change Chart Type dialog with previews and a Combo tab. Next: 0.9.22 select data, data table, chart sheets.\n· Plan 0.9.22: Select Data (ranges picked on the sheet), chart sheets and Move Chart, a data table under the chart, one bar's own colour, month date axes with label angle and interval, data label content and position, empty cells as gaps, zero or joined. The chart track (0.9.18 to 0.9.22) is complete; next by the roadmap: work contours, unless the user picks the dashboards or the register work.\n· Plan 0.9.23: fixes found in use: a chart drags smoothly and stays where dropped (cell + offset), File closes the Format pane, text-free style previews, the Format pane never covers the chart, no buttons over the chart, and Task Mode and other list cells in two clicks (▾ on hover; double-click or Alt+Down opens the list). Work contours moved to 0.9.24.\n· Plan 0.9.24: small icons for every chart command (right-click menu, Chart Design ribbon, Add Chart Element, the + box, Format pane tabs) and for every command of a sheet cell's menu. Work contours moved to 0.9.25.\n· Plan 0.9.25: Resource Names and lookup fields in two clicks (▾ list; one click per person, units kept). Comparison redone (PlanCraft 0.5.0, ProjectCraft 0.0.1); roadmap proposed: registers from pasted sheets, dashboards, Multiple Baselines Gantt + Milestones view, resource depth, Mac/Linux builds (waiting on the user).\n· Plan 0.9.26: the Document Register follows each client's rules: return codes with their meaning (accepts or resubmit), named classes with their own steps (purposes, sent or returned, codes that count, weight, own days), register templates in the app options; checked privately against a real client register (identical planned dates and progress).\n· Plan 0.9.27: fixes seen in screenshots of the window (register settings with the classes full width, register Progress charts at full height, return codes shown in the transmittal log).\n· Plan 0.9.28: the Document Register rebuilt as spreadsheets after the user's mock-up review: register and transmittal log grids (type, paste from a workbook, fill down, lists that drop down), Settings in tabs with Lists, own columns (formulas per document), status words and Delete register; Log submission and Log return for many documents; the document card; transmittals with a cover sheet; settings-sheet import; Documents[…] and Transmittals[…] in sheet formulas. Procurement next in the same way.\n· Plan 0.9.29: a formula bar above the register grids (the selected cell whole, editable), from the user's screenshot.\n· Plan 0.9.30: the Procurement Register rebuilt as spreadsheets like the Document Register (register and expediting log grids, record milestone and note for many, order card, lists, own columns, status words, templates, delete, settings-sheet import, Orders[…]/Expediting[…] in Sheets); shared register code.\n· Plan 0.9.31: the AI Link reaches Claude Code (two commands to copy: the plan open in the window, or plan files without it); Datum Plan.exe --mcp-file and datum-cli mcp now serve every one-plan tool on files. Agreed next: register layout (dashboard + bottom tabs), Contract Register, Task Board, Milestones + several baselines, Workload; Timesheet skipped.\n· Plan 0.9.32: the registers as workbooks: Document, Procurement and Contract open on a Dashboard (key figures, what needs attention, S-curves, breakdowns), with tabs along the bottom as in Sheets and the grids filling the window.\n· Plan 0.9.33: the Contract Register: contract dates, payments, variations, notices with their time bars, guarantees and insurances, invoices and obligations as grids on bottom tabs with badges and a Dashboard of what needs attention; contract tables in sheet formulas; AI tools for many documents or orders at once.\n· Plan 0.9.34: the Task Board: tasks as cards by status or any field, swimlanes, drag sets actual start or finish, critical edge, float, steps, people and the vendor documents and orders a task waits for (blocked by itself when they are late), Blocked with reasons, look-ahead, WIP limits, Print A3; the same board for documents and orders.\n· Plan 0.9.35: a Milestones view (every milestone against each baseline, deadline and contract date, float, days moved since the last period close, status, a chart of baselines and forecast) and up to three more baselines drawn under the Gantt bars, each in its own colour.\n· Plan 0.9.36: the Workload view: people against weeks or months by trade, hours booked against capacity (red when over on any day), peak per person, open a person to their tasks and drag one to someone else or to a later week. The agreed order after the review of the other planning tool is done (Timesheet skipped).\n· Plan 0.9.37: hardening, a full audit of every calculation after faults turned up in another app: 118 audit tests across scheduling, progress and cost, analysis, registers, files and sheets, many plans and window dates; every fault they proved is fixed (about 75), with all checks, live tests and speed checks passing.\n· Plan 0.9.38: work contours: a Work Contour column (flat, back or front loaded, peaks, bell, turtle or a custom curve) shapes how each person's hours fall over a task; usage, workload, manpower and the S-curves follow it; Project XML keeps it.\n· Plan 0.9.39: type a person's hours per day in Task and Resource Usage (by Days); the work and cost follow the typed days and the dates stay.\n· Plan 0.9.40: roles: generic resources (a Mechanical Engineer × 2) planned before names are known; Assign people lists who could take the role's tasks (trade first, free hours on its days) and hands them over.\n· Plan 0.9.41: Expected Finish for tasks under way (remaining work fits the date; XER both ways); a finish no earlier than a day off now rolls to the next working day.\n· Plan 0.10.0: risk branching: a risk can carry activities (days, range, cost) that Schedule Risk adds only in the runs where it happens; each risk's effect on the finish in days.\n· Plan 0.10.1: weather in schedule risk: each calendar can lose a share of its working days by month; Schedule Risk loses them at random in each run, so outdoor work slips by season.\n· Plan 0.11.0: the time-scaled logic diagram (Logic view): bars on the timescale packed into lanes, each chain on one line, links, bands by phase, zoom and print.\n· Plan 0.11.1: the time-location view (chainage against time, for pipelines and roads) and the closing audit of everything added since 0.9.37 (16 tests, 9 faults fixed). The plan agreed for the owner's travel is done.\n· Plan 0.11.2: the Logic view opened with \"invalid args\" in the app (issue #3 from the owner, handled by the scheduled issue check); command argument names fixed, with a test over every command; url 2.5.9 for a new advisory.\n· Plan 0.11.3: the Logic and Location views show their legend at the top, in a box like the Network Diagram's (issue #5 from the owner, fixed by the scheduled issue check).\n· Plan 0.11.4: the S-curve page scrolls again (issue #8); for large plans on a laptop screen the ribbon collapses to its tabs (Ctrl+F1) and the Logic view gets Fit, zoom, drag and a date ruler that stays at the top (issue #7); cookie 0.18.3 for a new advisory.\n· Plan 0.11.5 (2026-11-28, quality of life at the user's request, numbered in small steps): Wrap Text for task sheet columns with the Gantt following the taller rows, find bar (Ctrl+F) and Go To (Ctrl+G), shortcuts in ribbon tooltips and F1, the window title names the file, Insert Task Below, measured Best Fit, register widths kept with the plan, confirmations before deleting summaries and calendars, Unsaved and sort chips, Gantt zoom keys, Today and SS/FF drag links. Parity with the desktop scheduler moves to 0.11.6.\n· Plan 0.11.6 (2026-11-28, quality of life 2): editing a wrapped cell fixed (the box covers and wraps the cell, as the Sheets fix did), rows dragged into place by their ID, Undo and Redo lists by name, Replace in the task sheet (Ctrl+H), a choice of bar label (task name, resources, dates, %), dialogs that remember their choices. Parity with the desktop scheduler moves to 0.11.7.\n· Plan 0.11.7 (2026-12-03): critical chain — safe and focused durations, the chain over links and people, project and feeding buffers, buffer status with a fever chart, finish odds from focused to safe; chosen after a comparison with two new open-source schedulers that had it. Next proposed: Mac/Linux builds; parity with the desktop scheduler is 0.11.8.\n· Plan 0.11.8 (2026-12-03): critical chain II — a buffer for every chain end (phase buffers for phases held by dates), milestone buffers before phase gates, feeding chains started as late as their buffers allow, resource alerts, buffers sized by a share of the chain or from the risk analysis, a smallest buffer, warnings for unprotected ends and overlapping phases, buffer columns, and Project XML that keeps it all; after reviewing a critical chain request on another open-source planner. Parity with the desktop scheduler moves to 0.11.9.\n· Plan 0.11.9 (2026-12-03): a cleaner timeline strip (date scale above a framed band, names inside bars, milestone names without overlaps, a TODAY flag, start and finish columns set off by lines), the timeline, formula bar and task sheet set apart, and the project summary row renamed in place; from the user's screenshots. Parity moves to 0.11.10.\n· Plan 0.11.10 (2026-12-03): security update, the spreadsheet reader moved to calamine 0.39 after a new advisory (crafted .xls, .xlsb or .ods files could crash the import); found by the dependency check in CI.\n· Plan 0.11.11 (2026-12-05): dashboard progress cards follow the plan's percent decimals (no \"-0.0%\", signed variance); the timeline strip's height is adjustable and compact on short windows; from the user's screenshots of a real plan.\n· Plan 0.11.12 (2026-12-05): progress only when meant: Update Project defaults to moving the status date only and previews and confirms before recording progress as planned; a Status Date dialog; assumed progress is marked and listed by Check Schedule. From the user finding progress they had not entered in a real plan.\n· Plan 0.11.13 (2026-12-05): Update from Spreadsheet, progress from a workbook or CSV matched to tasks by Activity ID with a preview of every change, applied as one Undo step as measured progress; a CSV with a title line is now read correctly.\n· Plan 0.11.14 (2026-12-06): a schedule option to keep unstarted work on its planned dates when the status date passes it (shown late), so dates change only with actuals and edits; late and the invalid-dates check now cover work due to start before the status date.\n· Plan 0.11.15 (2026-12-06): Save All and an AutoSave switch in the quick access toolbar; the status date and the baseline set for a master and its open subplans at once; a layout fix in Schedule Options.\n· Plan 0.11.16 (2026-12-08): the chart data table now shows under charts on a date axis (the S-curve with period bars); serde_json 1.0.157 for a new advisory.\n· Plan 0.11.17 (2026-12-08): man-hours by package and discipline for a master and its subplans (planned from the baseline against earned, weekly or monthly, hours or people, histogram, workbook with Summary, Monthly, Weekly, By package and Detail).\n· Plan 0.11.18 (2026-12-08): calmer, square plan tabs (one line in the project's colour, the master marked ◆ M, no badges), short tab names, a project colour chosen from eight, Add to Project for a plain tab; a framed ribbon fold button and status bar dividers.\n· Plan 0.11.19 (2026-12-09): a project's tabs fold into one chip, tabs shrink to fit with a ▾ list of every open plan, more space above the timeline.\n· Plan 0.11.20 (2026-12-09): an HSE module (off until switched on): a monthly safety log, the HSE pyramid at six levels, LTIFR and TRIR per 1,000,000 h (or 200,000), days and man-hours since the last lost time injury, man-hours from the plan's earned hours unless typed, a master adding its subplans' logs, a workbook and a dashboard tile.\n· Plan 0.11.21 (2026-12-09): HSE written out as Health, Safety and Environment (HSE); the pyramid copied and saved like the charts; LTIFR and TRIR targets; twelve-month rolling rates; the pyramid's ratios; By plan in a master; month names and the partial status month.\n· Plan 0.11.22 (2026-12-10): a second calendar beside the Gregorian dates (issue #12, closed): Hijri, Persian, Hebrew, Chinese and others, display only; Project XML that opens in other scheduling programs with the same dates (dated assignments, Fixed Duration, exact holds for links to other plans, level-of-effort as fixed bars, started tasks to their finish, week length from the calendar).\n· Plan 0.11.23 (2026-12-10): the Home page in sections like the family's other apps (New, Templates with filter chips, Examples, Recent plans as cards grouped by project with Open all); % Complete as a thin bar, a filled cell or the number; unfavourable variances in red (an option); the project summary row takes formatting; Text Styles by row kind.\n· Plan 0.11.24 (2026-12-10): two-tone icons like Mesh and Flow (dark outline, a pale fill that means something, one accent; fills from CSS variables, darker in the dark theme): every side-bar view with its own icon, the ribbon's main buttons redrawn.\n· Plan 0.11.25 (2026-12-10): the rest of the ribbon's icons in the same two-tone style; border, line and alignment glyphs stay plain.\n· Plan 0.11.26 (2026-12-10): ▲▼ arrows on duration, date, percentage and number cells and Details boxes (dates by working day, % by 5; saved once on Enter or leaving the cell; Ctrl+Up/Down); fixed the filled % Complete (a CSS class clash drew a small square) and the Details General tab's shifted rows.\n· Plan 0.11.27 (2026-12-10): a typed finish on a task under way holds (the work left after the status date ends on that day; the % stays, the duration follows).\n· Plan 0.11.28 (2026-12-10): Project Setup reworked in the Options look (eight steps, working days and hours set on the spot, a Scheduling step, a summary and Finish setup); Progress › Clear Baseline (also all baselines at once); Align left fixed on number columns; ▲▼ inside the cell, not on dates.\n· Plan 0.11.29 (2026-12-11): the File page bar in white on blue again (icon colours are now theme variables) and fitting any window height.\n· 2026-12-04: briefs/AI-LINK.md written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the --mcp bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared datum-mcp crate suggested once three apps carry it.",
+   "text": "· A full comparison of Datum Plan with the main planning tools. Ahead: reports, sheets, the registers, openness, speed. Gaps: XER exchange, schedule quality, delay analysis, what-if scenarios, risk depth. Not to do: a server or shared database (the user works alone), 4D, timesheets, enterprise finance.\n· Plan's new roadmap: 0.8.0 XER files you can send, 0.8.1 schedule quality, 0.8.2 and 0.8.3 delay analysis (neutral, by the data available), 0.8.4 what-if scenarios, 0.8.5 risk depth; numbering continues 0.8.6 and on. \"Working together\" dropped.\n· Plan 0.8.0: Export to XER asks the version, carries activity codes, custom fields, steps and notes, and reports what went in; import reads them back.\n· Plan 0.8.1: schedule quality: a health score (weighted checks, weights kept with the plan, a score in each snapshot and its trend), Compare Projects as a full change log with export, ghost bars, and a milestone trend chart.\n· Plan 0.8.2: delay analysis part one: what the plan holds and which methods can run, as-planned against as-built, windows between snapshots, export; neutral (measures, does not assign responsibility).\n· Plan 0.8.3: delay analysis part two: a register of delay events (extra days, holds, new activities) and time impact, impacted as-planned and collapsed as-built, each saying which plan it ran on.\n· Plan 0.8.4: what-if scenarios: copies saved beside the plan, compared with it (change log, ghost bars) and merged back kind by kind.\n· Plan 0.8.5: deeper schedule risk: tasks that move together, joint confidence of finish and cost, risks with their own chance and delay range. The 0.8 plan from the comparison is complete.\n· Plan 0.8.6: S-curves read planned and actual on the status date (they matched the KPIs, the curve did not look it); charts copied to documents are drawn page-wide and sharp.\n· Plan 0.8.7: risk register fixes: the probability × impact matrix follows the register; Link tasks… in the register.\n· Plan 0.8.8: sheet tabs can be dragged in the installed app (the window no longer takes drags for file drops); editing a merged cell no longer shows its text twice. Next: a Sheets overhaul (engine update, behaviour check, UI).\n· Plan 0.8.9: Sheets daily-use check with a live harness on the real engine (63 checks); fixed Percent Style, merge keeping hidden values, copy now pastes into Word as a table; added Sum/Average/Count of the selection.\n· Plan 0.8.10: the Gantt's Project Summary Task tick (and the other Show/Hide and bar ticks) is kept across restarts (user bug).\n· Plan 0.8.11: plans reopen the way they were left (each plan's view kept by its file, layout per computer; tabs no longer share a view).\n· Plan 0.8.12: S-curves drawn as in a progress report (period bars, cumulative curves on two axes, data date under a centred title) with a Format dialog (user: they looked unprofessional next to the spreadsheet's).\n· Plan 0.8.13: S-curves saved to a workbook (Weekly and Monthly sheets, figures and an editable native chart) and to a plan sheet (user: wanted spreadsheet-quality, editable S-curves).\n· Plan 0.8.14: baseline lock/unlock (Progress › Unlock Baseline lets baseline dates be typed; plans open locked).\n· Plan 0.8.15: project summary row shows Baseline % Complete; percentages with 0–2 decimals (Gantt Chart Tools › Format › Percent).\n· Plan 0.8.16: Spelling (Home › Proofing, F7) with English UK/US dictionaries and the user's own words.\n· Plan 0.9.0: AI Link: Claude (Claude Desktop) reads and changes the open plan live through the window (MCP, 25 tools, every change an Undo step; off by default, local only). Came out of a comparison with the open-source and commercial planners.\n· Plan 0.9.2: AI Link set 1, 26 more tools (51): resources and assignments, calendars and exceptions, activity codes, custom fields, constraints, deadlines, notes, filters and outline. Sets 2 and 3 (0.9.3, 0.9.4) follow.\n· Plan 0.9.3: Add to Claude, a one-click Claude Desktop extension (.mcpb) instead of editing Claude's settings file. Other apps could use the same pattern for their own AI links.\n· Plan 0.9.4: AI Link set 2 (76 tools: risks, delays, snapshots, reports, earned value, health, levelling, updating), tools marked read-only or changing, three ready-made requests (MCP prompts). Checked against PlanCraft's way (server + command line, no one-click install).\n· Plan 0.9.5: AI Link set 3, 101 tools (registers, baselines, sheets and formats, dashboards, exports). The AI tool plan (0.9.2–0.9.5) is complete; next is Task Path (0.9.6).\n· Plan 0.9.6: Task Path (Schedule › Paths: driving predecessors, predecessors, driven successors, successors coloured in the sheet and Gantt) and 7 more AI tools (108). Next: work contours (0.9.7).\n· Plan README rewritten (what makes it different; the AI Link in general words, Claude named once as the current link) and new pictures on its app page (Gantt, dashboards, sheets, schedule risk), taken with README=1 node tests_ui/guide_shots.cjs in the Plan repo.\n· Plan 0.9.7: the AI Link's labels in general words (AI group, AI Link on, Add to Claude Desktop), after checking Anthropic's legal page: MCP through Claude Desktop or Claude Code is fine; a panel driven by the user's Claude login is not (not built). Family rule for any app's AI link: name Claude only as the app it works with, never as our feature's name.\n· Plan 0.9.8: the AI Link's install steps as they really go (drag Datum Plan.mcpb onto Claude Desktop › Settings › Extensions; it opens by itself only on some computers); export tools marked as writing.\n· Plan 0.9.9: the AI Link survives a second copy of the app; columns tools (110). Lesson for every app's AI link: when a tool is missing, the assistant falls back to screen control, so cover every command with a tool, keep the link file per window, and tell the assistant to use only the tools. Next for Plan (user): an AI-tools drive before the roadmap.\n· Plan 0.9.10: AI tools batch 1 of 5 (127 tools): the assistant drives the window (views, filters, zoom, selection, panes) and opens, saves and closes plans; docs/AI-TOOLS.md maps every command to a tool (a pattern for the other apps). Extensions must declare tools_generated, or Claude Desktop shows only the manifest's tools.\n· Plan 0.9.11: AI tools batch 2 of 5 (147 tools): project settings and options, looks (titles, bar colours, conditional formatting), report notes, task and resource details, rules of credit, spelling, find and replace.\n· Plan 0.9.12: AI tools batch 3 of 5 (162 tools): Sheets in full (rows, columns, cells, merge, freeze, conditional formatting, notes, hide, tab colour, heights, sort, duplicates, pictures).\n· Plan 0.9.13: AI tools batch 4 of 5 (182 tools): many plans (links between plans, subplans, apply setup, scenarios, compare, portfolio, resource pool, import).\n· Plan 0.9.14: AI tools batch 5 of 5 (190 tools): print and reports (page setup, a view or report as PDF in Downloads, Report Builder, period notes); every window command now has a tool. Next: 0.9.15 work contours.\n· Plan 0.9.15: fix, printed Gantt links drawn whole (row lines had been painted over the links). Planned items after it move up by one (work contours 0.9.16).\n· Plan 0.9.16: print wraps long text in every column (predecessors and other text columns, long headings); work contours move to 0.9.17.\n· Plan 0.9.17: the status date in the status bar (bold, amber when over a week old, click to change). Approved next: spreadsheet-style charts for the whole app (0.9.18 engine and Sheets charts, 0.9.19 dashboards and views); dashboard layout after.\n· Plan 0.9.18: charts in Sheets (Insert › Chart, Format Chart, saved chart styles, vector print, native workbook charts; 193 AI tools). Next: 0.9.19 dashboards and views on the same charts.\n· Plan 0.9.19: every view and dashboard chart on the same vector engine, Format chart on each (look kept with the plan), old chart library removed. Next: dashboards (layout, filters, drill-down, templates), as the user decides.\n· Plan 0.9.20: work on a chart directly: values under the pointer, click a part to select it and double-click to format it, the chart's own right-click menu (type, select data, templates, pictures, order), title edited in place, Delete per part. Next: 0.9.21 Chart Tools tab + side buttons + chart type dialog; 0.9.22 select data, data table, chart sheets. Dashboards on hold.\n· Plan 0.9.21: Chart Tools: a Chart Design ribbon tab while a sheet chart is selected (elements, quick layouts, colours, styles drawn with the chart's data, switch row/column, select data, chart type), the + / brush / funnel buttons beside the chart (the funnel hides series or categories, cells unchanged), and a Change Chart Type dialog with previews and a Combo tab. Next: 0.9.22 select data, data table, chart sheets.\n· Plan 0.9.22: Select Data (ranges picked on the sheet), chart sheets and Move Chart, a data table under the chart, one bar's own colour, month date axes with label angle and interval, data label content and position, empty cells as gaps, zero or joined. The chart track (0.9.18 to 0.9.22) is complete; next by the roadmap: work contours, unless the user picks the dashboards or the register work.\n· Plan 0.9.23: fixes found in use: a chart drags smoothly and stays where dropped (cell + offset), File closes the Format pane, text-free style previews, the Format pane never covers the chart, no buttons over the chart, and Task Mode and other list cells in two clicks (▾ on hover; double-click or Alt+Down opens the list). Work contours moved to 0.9.24.\n· Plan 0.9.24: small icons for every chart command (right-click menu, Chart Design ribbon, Add Chart Element, the + box, Format pane tabs) and for every command of a sheet cell's menu. Work contours moved to 0.9.25.\n· Plan 0.9.25: Resource Names and lookup fields in two clicks (▾ list; one click per person, units kept). Comparison redone (PlanCraft 0.5.0, ProjectCraft 0.0.1); roadmap proposed: registers from pasted sheets, dashboards, Multiple Baselines Gantt + Milestones view, resource depth, Mac/Linux builds (waiting on the user).\n· Plan 0.9.26: the Document Register follows each client's rules: return codes with their meaning (accepts or resubmit), named classes with their own steps (purposes, sent or returned, codes that count, weight, own days), register templates in the app options; checked privately against a real client register (identical planned dates and progress).\n· Plan 0.9.27: fixes seen in screenshots of the window (register settings with the classes full width, register Progress charts at full height, return codes shown in the transmittal log).\n· Plan 0.9.28: the Document Register rebuilt as spreadsheets after the user's mock-up review: register and transmittal log grids (type, paste from a workbook, fill down, lists that drop down), Settings in tabs with Lists, own columns (formulas per document), status words and Delete register; Log submission and Log return for many documents; the document card; transmittals with a cover sheet; settings-sheet import; Documents[…] and Transmittals[…] in sheet formulas. Procurement next in the same way.\n· Plan 0.9.29: a formula bar above the register grids (the selected cell whole, editable), from the user's screenshot.\n· Plan 0.9.30: the Procurement Register rebuilt as spreadsheets like the Document Register (register and expediting log grids, record milestone and note for many, order card, lists, own columns, status words, templates, delete, settings-sheet import, Orders[…]/Expediting[…] in Sheets); shared register code.\n· Plan 0.9.31: the AI Link reaches Claude Code (two commands to copy: the plan open in the window, or plan files without it); Datum Plan.exe --mcp-file and datum-cli mcp now serve every one-plan tool on files. Agreed next: register layout (dashboard + bottom tabs), Contract Register, Task Board, Milestones + several baselines, Workload; Timesheet skipped.\n· Plan 0.9.32: the registers as workbooks: Document, Procurement and Contract open on a Dashboard (key figures, what needs attention, S-curves, breakdowns), with tabs along the bottom as in Sheets and the grids filling the window.\n· Plan 0.9.33: the Contract Register: contract dates, payments, variations, notices with their time bars, guarantees and insurances, invoices and obligations as grids on bottom tabs with badges and a Dashboard of what needs attention; contract tables in sheet formulas; AI tools for many documents or orders at once.\n· Plan 0.9.34: the Task Board: tasks as cards by status or any field, swimlanes, drag sets actual start or finish, critical edge, float, steps, people and the vendor documents and orders a task waits for (blocked by itself when they are late), Blocked with reasons, look-ahead, WIP limits, Print A3; the same board for documents and orders.\n· Plan 0.9.35: a Milestones view (every milestone against each baseline, deadline and contract date, float, days moved since the last period close, status, a chart of baselines and forecast) and up to three more baselines drawn under the Gantt bars, each in its own colour.\n· Plan 0.9.36: the Workload view: people against weeks or months by trade, hours booked against capacity (red when over on any day), peak per person, open a person to their tasks and drag one to someone else or to a later week. The agreed order after the review of the other planning tool is done (Timesheet skipped).\n· Plan 0.9.37: hardening, a full audit of every calculation after faults turned up in another app: 118 audit tests across scheduling, progress and cost, analysis, registers, files and sheets, many plans and window dates; every fault they proved is fixed (about 75), with all checks, live tests and speed checks passing.\n· Plan 0.9.38: work contours: a Work Contour column (flat, back or front loaded, peaks, bell, turtle or a custom curve) shapes how each person's hours fall over a task; usage, workload, manpower and the S-curves follow it; Project XML keeps it.\n· Plan 0.9.39: type a person's hours per day in Task and Resource Usage (by Days); the work and cost follow the typed days and the dates stay.\n· Plan 0.9.40: roles: generic resources (a Mechanical Engineer × 2) planned before names are known; Assign people lists who could take the role's tasks (trade first, free hours on its days) and hands them over.\n· Plan 0.9.41: Expected Finish for tasks under way (remaining work fits the date; XER both ways); a finish no earlier than a day off now rolls to the next working day.\n· Plan 0.10.0: risk branching: a risk can carry activities (days, range, cost) that Schedule Risk adds only in the runs where it happens; each risk's effect on the finish in days.\n· Plan 0.10.1: weather in schedule risk: each calendar can lose a share of its working days by month; Schedule Risk loses them at random in each run, so outdoor work slips by season.\n· Plan 0.11.0: the time-scaled logic diagram (Logic view): bars on the timescale packed into lanes, each chain on one line, links, bands by phase, zoom and print.\n· Plan 0.11.1: the time-location view (chainage against time, for pipelines and roads) and the closing audit of everything added since 0.9.37 (16 tests, 9 faults fixed). The plan agreed for the owner's travel is done.\n· Plan 0.11.2: the Logic view opened with \"invalid args\" in the app (issue #3 from the owner, handled by the scheduled issue check); command argument names fixed, with a test over every command; url 2.5.9 for a new advisory.\n· Plan 0.11.3: the Logic and Location views show their legend at the top, in a box like the Network Diagram's (issue #5 from the owner, fixed by the scheduled issue check).\n· Plan 0.11.4: the S-curve page scrolls again (issue #8); for large plans on a laptop screen the ribbon collapses to its tabs (Ctrl+F1) and the Logic view gets Fit, zoom, drag and a date ruler that stays at the top (issue #7); cookie 0.18.3 for a new advisory.\n· Plan 0.11.5 (2026-11-28, quality of life at the user's request, numbered in small steps): Wrap Text for task sheet columns with the Gantt following the taller rows, find bar (Ctrl+F) and Go To (Ctrl+G), shortcuts in ribbon tooltips and F1, the window title names the file, Insert Task Below, measured Best Fit, register widths kept with the plan, confirmations before deleting summaries and calendars, Unsaved and sort chips, Gantt zoom keys, Today and SS/FF drag links. Parity with the desktop scheduler moves to 0.11.6.\n· Plan 0.11.6 (2026-11-28, quality of life 2): editing a wrapped cell fixed (the box covers and wraps the cell, as the Sheets fix did), rows dragged into place by their ID, Undo and Redo lists by name, Replace in the task sheet (Ctrl+H), a choice of bar label (task name, resources, dates, %), dialogs that remember their choices. Parity with the desktop scheduler moves to 0.11.7.\n· Plan 0.11.7 (2026-12-03): critical chain — safe and focused durations, the chain over links and people, project and feeding buffers, buffer status with a fever chart, finish odds from focused to safe; chosen after a comparison with two new open-source schedulers that had it. Next proposed: Mac/Linux builds; parity with the desktop scheduler is 0.11.8.\n· Plan 0.11.8 (2026-12-03): critical chain II — a buffer for every chain end (phase buffers for phases held by dates), milestone buffers before phase gates, feeding chains started as late as their buffers allow, resource alerts, buffers sized by a share of the chain or from the risk analysis, a smallest buffer, warnings for unprotected ends and overlapping phases, buffer columns, and Project XML that keeps it all; after reviewing a critical chain request on another open-source planner. Parity with the desktop scheduler moves to 0.11.9.\n· Plan 0.11.9 (2026-12-03): a cleaner timeline strip (date scale above a framed band, names inside bars, milestone names without overlaps, a TODAY flag, start and finish columns set off by lines), the timeline, formula bar and task sheet set apart, and the project summary row renamed in place; from the user's screenshots. Parity moves to 0.11.10.\n· Plan 0.11.10 (2026-12-03): security update, the spreadsheet reader moved to calamine 0.39 after a new advisory (crafted .xls, .xlsb or .ods files could crash the import); found by the dependency check in CI.\n· Plan 0.11.11 (2026-12-05): dashboard progress cards follow the plan's percent decimals (no \"-0.0%\", signed variance); the timeline strip's height is adjustable and compact on short windows; from the user's screenshots of a real plan.\n· Plan 0.11.12 (2026-12-05): progress only when meant: Update Project defaults to moving the status date only and previews and confirms before recording progress as planned; a Status Date dialog; assumed progress is marked and listed by Check Schedule. From the user finding progress they had not entered in a real plan.\n· Plan 0.11.13 (2026-12-05): Update from Spreadsheet, progress from a workbook or CSV matched to tasks by Activity ID with a preview of every change, applied as one Undo step as measured progress; a CSV with a title line is now read correctly.\n· Plan 0.11.14 (2026-12-06): a schedule option to keep unstarted work on its planned dates when the status date passes it (shown late), so dates change only with actuals and edits; late and the invalid-dates check now cover work due to start before the status date.\n· Plan 0.11.15 (2026-12-06): Save All and an AutoSave switch in the quick access toolbar; the status date and the baseline set for a master and its open subplans at once; a layout fix in Schedule Options.\n· Plan 0.11.16 (2026-12-08): the chart data table now shows under charts on a date axis (the S-curve with period bars); serde_json 1.0.157 for a new advisory.\n· Plan 0.11.17 (2026-12-08): man-hours by package and discipline for a master and its subplans (planned from the baseline against earned, weekly or monthly, hours or people, histogram, workbook with Summary, Monthly, Weekly, By package and Detail).\n· Plan 0.11.18 (2026-12-08): calmer, square plan tabs (one line in the project's colour, the master marked ◆ M, no badges), short tab names, a project colour chosen from eight, Add to Project for a plain tab; a framed ribbon fold button and status bar dividers.\n· Plan 0.11.19 (2026-12-09): a project's tabs fold into one chip, tabs shrink to fit with a ▾ list of every open plan, more space above the timeline.\n· Plan 0.11.20 (2026-12-09): an HSE module (off until switched on): a monthly safety log, the HSE pyramid at six levels, LTIFR and TRIR per 1,000,000 h (or 200,000), days and man-hours since the last lost time injury, man-hours from the plan's earned hours unless typed, a master adding its subplans' logs, a workbook and a dashboard tile.\n· Plan 0.11.21 (2026-12-09): HSE written out as Health, Safety and Environment (HSE); the pyramid copied and saved like the charts; LTIFR and TRIR targets; twelve-month rolling rates; the pyramid's ratios; By plan in a master; month names and the partial status month.\n· Plan 0.11.22 (2026-12-10): a second calendar beside the Gregorian dates (issue #12, closed): Hijri, Persian, Hebrew, Chinese and others, display only; Project XML that opens in other scheduling programs with the same dates (dated assignments, Fixed Duration, exact holds for links to other plans, level-of-effort as fixed bars, started tasks to their finish, week length from the calendar).\n· Plan 0.11.23 (2026-12-10): the Home page in sections like the family's other apps (New, Templates with filter chips, Examples, Recent plans as cards grouped by project with Open all); % Complete as a thin bar, a filled cell or the number; unfavourable variances in red (an option); the project summary row takes formatting; Text Styles by row kind.\n· Plan 0.11.24 (2026-12-10): two-tone icons like Mesh and Flow (dark outline, a pale fill that means something, one accent; fills from CSS variables, darker in the dark theme): every side-bar view with its own icon, the ribbon's main buttons redrawn.\n· Plan 0.11.25 (2026-12-10): the rest of the ribbon's icons in the same two-tone style; border, line and alignment glyphs stay plain.\n· Plan 0.11.26 (2026-12-10): ▲▼ arrows on duration, date, percentage and number cells and Details boxes (dates by working day, % by 5; saved once on Enter or leaving the cell; Ctrl+Up/Down); fixed the filled % Complete (a CSS class clash drew a small square) and the Details General tab's shifted rows.\n· Plan 0.11.27 (2026-12-10): a typed finish on a task under way holds (the work left after the status date ends on that day; the % stays, the duration follows).\n· Plan 0.11.28 (2026-12-10): Project Setup reworked in the Options look (eight steps, working days and hours set on the spot, a Scheduling step, a summary and Finish setup); Progress › Clear Baseline (also all baselines at once); Align left fixed on number columns; ▲▼ inside the cell, not on dates.\n· Plan 0.11.29 (2026-12-11): the File page bar in white on blue again (icon colours are now theme variables) and fitting any window height.\n· Plan 0.11.30 (2026-12-11): % Complete to 2 decimals (Mark on Track claims the exact planned %, so no false negative variance); Mark on Track clears an Expected Finish; ▲▼ flush inside number cells, none on %.\n· 2026-12-04: briefs/AI-LINK.md written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the --mcp bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared datum-mcp crate suggested once three apps carry it.",
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
@@ -1797,6 +1797,16 @@
    "accent": "#0B5CAD",
    "text": "Plan, schedule, track and report your projects: one small, fast app for Windows.\n\nFor: Project managers, planners, engineers and contractors.\n\nStack: Rust (engine + shell), Tauri 2, WebView2, SolidJS + Vite UI in strict TypeScript (TSX), plain CSS with light/dark tokens, Chart.js, IBM Plex fonts; spreadsheet formulas from the GridCraft crates (pinned git dependency, see NOTICE)",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plan"
+  },
+  {
+   "id": "plan-v0.11.30",
+   "type": "release",
+   "app": "plan",
+   "label": "Plan 0.11.30",
+   "version": "0.11.30",
+   "date": "2026-12-11",
+   "text": "Tidier ▲▼ arrows: on duration and number cells they now sit flush inside the cell's right edge, full height, like the ▾ of list cells (Task Mode, Resource Names), and show on the selected or pointed cell, which makes room for them. None on % Complete cells any more; the Details pane keeps them.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plan/releases/tag/v0.11.30"
   },
   {
    "id": "plan-v0.11.29",
@@ -6200,6 +6210,66 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot"
   },
   {
+   "id": "plot-v0.4.78",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.78",
+   "version": "0.4.78",
+   "date": "2026-12-11",
+   "text": "Testers' fixes: your data sets' look stays under a style file.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.78"
+  },
+  {
+   "id": "plot-v0.4.77",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.77",
+   "version": "0.4.77",
+   "date": "2026-12-11",
+   "text": "Testers' fixes: colour bars and the order of a layout's panels.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.77"
+  },
+  {
+   "id": "plot-v0.4.76",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.76",
+   "version": "0.4.76",
+   "date": "2026-12-11",
+   "text": "Testers' fixes: axis breaks.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.76"
+  },
+  {
+   "id": "plot-v0.4.75",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.75",
+   "version": "0.4.75",
+   "date": "2026-12-11",
+   "text": "Multivariate statistics: MANOVA, discriminant analysis, factor analysis and stepwise regression.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.75"
+  },
+  {
+   "id": "plot-v0.4.74",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.74",
+   "version": "0.4.74",
+   "date": "2026-12-11",
+   "text": "Testers' request: your own settings win over styles.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.74"
+  },
+  {
+   "id": "plot-v0.4.73",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.73",
+   "version": "0.4.73",
+   "date": "2026-12-11",
+   "text": "Testers' requests: gridlines and each side of the frame.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.73"
+  },
+  {
    "id": "plot-v0.4.72",
    "type": "release",
    "app": "plot",
@@ -7416,7 +7486,7 @@
    "label": "0.4.x Your requests",
    "version": "0.4.x",
    "when": "Next",
-   "text": "Multivariate statistics: MANOVA, discriminant and factor analysis\nFixes and requests from GitHub issues",
+   "text": "Fixes and requests from GitHub issues",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -9712,13 +9782,67 @@
    "id": "plot-decision-176",
    "type": "decision",
    "app": "plot",
+   "label": "0.4.73 Gridlines and frame sides (D57): grid_kw(graph, minor)…",
+   "date": "Session 17",
+   "text": "0.4.73 Gridlines and frame sides (D57): grid_kw(graph, minor) (gridWidth, gridColor, gridAlpha; a style file's grid unless you set one; minor ones 60 % as opaque); minor_grid after the graph is built: minor gridlines where the major ones are on, adding a minor locator with marks of length 0 where there was none. 3D: _axinfo['grid'] takes them, and three.minor draws a second grid pass over the minor ticks in the minor style (marks hidden unless minor ticks are on). frame_sides (sides: top/right/bottom/left × line, ticks, dir) on plot_axes (no colour bars, secondary axes or twins), skipping sides that face another panel (breaks). One axis has one tick direction: a far side (top, right) that differs, or points out, gets a secondary_xaxis/yaxis with the same locators, its own direction and a blank label set as far out as the ticks are long, since constrained layout leaves no room for unlabelled tick marks\n\nWhy: the user, 2026-12-11",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-177",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.74 Your settings win over styles (D58): values alone…",
+   "date": "Session 17",
+   "text": "0.4.74 Your settings win over styles (D58): values alone cannot tell yours from an earlier style's, so the window records them: setG adds each look setting that an edit changes (MINE_KEYS: LOOK_KEYS less the style file, the four text sizes, x/y minor and grid; lookChanges) to the graph's mine; applyStyle passes byStyle (not yours), skips what is in mine and, with styleWins, applies everything and clears mine. The engine: rc_for puts back the rc of your settings after a style file's (KEY_RC), styled and palette skip what is yours; styleWins empties mine for both. Graphs from before keep an empty mine: the style's, as before. LOOK_KEYS moved to api.ts\n\nWhy: the user, 2026-12-11",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-178",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.75 Multivariate statistics (B51, B51d, B51f, B51s)…",
+   "date": "Session 17",
+   "text": "0.4.75 Multivariate statistics (B51, B51d, B51f, B51s): multivar.py. MANOVA from the within and between SSCP matrices and the eigenvalues of E⁻¹H, with summary.manova's F approximations (Pillai, Wilks by Rao, Hotelling-Lawley, Roy as an upper bound). LDA step for step as MASS::lda (within-group scaling, two SVDs, priors the group shares; classification by distance in the discriminant space less log prior): coefficients equal R's, signs too. Factor analysis: factanal's ML discrepancy over the uniquenesses (L-BFGS-B, bounds 0.005–1), loadings from the scaled correlation matrix, χ² with Bartlett's correction; varimax run until it settles (R's default eps 1e-5 stops early, so the test uses R's varimax at eps 1e-14), each factor's signs mostly positive, factors by variance. Stepwise in multireg (stepwise): R's extractAIC for lm (n·log(RSS/n) + 2k) or the GLM AIC, the best single drop or add until none lowers it. Groups from row titles or a numbering variable. Every catalogue id the window shows needs a features.ts row (the gallery's chip looks it up): B51d, B51f, B51s added. Checked against R 4.3 on made-up data embedded in test_multivar\n\nWhy: the user, 2026-12-11",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-179",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.76 Axis-break fixes (D59, GitHub #85–#88): #85 was…",
+   "date": "Session 17",
+   "text": "0.4.76 Axis-break fixes (D59, GitHub #85–#88): #85 was 0.4.72's doing: moving the axis title itself to the middle of both parts left constrained layout counting it with the first part, which then got the room. Now centre_title only notes (ax, other, x\n\nWhy: y",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-180",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.77 Colour bars and layout order (D60, GitHub #89, #80…",
+   "date": "Session 17",
+   "text": "0.4.77 Colour bars and layout order (D60, GitHub #89, #80, #90): #89: matplotlib rasterizes a colour bar's solids at 50+ levels (a 72-dpi image in .svg/.pdf that snaps to pixels); colorbar() now sets them back to vector unless rasterize is on. #80: cbarOrient (\"\"\n\nWhy: horizontal",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-181",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.78 Data sets' look under style files (D61, GitHub #91)…",
+   "date": "Session 17",
+   "text": "0.4.78 Data sets' look under style files (D61, GitHub #91): 0.4.74's mine covered graph settings only; styled() still cleared every set's colour/fill/edge for a style's colour cycle and style_of took the style's lines.linewidth/lines.markersize (_lw, _ms) for every set. Now lookChanges (api.ts) also records \"sets.<n>.<key>\" for color, fill, edge, size and width (missing sets count as the defaults, so lazily filled entries are not yours), and the engine keeps those per set; styleWins still lets the style decide all. Rust keeps up to 400 mine entries (was 100)\n\nWhy: the user, 2026-12-11",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-182",
+   "type": "decision",
+   "app": "plot",
    "label": "Dated audit exceptions (audit-allow.json + scripts/audit.cjs…",
    "date": "Session 14",
    "text": "Dated audit exceptions (audit-allow.json + scripts/audit.cjs, used by the CI audit job and the checks before pushing): npm audit fails on any high or critical advisory not listed, and on any listed one past its review date; npm audit --omit=dev (what ships) stays strict. First entry: GHSA-fc5q-39xc-vjpf (picomatch ReDoS, published 2026-11-17, no fixed version, only in the build tool through vite), until 2026-12-17\n\nWhy: The user chose option 2 (\"a narrow 30-day exception\") over leaving CI red; the shipped app had 0 advisories. When picomatch publishes a fix: update and empty the list.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-177",
+   "id": "plot-decision-183",
    "type": "decision",
    "app": "plot",
    "label": "Wavelets are operations of the Signals analysis (op: cwt…",
@@ -11545,6 +11669,106 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim"
   },
   {
+   "id": "sim-v0.7.8",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.8",
+   "version": "0.7.8",
+   "date": "2026-12-11",
+   "text": "The road to 1.0: a bigger roadmap.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.8"
+  },
+  {
+   "id": "sim-v0.7.7",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.7",
+   "version": "0.7.7",
+   "date": "2026-12-11",
+   "text": "Watch the aircraft fly, in 3D.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.7"
+  },
+  {
+   "id": "sim-v0.7.6",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.6",
+   "version": "0.7.6",
+   "date": "2026-12-11",
+   "text": "The flight module's showcase: a mission.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.6"
+  },
+  {
+   "id": "sim-v0.7.5",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.5",
+   "version": "0.7.5",
+   "date": "2026-12-11",
+   "text": "Wind and turbulence: a new Flight block gives the wind in earth axes. It adds a steady wind, a smooth (1 − cos) gust that rises and then holds, and Dryden turbulence driven by the Band-limited noise block.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.5"
+  },
+  {
+   "id": "sim-v0.7.4",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.4",
+   "version": "0.7.4",
+   "date": "2026-12-11",
+   "text": "Trim an aircraft and see its flight modes.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.4"
+  },
+  {
+   "id": "sim-v0.7.3",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.3",
+   "version": "0.7.3",
+   "date": "2026-12-11",
+   "text": "The flight module gets its aerodynamics, and an aircraft to fly: the Datum Trainer, an invented 1000 kg two-seat light plane.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.3"
+  },
+  {
+   "id": "sim-v0.7.2",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.2",
+   "version": "0.7.2",
+   "date": "2026-12-11",
+   "text": "The flight module begins: a new Flight group in the library and on the Modules tab, with the three blocks every aircraft model is built on.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.2"
+  },
+  {
+   "id": "sim-v0.7.1",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.1",
+   "version": "0.7.1",
+   "date": "2026-12-11",
+   "text": "The first step of the flight stage: three general-purpose blocks that the aircraft model will need.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.1"
+  },
+  {
+   "id": "sim-v0.7.0",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.7.0",
+   "version": "0.7.0",
+   "date": "2026-12-11",
+   "text": "The scripting stage is complete, with its verification record and a new check on every release.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.7.0"
+  },
+  {
+   "id": "sim-v0.6.12",
+   "type": "release",
+   "app": "sim",
+   "label": "Sim 0.6.12",
+   "version": "0.6.12",
+   "date": "2026-12-11",
+   "text": "The README and a support matrix now come from the source, so they cannot drift from the app.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/releases/tag/v0.6.12"
+  },
+  {
    "id": "sim-v0.6.11",
    "type": "release",
    "app": "sim",
@@ -12140,68 +12364,178 @@
    "app": "sim",
    "label": "0.6.2 → 0.7 Scripting",
    "version": "0.6.2 → 0.7",
-   "when": "Now (0.6.11)",
-   "text": "A Python console in the window, with the open model ready to use (0.6.2)\nScripts kept with the model, and a setup script run before every simulation (0.6.3)\nBuilding models from code (0.6.4), and a Python block (0.6.5)\nImporting plain parameter files (.m) into model variables (0.6.9), with a preview and exact values (0.6.10)\nThe same setup values for every run, sweep and analysis, in the window, the command line and Python, and every run keeps the inputs it used (0.6.11)\nA verification record for scripting",
+   "when": "Done (0.7.0)",
+   "text": "A Python console in the window, with the open model ready to use (0.6.2)\nScripts kept with the model, and a setup script run before every simulation (0.6.3)\nBuilding models from code (0.6.4), and a Python block (0.6.5)\nImporting plain parameter files (.m) into model variables (0.6.9), with a preview and exact values (0.6.10)\nThe same setup values for every run, sweep and analysis, in the window, the command line and Python, and every run keeps the inputs it used (0.6.11)\nA support matrix generated from the source: every block, solver and example with the test that checks it (0.6.12)\nA verification record for scripting, and a smoke test of the installed app before every release (0.7.0)",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
    "id": "sim-plan-0-7-x-0-8",
    "type": "roadmap",
    "app": "sim",
-   "label": "0.7.x → 0.8 Drive studies",
+   "label": "0.7.x → 0.8 Flight",
    "version": "0.7.x → 0.8",
-   "when": "Next",
-   "text": "A table of cases (commands, disturbances, overrides) that runs the same in the window, the command line and Python\nPass/fail checks on signals, with the time and the value of every failure\nInputs marked as measured, assumed, fitted or default, with their source\nComparing runs against a baseline, and a report another engineer can rerun\nFirst studies: a PMSM drive, an induction motor start and an inverter heating up",
+   "when": "Now (0.7.8)",
+   "text": "Vector maths (cross and matrix products) and band-limited noise for turbulence (0.7.1)\nA six-degree-of-freedom rigid body, a standard atmosphere and gravity, as blocks, checked against known answers (0.7.2)\nAir data, aerodynamics, a propeller and engine, and control-surface actuators, as blocks (0.7.3)\nAn invented light trainer aircraft to fly, with its data as model variables, and a glide example (0.7.3)\nTrim for level flight, climbs and turns, and a table of the aircraft's flight modes, with a trimmed cruise example (0.7.4)\nWind, gusts and Dryden turbulence, an IMU, a GPS and an air-data sensor, and an autopilot you can open, flying a climb, a turn, a speed change and a descent (0.7.5)\nA mission: a setup script builds a waypoint circuit, waypoint guidance and the autopilot fly it, and a study script compares masses and centres of gravity; a showcase tile on the File page (0.7.6)\nA 3D view of the aircraft flying its path, over its ground track and a grid, with a play bar (0.7.7)\nThe road to 1.0: a study of what block-diagram simulators and their modules offer, and a roadmap that fills the gaps before 1.0 (0.7.8)\nThe flight verification record (0.8.0)",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
    "id": "sim-plan-0-8-x-0-9",
    "type": "roadmap",
    "app": "sim",
-   "label": "0.8.x → 0.9 Easy to find your way",
+   "label": "0.8.x → 0.9 Drive studies",
    "version": "0.8.x → 0.9",
    "when": "Then",
-   "text": "A start page organised by task\nA map of the tools and guided first steps\nTutorials for teaching",
+   "text": "A table of cases (commands, disturbances, overrides) that runs the same in the window, the command line and Python\nPass/fail checks on signals, with the time and the value of every failure\nInputs marked as measured, assumed, fitted or default, with their source\nComparing runs against a baseline, and a report another engineer can rerun\nFirst studies: a PMSM drive, an induction motor start and an inverter heating up",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
    "id": "sim-plan-0-9-x-0-10",
    "type": "roadmap",
    "app": "sim",
-   "label": "0.9.x → 0.10 Diagnostics and reference cases",
+   "label": "0.9.x → 0.10 Easy to find your way",
    "version": "0.9.x → 0.10",
    "when": "Then",
-   "text": "A timeline of solver events and rejected steps, with the blocks involved\nPublished reference cases with their data and scripts, checked against closed forms and independent open-source solvers\nUnits on the ports of drive templates (rpm and rad/s, RMS and peak, °C and K)",
+   "text": "A start page organised by task\nA map of the tools and guided first steps\nTutorials for teaching",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
    "id": "sim-plan-0-10-x-0-11",
    "type": "roadmap",
    "app": "sim",
-   "label": "0.10.x → 0.11 Exchange",
+   "label": "0.10.x → 0.11 Core blocks complete",
    "version": "0.10.x → 0.11",
-   "when": "Later",
-   "text": "FMU import, then export\nPhysical parts inside subsystems\nResults as MAT and HDF5\nModelica through an external compiler",
+   "when": "Then",
+   "text": "Logic, comparison and bit blocks, edge detection and counters\nEnabled, triggered and iterated subsystems, and data stores\nMatrix signals and n-D lookup tables\nA signal editor to draw test signals, and dashboard controls (knobs, switches, lamps, gauges) on the diagram",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
    "id": "sim-plan-0-11-x-0-12",
    "type": "roadmap",
    "app": "sim",
-   "label": "0.11.x → 0.12 Studies and logic",
+   "label": "0.11.x → 0.12 Logic",
    "version": "0.11.x → 0.12",
-   "when": "Later",
-   "text": "State machines\nMonte Carlo, sensitivity, optimisation and fitting\nReport builder",
+   "when": "Then",
+   "text": "State machines with hierarchy, parallel states and history\nTruth tables and flow charts\nCharts animated while the model runs",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
    "id": "sim-plan-0-12-x-0-13",
    "type": "roadmap",
    "app": "sim",
-   "label": "0.12.x → 0.13 Reach and speed",
+   "label": "0.12.x → 0.13 Diagnostics and reference cases",
    "version": "0.12.x → 0.13",
+   "when": "Then",
+   "text": "A timeline of solver events and rejected steps, with the blocks involved\nA model check before a run, with a click to each problem\nPublished reference cases with their data and scripts, checked against closed forms and independent open-source solvers\nUnits on the ports of drive templates (rpm and rad/s, RMS and peak, °C and K)",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-13-x-0-14",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.13.x → 0.14 Signal processing module",
+   "version": "0.13.x → 0.14",
    "when": "Later",
-   "text": "Linux and macOS installers\nA fast run mode for big models\nVariants and model comparison",
+   "text": "A spectrum analyser, FFT and power spectra\nA filter designer (FIR and IIR)\nFrames, buffers and multirate\nExamples: vibration analysis, sensor filtering, an audio equaliser",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-14-x-0-15",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.14.x → 0.15 Control and estimation module",
+   "version": "0.14.x → 0.15",
+   "when": "Later",
+   "text": "Frequency response from a simulation\nKalman filters and observers as blocks\nLQR/LQG, multivariable analysis and model predictive control\nSystem identification from measured data, gain scheduling",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-15-x-0-16",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.15.x → 0.16 Exchange",
+   "version": "0.15.x → 0.16",
+   "when": "Later",
+   "text": "FMU import, then export\nPhysical parts inside subsystems\nResults as MAT and HDF5\nSSP, and Modelica through an external compiler",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-16-x-0-17",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.16.x → 0.17 Power and energy module",
+   "version": "0.16.x → 0.17",
+   "when": "Later",
+   "text": "Batteries: cells and packs with state of charge, heat and ageing\nDevice-level switches with losses\nThree-phase grids, grid-tied inverters, PV and wind\nMagnetics",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-17-x-0-18",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.17.x → 0.18 Vehicle module",
+   "version": "0.17.x → 0.18",
+   "when": "Later",
+   "text": "A vehicle on drive cycles\nDrivelines, tyres and handling\nA driver model, and electric and hybrid reference vehicles",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-18-x-0-19",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.18.x → 0.19 Multibody, mobile robots and drones",
+   "version": "0.18.x → 0.19",
+   "when": "Later",
+   "text": "3-D bodies and joints for any mechanism, with contact\nA general 3D view\nA quadrotor drone, mobile robots and arc tool paths",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-19-x-0-20",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.19.x → 0.20 Fluids and thermal module",
+   "version": "0.19.x → 0.20",
+   "when": "Later",
+   "text": "More hydraulics\nCooling loops, gases and pneumatics\nMoist air, rooms and heat exchangers",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-20-x-0-21",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.20.x → 0.21 Studies",
+   "version": "0.20.x → 0.21",
+   "when": "Later",
+   "text": "Monte Carlo, sensitivity and design of experiments, in parallel\nOptimisation and fitting to measured data\nReport builder",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-21-x-0-22",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.21.x → 0.22 Speed and scale",
+   "version": "0.21.x → 0.22",
+   "when": "Later",
+   "text": "A fast run mode for big models\nModel references and linked libraries\nVariants, model comparison and shared parameter sets",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-0-22-x-0-23",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "0.22.x → 0.23 Open up",
+   "version": "0.22.x → 0.23",
+   "when": "Later",
+   "text": "Custom physical parts written as equations\nBlock libraries packaged and shared as modules\nLinux and macOS installers",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-plan-1-0",
+   "type": "roadmap",
+   "app": "sim",
+   "label": "1.0 Validated and documented",
+   "version": "1.0",
+   "when": "Far",
+   "text": "A verification record across the whole app and a public benchmark suite\nA complete user guide\nA signed installer",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -12338,6 +12672,51 @@
    "path": "crates/core/src/solve.rs",
    "text": "Euler, Heun, RK4, Dormand–Prince 5(4), Rosenbrock 2(3); the stepping loop with hits and zero-crossings; solver conformance tests",
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/crates/core/src/solve.rs"
+  },
+  {
+   "id": "sim-file-src-tauri-src-smoke-rs",
+   "type": "file",
+   "app": "sim",
+   "label": "smoke.rs",
+   "path": "src-tauri/src/smoke.rs",
+   "text": "The smoke test (0.7.0): --smoke FILE makes the window drive the real bridge (open, check, run with a setup script, sweep, console, analysis engine) and write a report; exit 0/1/2 (passed, failed, timed out)",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/src-tauri/src/smoke.rs"
+  },
+  {
+   "id": "sim-file-crates-core-src-flight-rs",
+   "type": "file",
+   "app": "sim",
+   "label": "flight.rs",
+   "path": "crates/core/src/flight.rs",
+   "text": "The flight module (stage FL, 0.7.2 on): the 6-DOF rigid body (quaternion attitude, NED earth axes, body x forward z down), the standard atmosphere (isa), gravity; air data, aerodynamics (Coef::loads, stability derivatives with a smooth stall blend), propeller and engine, actuators (0.7.3); the Datum Trainer's data (TRAINER, the blocks' defaults and the examples' variables); aircraft trim and flight modes (0.7.4); Wind (Dryden filters), the sampled sensors IMU, GPS and AirDataSensor (Sensor, using rt::Noise) (0.7.5); Waypoint guidance (Waypoints, 0.7.6); the aircraft 3D view's frames (frames, 0.7.7); width_hint lets the body → gravity loop settle in compile.rs",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/crates/core/src/flight.rs"
+  },
+  {
+   "id": "sim-file-ui-src-aircraft3d-tsx",
+   "type": "file",
+   "app": "sim",
+   "label": "aircraft3d.tsx",
+   "path": "ui/src/aircraft3d.tsx",
+   "text": "The aircraft 3D view (0.7.7): three.js, as robot3d.tsx; frames from the aircraft_frames command; the plane from boxes in body axes, placed by S·R (S = diag(1, −1, −1): earth north-east-down to the picture's north-west-up); path, flown part, ground track, grid, drop line; Play at the block's speed",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/ui/src/aircraft3d.tsx"
+  },
+  {
+   "id": "sim-file-ui-src-flight-tsx",
+   "type": "file",
+   "app": "sim",
+   "label": "flight.tsx",
+   "path": "ui/src/flight.tsx",
+   "text": "Modules › Flight › Aircraft Trim (0.7.4): the flight asked for, the free variables, the trim, the modes table, Start runs here (one Batch edit) and Save operating point",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/ui/src/flight.tsx"
+  },
+  {
+   "id": "sim-file-crates-core-src-support-rs",
+   "type": "file",
+   "app": "sim",
+   "label": "support.rs",
+   "path": "crates/core/src/support.rs",
+   "text": "The support matrix (0.6.12): reads the engine's tests and ui/src/features.ts, writes docs/SUPPORT.md and the README's facts",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/crates/core/src/support.rs"
   },
   {
    "id": "sim-file-crates-core-src-setup-rs",
@@ -13483,6 +13862,69 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
   },
   {
+   "id": "sim-session-34",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (the flight plan)",
+   "date": "2026-12-11",
+   "text": "· The user asked for \"a very complicated airplane simulation example module to show the capability of our app\". Proposed a flight stage and asked six questions.\n· The user's answers: before drive studies; a light plane; invented data; reusable blocks; the 3D view last; extras as needed.\n· Wrote docs/PLAN-flight.md (stage FL, 0.7.1 → 0.8.0, seven patches and a milestone; the invented Datum Trainer; blocks, examples and the known answers each is checked against).\n· Renumbered: drive studies 0.8.1 → 0.9.0, U 0.9.1, V 0.10.1, D 0.11.x, E 0.12.x, F 0.13.x, in ROADMAP, site.json, features.ts (planned versions) and here. 0.6.12 and 0.7.0 still close stage S first.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-session-35",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (0.6.12, README and…",
+   "date": "2026-12-11",
+   "text": "· The user: \"go ahead with 0.6.12\".\n· support.rs reads the engine's source: each test's string literals name the block kinds and examples it builds. A block is verified when a test in verify.rs or solve.rs names it, in a verified example when such a test runs an example that uses it, unit-tested when another module's test names it (not the robustness tests, which check no numbers), else shipped. Validated (measured data, independent tools): none yet, stage V. Planned items come from ui/src/features.ts and the library's dimmed blocks. Notes are not counted.\n· Decision: the generated files are checked by a test (support::support_is_current) instead of being written by CI, so a stale page fails cargo test locally. The test also checks that site.json quotes the same block and example counts.\n· The README was out of date (84 blocks, no robotics, physical parts or Python). Its \"What it does\" was rewritten from what ships, without numbers; the numbers live in the generated facts block.\n· Bug found by the matrix: two library blocks had the kind \"Backlash\". Since 0.5.1 the signal Backlash took the rotational one's ports and could not be wired. The rotational one is now RotBacklash; files saved before are upgraded on opening (by their physical wires or their own parameters). Tests: signal_backlash (known answer), block_kinds_unique, old_rotational_backlash_opens.\n· The library's FMU block said 0.8; now 0.11.1, as in the roadmap.\n· First release run failed on Windows: (1) support_is_current compared CRLF checkouts with LF text, now line ends are normalised (checked locally by converti",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-session-36",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (0.7.0, the scripting…",
+   "date": "2026-12-11",
+   "text": "· The user: \"go ahead with 0.7.0\". 0.6.12 was published first (its first build failed on Windows: CRLF in the new test, and the runner image no longer has unzip; both fixed, see above).\n· Smoke test of the real bridge. The UI tests mock every command, so they cannot catch a broken command, a missing resource or the bundled Python failing. datum-sim --smoke report.json starts the window as usual; smoke.ts then calls the real commands in order (version, examples, open the scripting example, check, run with its setup script, sweep, console with numpy, the analysis engine's versions), and smoke_done writes the report and quits with 0 (all passed), 1 (a step failed) or 2 (the 15-minute watchdog). Decision: the release workflow installs the built installer silently into a temporary folder, runs the smoke test on the installed app, uploads the report as an artifact and publishes only if it passed; then uninstalls.\n· Ran it locally (debug build under Xvfb, system Python): 8 of 8 steps, exit 0; the first try exit 1 on the sweep step, which is the bug below.\n· Bug: the sweep dialog refused its own example (\"0.1 0.5 1\"): sweep::values evaluated the text as one expression. Now a plain list is read as a vector; the command line's --values uses the same parser (so it also takes linspace). Test sweep::value_lists.\n· Wrote docs/verification/2026-12-11-scripting.md (the console, setup scripts on every path, the Python block, building from code, the .m import, sweep values, the support matrix, the real bridge). Counts in this session: 135 Rust tests, 24 Python tests, 148 UI checks, clippy an",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-session-37",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (0.7.1, vector maths and…",
+   "date": "2026-12-11",
+   "text": "· The user: \"go ahead with 0.7.1\", the first step of stage FL (docs/PLAN-flight.md).\n· New blocks, general purpose, for the 6-DOF body and turbulence to come:\n· Cross product (Cross, Math): two 3-vectors.\n· Matrix product (MatMul, Math): a signal holds a matrix row by row. Parameters are the rows of A and the columns of B; A's columns follow from its width. Wrong widths are refused with the sizes expected.\n· Band-limited white noise (BandNoise, Sources): each element is the existing Noise generator with σ = √(PSD/ts). Each element gets its own seed (seed + 7919·k).\n· Decision: matrices travel as flat signals, row by row, as the Gain block's matrix form already assumes. There is no new matrix signal type.\n· Tests (verify.rs):\n· cross_product (x × y = z, (1,2,3) × (4,5,6) = (−3, 6, −3), wrong widths refused);\n· matrix_product (2×3 · 3×2 by hand, a 90° rotation turns x into y, wrong sizes refused);\n· band_limited_noise (variance within 4 % and mean within 0.03 σ over 20 000 samples, lag-1 and cross-element correlation below 0.03, same seed same signal);\n· lookup_2d (exact at breakpoints, bilinear between, ends held; it had no known-answer test).\n· UI check: the library has the three blocks and both backlash blocks.\n· Real app: a model built through the Python API (a moment = arm × force, rotated 90° about z, and a gust) draws with the new labels and runs: (−9.81, 0, 0), as by hand.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-session-38",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (0.7.2, the rigid body…",
+   "date": "2026-12-11",
+   "text": "· The user: \"go ahead with 0.7.2 and you can complete till 0.7.7 once each one by one is completed and released\".\n· New engine file flight.rs, a new library group Flight (its own family in the library, a Flight group on the Modules tab, help topic flight, a Where Is entry):\n· Rigid body, six degrees of freedom (RigidBody6DOF): inputs F, M in body axes; outputs x_e (NED), v_e, Euler angles, v_b, ω, h. 13 states: position, body velocity, quaternion, body rates. The quaternion derivative carries a pull back to unit length (k·(1−|q|²)·q), so no renormalising jump is needed. No direct feedthrough, so force loops through it are fine.\n· Standard atmosphere (Atmosphere): T, p, ρ, a at a geometric height (turned into geopotential height), layers to 32 km, with a temperature offset (same pressure).\n· Gravity (Gravity): the weight in body axes from the Euler angles; constant, or falling off as (R/(R+h))².\n· Decision: flight blocks have fixed output widths (flight::width_hint), used by the width inference like the robot's, so body → gravity → body settles.\n· Decision: earth axes are flat and do not turn (a light plane over a few kilometres); Euler angles are outputs only, the state is a quaternion.\n· Tests: verify.rs rigid_body_free_fall (½gt² in three attitudes, ½v² + gh constant), rigid_body_constant_force (R·F/m in three attitudes), rigid_body_torque_free_spin (ψ = r·t; least- and most-inertia spins hold, the middle one turns over; energy and |H| to 1e-6; a non-positive-definite J is refused), standard_atmosphere (the published table at 0, 1, 5, 11, 20 km to 2e-4, and a +15 K day), ",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-session-39",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (0.7.3, aerodynamics and…",
+   "date": "2026-12-11",
+   "text": "· 0.7.2 released (CI and the release build green).\n· New blocks in flight.rs:\n· Air data (AirData): v_b, Euler angles, wind (NED), ρ, a → V, α, β, q̄, Mach.\n· Aerodynamics (Aerodynamics): V, α, β, q̄, ω, δ = [δe δa δr δf] → F_a, M_a in body axes about the CG. Stability derivatives as vectors (CL, CD, CY, Cl, Cm, Cn). Past the stall, CL blends into a flat plate (σ(α) with an angle and a sharpness). A reference point moves the moments by r × F (for the centre-of-gravity sweep in 0.7.6). Signs: +δe nose down, +δa roll right, +δr yaw left.\n· Propeller and engine (Propeller): throttle, V, ρ → T, Q, rpm. CT and CP are quadratics in J; the engine gives throttle × full power with a density lapse ((σ − (1 − σ)/7.55)); its state is the shaft speed.\n· Actuator: second order per element, with rate and travel limits.\n· The Datum Trainer lives in one place, flight::TRAINER (name, value, unit, note). It supplies the block defaults (test defaults_are_the_trainer) and the examples' variables (examples::trainer_vars). Its numbers:\n· CL at cruise 0.38, α trim 1.5°;\n· static margin 19 % of chord (Cmα/CLα);\n· best glide 1 in 11.4 at α 5.7°;\n· stall CL about 1.4 at 16°;\n· cruise needs about 70 kW, so throttle 0.7 at 1500 m.\n· Glide example (glide, topic Flight): the Trainer, engine off, elevator −0.038 rad.\n· In the real app it sinks steadily, and the phugoid oscillation is visible and damps out.\n· Modules › Flight gained Glide Example, Forces and Flight Examples.\n· Tests in verify.rs:\n· air_data: three cases with wind and attitude.\n· aerodynamics_by_hand: the build-up with rates and surfaces, a",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "sim-session-40",
+   "type": "session",
+   "app": "sim",
+   "label": "Session 9 continued (0.7.4, aircraft trim and…",
+   "date": "2026-12-11",
+   "text": "· 0.7.3 released (CI and the release build green). 0.7.2's macOS CI job had been cancelled after 15 minutes waiting for a runner, with no steps run. Re-running that job once passed it.\n· Aircraft trim (flight::trim):\n· The generic trim drives every derivative to zero, which an aircraft cannot satisfy (its position changes), so flight has its own trim.\n· Unknowns: α, β, φ, θ, every other state, and the free variables. Ψ is 0, and the rates come from the turn's kinematics.\n· Residuals: the body's velocity and rate derivatives, ḣ − V·sin γ, β (coordinated), and every other state's derivative.\n· Solver: Levenberg–Marquardt, now one function, linalg::lm. The generic trim keeps its own loop; moving it over is a possible tidy-up. Recompiles are cached by variable values.\n· It returns α, β, φ, θ, the variables, apply (the body's x0/v0/e0/w0, the propeller's rpm0 and the actuators' x0) and the modes.\n· It runs in still air.\n· Flight modes (flight::modes):\n· Central differences in flight coordinates [u v w p q r φ θ ψ h], with the other states held.\n· Eigenvalues of the longitudinal (u w q θ) and lateral (v p r φ) blocks.\n· Naming: the longitudinal pairs are the short period (faster) and the phugoid; the lateral pair is the Dutch roll, and of its real roots the faster is the roll and the slower the spiral.\n· The Trainer at cruise:\n| Mode | Period | Damping ζ | Time constant |\n| --- | --- | --- | --- |\n| Short period | 1.47 s | 0.57 | |\n| Phugoid | 29.8 s | 0.12 | |\n| Dutch roll | 2.39 s | 0.20 | |\n| Roll | | | 0.11 s |\n| Spiral | | | stable, slow |\n· Sim::states(i) gives a node's sta",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Sim/blob/HEAD/docs/MEMORY.md"
+  },
+  {
    "id": "app-calc",
    "type": "app",
    "app": "calc",
@@ -13490,6 +13932,16 @@
    "accent": "#A8650F",
    "text": "Engineering calculations with real units, as readable maths, with checks and a printable calc sheet.\n\nFor: Mechanical, process, structural and electrical engineers, students and lecturers: everyone who writes calculations.\n\nStack: Rust (engine crates/core + shell src-tauri), Tauri 2, WebView2, SolidJS + Vite UI in strict TypeScript (TSX), plain CSS with light/dark tokens, IBM Plex fonts; KaTeX for maths from 0.1.1; Chart.js for plots from 0.1.2. No Python",
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc"
+  },
+  {
+   "id": "calc-v0.2.23",
+   "type": "release",
+   "app": "calc",
+   "label": "Calc 0.2.23",
+   "version": "0.2.23",
+   "date": "2026-12-11",
+   "text": "A new look, in line with the family's other apps, and a window that fits small screens.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Calc/releases/tag/v0.2.23"
   },
   {
    "id": "calc-v0.2.22",
@@ -13852,12 +14304,22 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/releases/tag/v0.1.0"
   },
   {
-   "id": "calc-plan-0-2-23",
+   "id": "calc-plan-0-2-24",
    "type": "roadmap",
    "app": "calc",
-   "label": "0.2.23 → More numeric tools",
-   "version": "0.2.23 →",
+   "label": "0.2.24 Accessibility",
+   "version": "0.2.24",
    "when": "Next",
+   "text": "Maths read aloud by screen readers\nNames and roles for every button and panel, focus kept in dialogs\nF6 between areas and a visible keyboard focus\nA text-size option and high-contrast support",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "calc-plan-0-2-25",
+   "type": "roadmap",
+   "app": "calc",
+   "label": "0.2.25 → More numeric tools",
+   "version": "0.2.25 →",
+   "when": "Later",
    "text": "Splines, 2-D interpolation and eigenvalues\nStatistics and parameter studies\nContour plots\nSpreadsheet files and locked regions",
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
@@ -14604,13 +15066,22 @@
    "id": "calc-decision-81",
    "type": "decision",
    "app": "calc",
+   "label": "The icons are the family's (Datum Plan's sprite, recoloured to…",
+   "date": "0.2.23",
+   "text": "The icons are the family's (Datum Plan's sprite, recoloured to amber) plus Calc's own in the same style: 24×24, a 1.8 outline in currentColor, fills from the --ic-* tokens (light and dark), accents through --ia; the File bar sets them to white. Small windows follow Plan: whole ribbon groups fold into named buttons (never icons without names), the ribbon collapses with Ctrl+F1 (kept in localStorage), and under 1100 px the Variables panel opens over the sheet. At 100 % or less the page shrinks to the window's width (screen only; print is unchanged)\n\nWhy: The family's apps should look and behave alike; a laptop window must show the whole page",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "calc-decision-82",
+   "type": "decision",
+   "app": "calc",
    "label": "Dynamic systems (dynsys.rs): a transfer function is an…",
    "date": "0.2.11",
    "text": "Dynamic systems (dynsys.rs): a transfer function is an ordinary sheet function of one variable; the functions take it by name and read its body as a quotient of polynomials (float coefficients in SI, each polynomial with the dimension of its terms, so sums are unit-checked; s in 1/s, or plain when the whole function is in plain numbers). Other transfer functions of the same s are read through; common factors of top and bottom are divided out (a root of the top where the bottom's residual is below 1e-9 of its size). Roots by Aberth's method on a scaled copy, polished by Newton, clusters put at their mean; responses through the controllable form and a balanced matrix exponential (scaling and squaring, Taylor 20) of the augmented [[A, B], [0, 0]]; step figures bracketed by exact discrete stepping over 12 + 2n slowest time constants (doubled until settled), then found on the exact response; margins by a log sweep from a hundred times beyond the poles and zeros, widened to the gain's asymptotes, bisected, the smallest margin when several. Radians drop out of a transfer function's units\n\nWhy: Functions on named functions keep the language small (no new statement), and units come through the algebra; exact responses need no step-size choice",
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-82",
+   "id": "calc-decision-83",
    "type": "decision",
    "app": "calc",
    "label": ".docx export in the engine: omml.rs writes the expression tree…",
@@ -14619,7 +15090,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-83",
+   "id": "calc-decision-84",
    "type": "decision",
    "app": "calc",
    "label": "unit bbl = 158.987 L defines a unit for the lines below: a…",
@@ -14628,7 +15099,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-84",
+   "id": "calc-decision-85",
    "type": "decision",
    "app": "calc",
    "label": "ode x'' = rhs, … for t in a .. b from x = …, x' = …: each…",
@@ -14637,7 +15108,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-85",
+   "id": "calc-decision-86",
    "type": "decision",
    "app": "calc",
    "label": "fit f(x) = model to xs, ys [for p (= guess), …]: parameters…",
@@ -14646,7 +15117,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-86",
+   "id": "calc-decision-87",
    "type": "decision",
    "app": "calc",
    "label": "Properties are functions, not a region: water_<prop>(a, b)…",
@@ -14655,7 +15126,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-87",
+   "id": "calc-decision-88",
    "type": "decision",
    "app": "calc",
    "label": "Programs are their own region kind (Kind::Program, prog.rs)…",
@@ -14664,7 +15135,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-88",
+   "id": "calc-decision-89",
    "type": "decision",
    "app": "calc",
    "label": "A matrix is a Val with rows set (entries row by row in v, one…",
@@ -14673,7 +15144,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "calc-decision-89",
+   "id": "calc-decision-90",
    "type": "decision",
    "app": "calc",
    "label": "Each new pack gets an independent engineering check…",
@@ -15039,6 +15510,15 @@
    "label": "Session 1, continued (0.2.22 released)",
    "date": "2026-12-08",
    "text": "· Independent review of the release found and fixed: the release profile had panic = \"abort\", so the per-line catch never caught anything in the installed app (removed: a bug in one line now shows on it instead of closing the window); with the calculation off the window, New, Open, a pack or a template right after an edit read the old \"not dirty\" state and replaced the sheet without asking (keep now waits for queued edits; the Save in \"Save changes?\" goes through the queue; UI test with a slow apply); a line that panicked could leave a function's parameter set for the lines below (the sheet is now worked out again with that line skipped); vectors of different lengths with a negative base gave the fractional-power message; kpag suggested \"kPa\" as typed (kpa); the undo budget ignored the title-block logo.\n· Decision: release builds unwind on panic (a little larger, but a bug in one line must not close the window and lose work).",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "calc-session-40",
+   "type": "session",
+   "app": "calc",
+   "label": "Session 1, continued (0.2.23 UI)",
+   "date": "2026-12-11",
+   "text": "· Studied Datum Plan's new UI and brought Calc in line: Plan's two-tone sprite recoloured to amber (a script maps Plan's blues to Calc's ambers), plus 33 icons of Calc's own in the same style; every command with a different meaning now has its own icon.\n· File › Home in sections (New, Recent cards, packs with a drawn sheet picture, field chips and a search, Learn and plan); File bar with Import and Plan's height-fitting sizes.\n· Ribbon: groups fold from the right into named buttons; collapse to the tabs with Ctrl+F1, a double-click or the arrow (a tab then peeks the ribbon over the sheet). Variables panel over the sheet under 1100 px; the page fits the width at 100 % or less; the plot's PNG button readable in the dark theme.\n· New UI tests (Home filters and search, Import, a 600 × 520 window); before/after screenshots sent to the user before release.\n· Independent review fixed: a folded group's button could not close it (Solid's delegated currentTarget is read later as document); the close listener now goes with the popup and a resize closes it; crossing 1100 px restores the Variables panel as the user left it on a wide window; the canvas keeps its scrollbar gutter so fitting the width cannot flip the scrollbar on and off.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -18310,6 +18790,26 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe"
   },
   {
+   "id": "pipe-v0.7.18",
+   "type": "release",
+   "app": "pipe",
+   "label": "Pipe 0.7.18",
+   "version": "0.7.18",
+   "date": "2026-12-11",
+   "text": "The isometric as DXF and DWG.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/releases/tag/v0.7.18"
+  },
+  {
+   "id": "pipe-v0.7.17",
+   "type": "release",
+   "app": "pipe",
+   "label": "Pipe 0.7.17",
+   "version": "0.7.17",
+   "date": "2026-12-11",
+   "text": "The thermowell's full check.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/releases/tag/v0.7.17"
+  },
+  {
    "id": "pipe-v0.7.16",
    "type": "release",
    "app": "pipe",
@@ -19536,7 +20036,7 @@
    "label": "0.7.9 Instruments: thermowells",
    "version": "0.7.9",
    "when": "Done",
-   "text": "An Instruments workspace, each kind of instrument a module\nThermowells: wake frequency against a beam model's natural frequency; steady, cyclic and pressure stresses",
+   "text": "An Instruments workspace, each kind of instrument a module\nThermowells: wake frequency against a beam model's natural frequency; steady, cyclic and pressure stresses (0.7.17: the full check using the equations of ASME PTC 19.3 TW)",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -19613,8 +20113,28 @@
    "id": "pipe-plan-0-7-17",
    "type": "roadmap",
    "app": "pipe",
-   "label": "0.7.17 Report builder",
+   "label": "0.7.17 The thermowell's full check",
    "version": "0.7.17",
+   "when": "Done",
+   "text": "Calculates using the equations of ASME PTC 19.3 TW: Strouhal from Reynolds, mounting factors, stress concentrations, the acceptance rules, pressure ratings\nShear in the natural frequency; a graph of frequency over velocity; two worked examples in Help › Verification",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-plan-0-7-18",
+   "type": "roadmap",
+   "app": "pipe",
+   "label": "0.7.18 The isometric as DXF and DWG",
+   "version": "0.7.18",
+   "when": "Done",
+   "text": "Save the isometric as DXF or DWG: every sheet on an A3 frame with its title block, in millimetres\nPipes, components, supports, dimensions, node numbers and result tags on their own layers",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-plan-0-7-19",
+   "type": "roadmap",
+   "app": "pipe",
+   "label": "0.7.19 Report builder",
+   "version": "0.7.19",
    "when": "Next",
    "text": "Then the 0.8.0 milestone",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
@@ -19801,6 +20321,15 @@
    "path": "crates/core/src/import.rs",
    "text": "Import of plain-text piping component files (.pcf) into a new model (pcf), with its warnings",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/crates/core/src/import.rs"
+  },
+  {
+   "id": "pipe-file-crates-core-src-isocad-rs",
+   "type": "file",
+   "app": "pipe",
+   "label": "isocad.rs",
+   "path": "crates/core/src/isocad.rs",
+   "text": "The isometric as a CAD drawing: Opts, Prim (poly, circle, text in mm, y up, on named layers), drawing() (sheets on A3 frames with the title block, ratio and load tags from an analysis), dxf() (R12 text) and dwg() (acadrust)",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/crates/core/src/isocad.rs"
   },
   {
    "id": "pipe-file-crates-core-src-iso-rs",
@@ -20103,13 +20632,49 @@
    "id": "pipe-decision-0",
    "type": "decision",
    "app": "pipe",
+   "label": "The isometric's CAD export is drawn by the engine (isocad.rs)…",
+   "date": "0.7.18",
+   "text": "The isometric's CAD export is drawn by the engine (isocad.rs), porting the window's SVG drawing (pixels × 0.3 mm onto A3 frames, sheets side by side), not converted from the SVG\n\nWhy: The window never calculates; one set of primitives feeds both writers, and the tests read both files back",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-decision-1",
+   "type": "decision",
+   "app": "pipe",
+   "label": "DXF: a hand-written R12 (AC1009) ASCII writer following Datum…",
+   "date": "0.7.18",
+   "text": "DXF: a hand-written R12 (AC1009) ASCII writer following Datum Schema's dxf.rs; DWG: acadrust 0.6 (MPL-2.0, default-features = false, used unmodified)\n\nWhy: R12 is read by everything and needs no library; Schema already reads DWG with acadrust, which also writes it",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-decision-2",
+   "type": "decision",
+   "app": "pipe",
+   "label": "Thermowells calculate using the published equations of ASME…",
+   "date": "0.7.17",
+   "text": "Thermowells calculate using the published equations of ASME PTC 19.3 TW (Strouhal correlation, H_c, K_t, acceptance rules, pressure ratings, scope ranges), but the natural frequency stays the beam model, now Timoshenko (ν 0.3, Cowper's κ, Przemieniecki's consistent mass); the step-shank frequency coefficients (a table in the standard) are not used\n\nWhy: The owner shared their own earlier calculator (MIT, v3.2.0) and chose this release; the beam model covers every shape without the standard's table, and with shear it lands within 2.7 % of both worked examples (simple bending was 6 % high, the unsafe side)",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-decision-3",
+   "type": "decision",
+   "app": "pipe",
+   "label": "New thermowell fields default to the old meaning (mount…",
+   "date": "0.7.17",
+   "text": "New thermowell fields default to the old meaning (mount stiffness, rule limit, st_auto false, fe 1, rho_s 0, tip_t 0 = not checked); new wells and the examples use the full check\n\nWhy: Older files open unchanged in their inputs; the results change only where the physics or the checks improved",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-decision-4",
+   "type": "decision",
+   "app": "pipe",
    "label": "Settings.spectrum [(Hz, g)], rs_dir, damping (0.05); in…",
    "date": "0.4.3",
    "text": "Settings.spectrum [(Hz, g)], rs_dir, damping (0.05); in solve_model after the cases: per mode and direction u = φ Γ Sa / ω² (Sa linear in f, held beyond the ends), section forces from end_force with no loads, reactions from dyn_sys (K with touching conds) at held dofs, springs and conds; CQC (Der Kiureghian) across modes, SRSS across directions, per component; a synthetic LoadCase OCC SPEC (Occ, Range{OPE1, OPE1} so it takes OPE1's temperature) in a local cases list for the stress loop; CaseResult.spectrum = true, imbalance not computed\n\nWhy: Reuses the occasional check unchanged; no missing-mass correction yet",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-1",
+   "id": "pipe-decision-5",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.harmonic: Option<Harmonic{node, f, m, freq}>; after…",
@@ -20118,7 +20683,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-2",
+   "id": "pipe-decision-6",
    "type": "decision",
    "app": "pipe",
    "label": "Element.cold (m, straight pipe only, < L/10) as an initial…",
@@ -20127,7 +20692,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-3",
+   "id": "pipe-decision-7",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.code: PipingCode (serde \"b31.3\"/\"b31.1\", default…",
@@ -20136,7 +20701,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-4",
+   "id": "pipe-decision-8",
    "type": "decision",
    "app": "pipe",
    "label": "PipingCode::European (\"en13480\"): σ1, σ2, σ3 by the power-code…",
@@ -20145,7 +20710,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-5",
+   "id": "pipe-decision-9",
    "type": "decision",
    "app": "pipe",
    "label": "soil.rs: Soil (depth to centre, γ, φ, c, f, α, yield…",
@@ -20154,7 +20719,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-6",
+   "id": "pipe-decision-10",
    "type": "decision",
    "app": "pipe",
    "label": "vessel::Rules (\"default\"/\"en13445\") per vessel; pressure_by…",
@@ -20163,7 +20728,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-7",
+   "id": "pipe-decision-11",
    "type": "decision",
    "app": "pipe",
    "label": "rstate.modeNo (cleared on load); the 3D view takes the mode's…",
@@ -20172,7 +20737,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-8",
+   "id": "pipe-decision-12",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.modes (0 = off); System::modes subspace iteration (q…",
@@ -20181,7 +20746,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-9",
+   "id": "pipe-decision-13",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.pe, ext_fs (3), ring_spacing, ring_i; cylinder_collapse…",
@@ -20190,7 +20755,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-10",
+   "id": "pipe-decision-14",
    "type": "decision",
    "app": "pipe",
    "label": "VNozzle.link = a piping Nozzle id; vessel::link_checks(m…",
@@ -20199,7 +20764,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-11",
+   "id": "pipe-decision-15",
    "type": "decision",
    "app": "pipe",
    "label": "Fixed: the 3D view's cleanup now calls forceContextLoss() and…",
@@ -20208,7 +20773,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-12",
+   "id": "pipe-decision-16",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.lifting (Lifting: lugs and trunnions, impact, Sy) and…",
@@ -20217,7 +20782,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-13",
+   "id": "pipe-decision-17",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.flanges (BodyFlange): ring (loose, Y Mo/(t² B), Y =…",
@@ -20226,7 +20791,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-14",
+   "id": "pipe-decision-18",
    "type": "decision",
    "app": "pipe",
    "label": "Fixed: the nozzle editor multiplied the library's sizes…",
@@ -20235,7 +20800,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-15",
+   "id": "pipe-decision-19",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.skirt (Skirt), wind_cd (0.7), wind_dfac (1.2), seis…",
@@ -20244,7 +20809,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-16",
+   "id": "pipe-decision-20",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.saddles (Saddles: a, θ, b, welded, rings); zick_k from…",
@@ -20253,7 +20818,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-17",
+   "id": "pipe-decision-21",
    "type": "decision",
    "app": "pipe",
    "label": "Small openings exempt from the area calculation (finished d ≤…",
@@ -20262,7 +20827,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-18",
+   "id": "pipe-decision-22",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.nozzles (VNozzle: part, pos, angle, nps, od, t, pipe…",
@@ -20271,7 +20836,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-19",
+   "id": "pipe-decision-23",
    "type": "decision",
    "app": "pipe",
    "label": "vessel.rs: Vessel (design data, parts bottom→top), Part (kind…",
@@ -20280,7 +20845,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-20",
+   "id": "pipe-decision-24",
    "type": "decision",
    "app": "pipe",
    "label": "Heads only first or last; cones up to 30° half angle…",
@@ -20289,7 +20854,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-21",
+   "id": "pipe-decision-25",
    "type": "decision",
    "app": "pipe",
    "label": "The window's edit and load hooks are lists (every hook runs)",
@@ -20298,7 +20863,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-22",
+   "id": "pipe-decision-26",
    "type": "decision",
    "app": "pipe",
    "label": "Owner, later on 2026-11-01: the vessel formulas may be taken…",
@@ -20307,7 +20872,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-23",
+   "id": "pipe-decision-27",
    "type": "decision",
    "app": "pipe",
    "label": "Source audit: piping equations from published papers (von…",
@@ -20316,7 +20881,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-24",
+   "id": "pipe-decision-28",
    "type": "decision",
    "app": "pipe",
    "label": "Owner's rules, 2026-11-01. (1) One app: everything (piping…",
@@ -20325,7 +20890,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-25",
+   "id": "pipe-decision-29",
    "type": "decision",
    "app": "pipe",
    "label": "First rule (owner, 2026-11-01): never compare Datum Pipe with…",
@@ -20334,7 +20899,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-26",
+   "id": "pipe-decision-30",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel nozzle local stresses are not implemented: the methods…",
@@ -20343,7 +20908,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-27",
+   "id": "pipe-decision-31",
    "type": "decision",
    "app": "pipe",
    "label": "Nozzle.stiff [axial, shear, torsion, longitudinal bending…",
@@ -20352,7 +20917,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-28",
+   "id": "pipe-decision-32",
    "type": "decision",
    "app": "pipe",
    "label": "Comp::Bellows(Bellows) (axial, lateral, angular, torsion…",
@@ -20361,7 +20926,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-29",
+   "id": "pipe-decision-33",
    "type": "decision",
    "app": "pipe",
    "label": "Untied thrust P·A at both ends (cases with pressure 1–3 and…",
@@ -20370,7 +20935,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-30",
+   "id": "pipe-decision-34",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.wind_profile [(Y, Pa)] interpolated and held beyond…",
@@ -20379,7 +20944,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-31",
+   "id": "pipe-decision-35",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.occ_both (default false, so old files keep their…",
@@ -20388,7 +20953,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-32",
+   "id": "pipe-decision-36",
    "type": "decision",
    "app": "pipe",
    "label": "export::pcf writes from the analysis geometry (trimmed…",
@@ -20397,7 +20962,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-33",
+   "id": "pipe-decision-37",
    "type": "decision",
    "app": "pipe",
    "label": "Flange leakage by Kellogg's equivalent pressure (flange.rs)…",
@@ -20406,7 +20971,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-34",
+   "id": "pipe-decision-38",
    "type": "decision",
    "app": "pipe",
    "label": "Relief thrust from first principles (relief.rs): momentum and…",
@@ -20415,7 +20980,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-35",
+   "id": "pipe-decision-39",
    "type": "decision",
    "app": "pipe",
    "label": "Model.reliefs via Op::SetReliefs; a point force at the open…",
@@ -20424,7 +20989,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-36",
+   "id": "pipe-decision-40",
    "type": "decision",
    "app": "pipe",
    "label": "Unchoked exit: pressure term 0, sound speed kept",
@@ -20433,7 +20998,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-37",
+   "id": "pipe-decision-41",
    "type": "decision",
    "app": "pipe",
    "label": "New units mflow, area, speed in the display table",
@@ -20442,7 +21007,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-38",
+   "id": "pipe-decision-42",
    "type": "decision",
    "app": "pipe",
    "label": "No flange check in the hydrotest (and none in ranges)",
@@ -20451,7 +21016,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-39",
+   "id": "pipe-decision-43",
    "type": "decision",
    "app": "pipe",
    "label": "Model.equipment (equip.rs), edited whole with Op::SetEquipment…",
@@ -20460,7 +21025,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-40",
+   "id": "pipe-decision-44",
    "type": "decision",
    "app": "pipe",
    "label": "Turbines and compressors: the criteria as equations with every…",
@@ -20469,7 +21034,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-41",
+   "id": "pipe-decision-45",
    "type": "decision",
    "app": "pipe",
    "label": "Pumps: components and resultants against the user's table…",
@@ -20478,7 +21043,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-42",
+   "id": "pipe-decision-46",
    "type": "decision",
    "app": "pipe",
    "label": "Equipment is checked in Sum cases only (not ranges); a case…",
@@ -20487,7 +21052,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-43",
+   "id": "pipe-decision-47",
    "type": "decision",
    "app": "pipe",
    "label": "Over 64 supports with friction (EXACT_FRICS), sliding forces…",
@@ -20496,7 +21061,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-44",
+   "id": "pipe-decision-48",
    "type": "decision",
    "app": "pipe",
    "label": "The element table draws only the rows in view (25 px rows, 15…",
@@ -20505,7 +21070,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-45",
+   "id": "pipe-decision-49",
    "type": "decision",
    "app": "pipe",
    "label": "The 3D view merges every still mesh sharing a material into…",
@@ -20514,7 +21079,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-46",
+   "id": "pipe-decision-50",
    "type": "decision",
    "app": "pipe",
    "label": "The grey blocks in the 3D view under the test display…",
@@ -20523,7 +21088,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-47",
+   "id": "pipe-decision-51",
    "type": "decision",
    "app": "pipe",
    "label": "The sparse solver marks a mechanism with the free unknown…",
@@ -20532,7 +21097,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-48",
+   "id": "pipe-decision-52",
    "type": "decision",
    "app": "pipe",
    "label": "Analyze automatically is a per-user option (on by default)…",
@@ -20541,7 +21106,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-49",
+   "id": "pipe-decision-53",
    "type": "decision",
    "app": "pipe",
    "label": "Typed units: the engine sends every unit symbol with its…",
@@ -20550,7 +21115,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-50",
+   "id": "pipe-decision-54",
    "type": "decision",
    "app": "pipe",
    "label": "3D view: right-click menus; a node within 14 px of the pointer…",
@@ -20559,7 +21124,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-51",
+   "id": "pipe-decision-55",
    "type": "decision",
    "app": "pipe",
    "label": "Stage 0.3 split into 0.2.1–0.2.6 with 0.3.0 as the milestone…",
@@ -20568,7 +21133,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-52",
+   "id": "pipe-decision-56",
    "type": "decision",
    "app": "pipe",
    "label": "Touching one-way or gapped supports held exactly on one…",
@@ -20577,7 +21142,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-53",
+   "id": "pipe-decision-57",
    "type": "decision",
    "app": "pipe",
    "label": "A custom bend radius ≤ D/2 is refused by check (and repaired…",
@@ -20586,7 +21151,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-54",
+   "id": "pipe-decision-58",
    "type": "decision",
    "app": "pipe",
    "label": "Hanger travel = the pipe's movement minus the hanger's own…",
@@ -20595,7 +21160,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-55",
+   "id": "pipe-decision-59",
    "type": "decision",
    "app": "pipe",
    "label": "The .pcf import splits a piece at any support or olet point…",
@@ -20604,7 +21169,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-56",
+   "id": "pipe-decision-60",
    "type": "decision",
    "app": "pipe",
    "label": "The regulator's piping benchmark problems (NUREG/CR-1677…",
@@ -20613,7 +21178,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-57",
+   "id": "pipe-decision-61",
    "type": "decision",
    "app": "pipe",
    "label": ".pcf import in crates/core/src/import.rs: a new unsaved model…",
@@ -20622,7 +21187,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-58",
+   "id": "pipe-decision-62",
    "type": "decision",
    "app": "pipe",
    "label": "Public words name the format by its extension only (.pcf…",
@@ -20631,7 +21196,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-59",
+   "id": "pipe-decision-63",
    "type": "decision",
    "app": "pipe",
    "label": "SupKind::Hanger { k, cold } (0 in the file); analyze sizes…",
@@ -20640,7 +21205,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-60",
+   "id": "pipe-decision-64",
    "type": "decision",
    "app": "pipe",
    "label": "Choice: the first table row (in the user's order) with H and C…",
@@ -20649,7 +21214,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-61",
+   "id": "pipe-decision-65",
    "type": "decision",
    "app": "pipe",
    "label": "The final solve models a hanger as a Y spring of rate k plus…",
@@ -20658,7 +21223,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-62",
+   "id": "pipe-decision-66",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.springs (default typical_springs(): series A/B/C with…",
@@ -20667,7 +21232,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-63",
+   "id": "pipe-decision-67",
    "type": "decision",
    "app": "pipe",
    "label": "Wind and seismic are model settings (wind_q, wind_cd…",
@@ -20676,7 +21241,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-64",
+   "id": "pipe-decision-68",
    "type": "decision",
    "app": "pipe",
    "label": "Wind per metre = q Cd D (w − (w·t) t) with D over insulation…",
@@ -20685,7 +21250,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-65",
+   "id": "pipe-decision-69",
    "type": "decision",
    "app": "pipe",
    "label": "Recommended: OPE1+WIN / OPE1+SEIS (Sum with wind/seis) and OCC…",
@@ -20694,7 +21259,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-66",
+   "id": "pipe-decision-70",
    "type": "decision",
    "app": "pipe",
    "label": "An occasional range's stress = the largest SUS stress at the…",
@@ -20703,7 +21268,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-67",
+   "id": "pipe-decision-71",
    "type": "decision",
    "app": "pipe",
    "label": "Recipe::Sum.wind/seis and the settings have serde defaults, so…",
@@ -20712,7 +21277,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-68",
+   "id": "pipe-decision-72",
    "type": "decision",
    "app": "pipe",
    "label": "Support.mu on rests, guides, line stops and restraints…",
@@ -20721,7 +21286,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-69",
+   "id": "pipe-decision-73",
    "type": "decision",
    "app": "pipe",
    "label": "Sticking holds the pipe across (exactly along a global axis…",
@@ -20730,7 +21295,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-70",
+   "id": "pipe-decision-74",
    "type": "decision",
    "app": "pipe",
    "label": "A sliding force is solved exactly for each support from its…",
@@ -20739,7 +21304,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-71",
+   "id": "pipe-decision-75",
    "type": "decision",
    "app": "pipe",
    "label": "N is taken from the previous solve (lagged); friction is in…",
@@ -20748,7 +21313,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-72",
+   "id": "pipe-decision-76",
    "type": "decision",
    "app": "pipe",
    "label": "When a case does not settle, the loads returned are those of…",
@@ -20757,7 +21322,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-73",
+   "id": "pipe-decision-77",
    "type": "decision",
    "app": "pipe",
    "label": "The 1500-element speed gate runs without friction; a…",
@@ -20766,7 +21331,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-74",
+   "id": "pipe-decision-78",
    "type": "decision",
    "app": "pipe",
    "label": "Support.one_way (rests) and Support.gap (rests, guides, line…",
@@ -20775,7 +21340,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-75",
+   "id": "pipe-decision-79",
    "type": "decision",
    "app": "pipe",
    "label": "Each Sum case is solved by iteration with its own support…",
@@ -20784,7 +21349,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-76",
+   "id": "pipe-decision-80",
    "type": "decision",
    "app": "pipe",
    "label": "A touching rigid support along a global axis is held exactly…",
@@ -20793,7 +21358,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-77",
+   "id": "pipe-decision-81",
    "type": "decision",
    "app": "pipe",
    "label": "When open gaps leave a mechanism, the open supports get 1 N/mm…",
@@ -20802,7 +21367,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-78",
+   "id": "pipe-decision-82",
    "type": "decision",
    "app": "pipe",
    "label": "Linear-only models keep the one-factorisation path, bit for bit",
@@ -20811,7 +21376,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-79",
+   "id": "pipe-decision-83",
    "type": "decision",
    "app": "pipe",
    "label": "The Windows publisher is \"Datum\" (bundle.publisher in…",
@@ -20820,7 +21385,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-80",
+   "id": "pipe-decision-84",
    "type": "decision",
    "app": "pipe",
    "label": "Public words about the code: \"calculates using the published…",
@@ -20829,7 +21394,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-81",
+   "id": "pipe-decision-85",
    "type": "decision",
    "app": "pipe",
    "label": "Bend wall: an extra check per bend at its intrados with I =…",
@@ -20838,7 +21403,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-82",
+   "id": "pipe-decision-86",
    "type": "decision",
    "app": "pipe",
    "label": "t ≥ D/6 fails the wall check, with a warning, rather than…",
@@ -20847,7 +21412,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-83",
+   "id": "pipe-decision-87",
    "type": "decision",
    "app": "pipe",
    "label": "Ze = π r₂² Ts at a tee's branch end (setting branch_ze, on)…",
@@ -20856,7 +21421,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-84",
+   "id": "pipe-decision-88",
    "type": "decision",
    "app": "pipe",
    "label": "Pressure elongation (setting pressure_elongation, off) is…",
@@ -20865,7 +21430,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-85",
+   "id": "pipe-decision-89",
    "type": "decision",
    "app": "pipe",
    "label": "Two rigid supports holding one direction at a node share its…",
@@ -20874,7 +21439,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-86",
+   "id": "pipe-decision-90",
    "type": "decision",
    "app": "pipe",
    "label": "The 0.2 stage is split into the small releases 0.1.5–0.1.11…",
@@ -20883,7 +21448,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-87",
+   "id": "pipe-decision-91",
    "type": "decision",
    "app": "pipe",
    "label": "Everything in the brief §1 (name, moss accent, identifier…",
@@ -20892,7 +21457,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-88",
+   "id": "pipe-decision-92",
    "type": "decision",
    "app": "pipe",
    "label": "The shell and window are copied from Datum Mesh (Plan's…",
@@ -20901,7 +21466,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-89",
+   "id": "pipe-decision-93",
    "type": "decision",
    "app": "pipe",
    "label": "Y is up; X east, Z south (right-handed). The first node of…",
@@ -20910,7 +21475,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-90",
+   "id": "pipe-decision-94",
    "type": "decision",
    "app": "pipe",
    "label": "Bends and tees are components on the element that ends at…",
@@ -20919,7 +21484,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-91",
+   "id": "pipe-decision-95",
    "type": "decision",
    "app": "pipe",
    "label": "Line conditions are named sets (T1–T3, P1–P3, hydrotest) that…",
@@ -20928,7 +21493,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-92",
+   "id": "pipe-decision-96",
    "type": "decision",
    "app": "pipe",
    "label": "Temperatures are kelvin in the file (SI base), shown in °C or °F",
@@ -20937,7 +21502,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-93",
+   "id": "pipe-decision-97",
    "type": "decision",
    "app": "pipe",
    "label": "Typical allowables are worked out from typical strengths as…",
@@ -20946,7 +21511,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-94",
+   "id": "pipe-decision-98",
    "type": "decision",
    "app": "pipe",
    "label": "Modulus and expansion against temperature: Atlas's room values…",
@@ -20955,7 +21520,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-95",
+   "id": "pipe-decision-99",
    "type": "decision",
    "app": "pipe",
    "label": "The display table comes from the engine (Calc's units), not…",
@@ -20964,7 +21529,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-96",
+   "id": "pipe-decision-100",
    "type": "decision",
    "app": "pipe",
    "label": "SI lengths in mm everywhere; US lengths along the pipe in ft…",
@@ -20973,7 +21538,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-97",
+   "id": "pipe-decision-101",
    "type": "decision",
    "app": "pipe",
    "label": "Load cases are rebuilt after every edit while \"automatic\" is…",
@@ -20982,7 +21547,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-98",
+   "id": "pipe-decision-102",
    "type": "decision",
    "app": "pipe",
    "label": "Every element (straight, arc, reducer, rigid) from its exact…",
@@ -20991,7 +21556,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-99",
+   "id": "pipe-decision-103",
    "type": "decision",
    "app": "pipe",
    "label": "Shear deformation with κ = 0.5 (thin tube); the beam-theory…",
@@ -21000,7 +21565,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-100",
+   "id": "pipe-decision-104",
    "type": "decision",
    "app": "pipe",
    "label": "Rigid supports along global axes hold their degree of freedom…",
@@ -21009,7 +21574,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-101",
+   "id": "pipe-decision-105",
    "type": "decision",
    "app": "pipe",
    "label": "The modulus at the installed temperature for every case…",
@@ -21018,7 +21583,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-102",
+   "id": "pipe-decision-106",
    "type": "decision",
    "app": "pipe",
    "label": "Bend flexibility and SIF pressure corrections use the highest…",
@@ -21027,7 +21592,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-103",
+   "id": "pipe-decision-107",
    "type": "decision",
    "app": "pipe",
    "label": "Rigid elements are 1000 × the pipe's stiffness; their weight…",
@@ -21036,7 +21601,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-104",
+   "id": "pipe-decision-108",
    "type": "decision",
    "app": "pipe",
    "label": "Tee SIFs apply at every segment end on the tee's point, with…",
@@ -21045,7 +21610,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-105",
+   "id": "pipe-decision-109",
    "type": "decision",
    "app": "pipe",
    "label": "The equilibrium check is judged against the larger of the…",
@@ -21054,7 +21619,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-106",
+   "id": "pipe-decision-110",
    "type": "decision",
    "app": "pipe",
    "label": "The window gets the analysis geometry (arcs, points) with…",
@@ -21063,7 +21628,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-107",
+   "id": "pipe-decision-111",
    "type": "decision",
    "app": "pipe",
    "label": "Releases follow the brief's steps, but 0.1.1 already shows…",
@@ -21072,7 +21637,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-108",
+   "id": "pipe-decision-112",
    "type": "decision",
    "app": "pipe",
    "label": "The isometric and the full report (brief step 6) came in…",
@@ -21081,7 +21646,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-109",
+   "id": "pipe-decision-113",
    "type": "decision",
    "app": "pipe",
    "label": "Example supports chosen like a designer would: a line stop…",
@@ -21090,7 +21655,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-110",
+   "id": "pipe-decision-114",
    "type": "decision",
    "app": "pipe",
    "label": "An independent review of the engine (a separate agent, told to…",
@@ -21099,7 +21664,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-111",
+   "id": "pipe-decision-115",
    "type": "decision",
    "app": "pipe",
    "label": "A guide or line stop takes the run through its node (two…",
@@ -21108,7 +21673,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-112",
+   "id": "pipe-decision-116",
    "type": "decision",
    "app": "pipe",
    "label": "Tees take their SIF from the run's pipe and their plane from…",
@@ -21117,7 +21682,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-113",
+   "id": "pipe-decision-117",
    "type": "decision",
    "app": "pipe",
    "label": "Bend SIF pressure correction with the lowest operating…",
@@ -21126,7 +21691,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-114",
+   "id": "pipe-decision-118",
    "type": "decision",
    "app": "pipe",
    "label": "A flexible anchor's stiffness is translational; its rotations…",
@@ -21135,7 +21700,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-115",
+   "id": "pipe-decision-119",
    "type": "decision",
    "app": "pipe",
    "label": "The equilibrium help says what the check proves (loads…",
@@ -21144,7 +21709,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-116",
+   "id": "pipe-decision-120",
    "type": "decision",
    "app": "pipe",
    "label": "The element table keys its rows by position (Solid's Index)…",
@@ -21153,7 +21718,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-117",
+   "id": "pipe-decision-121",
    "type": "decision",
    "app": "pipe",
    "label": "The loop wizard puts the loop in the middle of a straight…",
@@ -21162,7 +21727,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-118",
+   "id": "pipe-decision-122",
    "type": "decision",
    "app": "pipe",
    "label": "Copy Section joins the copy's first node to a chosen node and…",
@@ -21171,7 +21736,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-119",
+   "id": "pipe-decision-123",
    "type": "decision",
    "app": "pipe",
    "label": "Iso tags: one per element, on its longest line; dimensions…",
@@ -30813,12 +31378,17 @@
    "kind": "then"
   },
   {
+   "source": "plan-v0.11.29",
+   "target": "plan-v0.11.30",
+   "kind": "then"
+  },
+  {
    "source": "app-plan",
-   "target": "plan-v0.11.29",
+   "target": "plan-v0.11.30",
    "kind": "released"
   },
   {
-   "source": "plan-v0.11.29",
+   "source": "plan-v0.11.30",
    "target": "plan-plan-0-8",
    "kind": "next"
   },
@@ -34813,12 +35383,42 @@
    "kind": "then"
   },
   {
+   "source": "plot-v0.4.72",
+   "target": "plot-v0.4.73",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.73",
+   "target": "plot-v0.4.74",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.74",
+   "target": "plot-v0.4.75",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.75",
+   "target": "plot-v0.4.76",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.76",
+   "target": "plot-v0.4.77",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.77",
+   "target": "plot-v0.4.78",
+   "kind": "then"
+  },
+  {
    "source": "app-plot",
-   "target": "plot-v0.4.72",
+   "target": "plot-v0.4.78",
    "kind": "released"
   },
   {
-   "source": "plot-v0.4.72",
+   "source": "plot-v0.4.78",
    "target": "plot-plan-0-4-x",
    "kind": "next"
   },
@@ -36853,22 +37453,77 @@
    "kind": "decided"
   },
   {
-   "source": "plot-decision-176",
-   "target": "tech-vite",
-   "kind": "about"
-  },
-  {
    "source": "app-plot",
    "target": "plot-decision-177",
    "kind": "decided"
   },
   {
    "source": "plot-decision-177",
+   "target": "plot-file-ui-src-api-ts",
+   "kind": "touches"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-178",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-178",
+   "target": "plot-file-ui-src-features-ts",
+   "kind": "touches"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-179",
+   "kind": "decided"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-180",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-180",
+   "target": "tech-matplotlib",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-181",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-181",
+   "target": "plot-file-ui-src-api-ts",
+   "kind": "touches"
+  },
+  {
+   "source": "plot-decision-181",
+   "target": "tech-rust",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-182",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-182",
+   "target": "tech-vite",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-183",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-183",
    "target": "tech-numpy",
    "kind": "about"
   },
   {
-   "source": "plot-decision-177",
+   "source": "plot-decision-183",
    "target": "tech-scipy",
    "kind": "about"
   },
@@ -38908,12 +39563,62 @@
    "kind": "then"
   },
   {
+   "source": "sim-v0.6.11",
+   "target": "sim-v0.6.12",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.6.12",
+   "target": "sim-v0.7.0",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.0",
+   "target": "sim-v0.7.1",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.1",
+   "target": "sim-v0.7.2",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.2",
+   "target": "sim-v0.7.3",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.3",
+   "target": "sim-v0.7.4",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.4",
+   "target": "sim-v0.7.5",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.5",
+   "target": "sim-v0.7.6",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.6",
+   "target": "sim-v0.7.7",
+   "kind": "then"
+  },
+  {
+   "source": "sim-v0.7.7",
+   "target": "sim-v0.7.8",
+   "kind": "then"
+  },
+  {
    "source": "app-sim",
-   "target": "sim-v0.6.11",
+   "target": "sim-v0.7.8",
    "kind": "released"
   },
   {
-   "source": "sim-v0.6.11",
+   "source": "sim-v0.7.8",
    "target": "sim-plan-0-2-x-0-3",
    "kind": "next"
   },
@@ -38965,6 +39670,61 @@
   {
    "source": "sim-plan-0-11-x-0-12",
    "target": "sim-plan-0-12-x-0-13",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-12-x-0-13",
+   "target": "sim-plan-0-13-x-0-14",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-13-x-0-14",
+   "target": "sim-plan-0-14-x-0-15",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-14-x-0-15",
+   "target": "sim-plan-0-15-x-0-16",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-15-x-0-16",
+   "target": "sim-plan-0-16-x-0-17",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-16-x-0-17",
+   "target": "sim-plan-0-17-x-0-18",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-17-x-0-18",
+   "target": "sim-plan-0-18-x-0-19",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-18-x-0-19",
+   "target": "sim-plan-0-19-x-0-20",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-19-x-0-20",
+   "target": "sim-plan-0-20-x-0-21",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-20-x-0-21",
+   "target": "sim-plan-0-21-x-0-22",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-21-x-0-22",
+   "target": "sim-plan-0-22-x-0-23",
+   "kind": "next"
+  },
+  {
+   "source": "sim-plan-0-22-x-0-23",
+   "target": "sim-plan-1-0",
    "kind": "next"
   },
   {
@@ -39065,6 +39825,31 @@
   {
    "source": "app-sim",
    "target": "sim-file-crates-core-src-solve-rs",
+   "kind": "contains"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-file-src-tauri-src-smoke-rs",
+   "kind": "contains"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-file-crates-core-src-flight-rs",
+   "kind": "contains"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-file-ui-src-aircraft3d-tsx",
+   "kind": "contains"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-file-ui-src-flight-tsx",
+   "kind": "contains"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-file-crates-core-src-support-rs",
    "kind": "contains"
   },
   {
@@ -40338,6 +41123,71 @@
    "kind": "shipped"
   },
   {
+   "source": "app-sim",
+   "target": "sim-session-34",
+   "kind": "session"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-session-35",
+   "kind": "session"
+  },
+  {
+   "source": "sim-session-35",
+   "target": "sim-v0.6.12",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-session-36",
+   "kind": "session"
+  },
+  {
+   "source": "sim-session-36",
+   "target": "sim-v0.7.0",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-session-37",
+   "kind": "session"
+  },
+  {
+   "source": "sim-session-37",
+   "target": "sim-v0.7.1",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-session-38",
+   "kind": "session"
+  },
+  {
+   "source": "sim-session-38",
+   "target": "sim-v0.7.2",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-session-39",
+   "kind": "session"
+  },
+  {
+   "source": "sim-session-39",
+   "target": "sim-v0.7.3",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-sim",
+   "target": "sim-session-40",
+   "kind": "session"
+  },
+  {
+   "source": "sim-session-40",
+   "target": "sim-v0.7.4",
+   "kind": "shipped"
+  },
+  {
    "source": "hub",
    "target": "app-calc",
    "kind": "app"
@@ -40623,17 +41473,27 @@
    "kind": "then"
   },
   {
+   "source": "calc-v0.2.22",
+   "target": "calc-v0.2.23",
+   "kind": "then"
+  },
+  {
    "source": "app-calc",
-   "target": "calc-v0.2.22",
+   "target": "calc-v0.2.23",
    "kind": "released"
   },
   {
-   "source": "calc-v0.2.22",
-   "target": "calc-plan-0-2-23",
+   "source": "calc-v0.2.23",
+   "target": "calc-plan-0-2-24",
    "kind": "next"
   },
   {
-   "source": "calc-plan-0-2-23",
+   "source": "calc-plan-0-2-24",
+   "target": "calc-plan-0-2-25",
+   "kind": "next"
+  },
+  {
+   "source": "calc-plan-0-2-25",
    "target": "calc-plan-1-0",
    "kind": "next"
   },
@@ -41509,8 +42369,18 @@
   },
   {
    "source": "calc-decision-81",
-   "target": "calc-v0.2.11",
+   "target": "calc-v0.2.23",
    "kind": "in"
+  },
+  {
+   "source": "calc-decision-81",
+   "target": "app-plan",
+   "kind": "mentions"
+  },
+  {
+   "source": "calc-decision-81",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-calc",
@@ -41519,7 +42389,7 @@
   },
   {
    "source": "calc-decision-82",
-   "target": "calc-v0.2.10",
+   "target": "calc-v0.2.11",
    "kind": "in"
   },
   {
@@ -41529,7 +42399,7 @@
   },
   {
    "source": "calc-decision-83",
-   "target": "calc-v0.2.9",
+   "target": "calc-v0.2.10",
    "kind": "in"
   },
   {
@@ -41539,7 +42409,7 @@
   },
   {
    "source": "calc-decision-84",
-   "target": "calc-v0.2.8",
+   "target": "calc-v0.2.9",
    "kind": "in"
   },
   {
@@ -41549,7 +42419,7 @@
   },
   {
    "source": "calc-decision-85",
-   "target": "calc-v0.2.7",
+   "target": "calc-v0.2.8",
    "kind": "in"
   },
   {
@@ -41559,7 +42429,7 @@
   },
   {
    "source": "calc-decision-86",
-   "target": "calc-v0.2.6",
+   "target": "calc-v0.2.7",
    "kind": "in"
   },
   {
@@ -41569,7 +42439,7 @@
   },
   {
    "source": "calc-decision-87",
-   "target": "calc-v0.2.5",
+   "target": "calc-v0.2.6",
    "kind": "in"
   },
   {
@@ -41579,7 +42449,7 @@
   },
   {
    "source": "calc-decision-88",
-   "target": "calc-v0.2.4",
+   "target": "calc-v0.2.5",
    "kind": "in"
   },
   {
@@ -41589,6 +42459,16 @@
   },
   {
    "source": "calc-decision-89",
+   "target": "calc-v0.2.4",
+   "kind": "in"
+  },
+  {
+   "source": "app-calc",
+   "target": "calc-decision-90",
+   "kind": "decided"
+  },
+  {
+   "source": "calc-decision-90",
    "target": "calc-v0.2.2",
    "kind": "in"
   },
@@ -42030,6 +42910,16 @@
   {
    "source": "calc-session-39",
    "target": "calc-v0.2.22",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-calc",
+   "target": "calc-session-40",
+   "kind": "session"
+  },
+  {
+   "source": "calc-session-40",
+   "target": "calc-v0.2.23",
    "kind": "shipped"
   },
   {
@@ -45498,12 +46388,22 @@
    "kind": "then"
   },
   {
+   "source": "pipe-v0.7.16",
+   "target": "pipe-v0.7.17",
+   "kind": "then"
+  },
+  {
+   "source": "pipe-v0.7.17",
+   "target": "pipe-v0.7.18",
+   "kind": "then"
+  },
+  {
    "source": "app-pipe",
-   "target": "pipe-v0.7.16",
+   "target": "pipe-v0.7.18",
    "kind": "released"
   },
   {
-   "source": "pipe-v0.7.16",
+   "source": "pipe-v0.7.18",
    "target": "pipe-plan-0-1-5",
    "kind": "next"
   },
@@ -45819,6 +46719,16 @@
   },
   {
    "source": "pipe-plan-0-7-17",
+   "target": "pipe-plan-0-7-18",
+   "kind": "next"
+  },
+  {
+   "source": "pipe-plan-0-7-18",
+   "target": "pipe-plan-0-7-19",
+   "kind": "next"
+  },
+  {
+   "source": "pipe-plan-0-7-19",
    "target": "pipe-plan-0-8",
    "kind": "next"
   },
@@ -45915,6 +46825,11 @@
   {
    "source": "app-pipe",
    "target": "pipe-file-crates-core-src-import-rs",
+   "kind": "contains"
+  },
+  {
+   "source": "app-pipe",
+   "target": "pipe-file-crates-core-src-isocad-rs",
    "kind": "contains"
   },
   {
@@ -46099,8 +47014,13 @@
   },
   {
    "source": "pipe-decision-0",
-   "target": "pipe-v0.4.3",
+   "target": "pipe-v0.7.18",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-0",
+   "target": "pipe-file-crates-core-src-isocad-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46109,7 +47029,7 @@
   },
   {
    "source": "pipe-decision-1",
-   "target": "pipe-v0.4.4",
+   "target": "pipe-v0.7.18",
    "kind": "in"
   },
   {
@@ -46119,7 +47039,7 @@
   },
   {
    "source": "pipe-decision-2",
-   "target": "pipe-v0.5.1",
+   "target": "pipe-v0.7.17",
    "kind": "in"
   },
   {
@@ -46129,7 +47049,7 @@
   },
   {
    "source": "pipe-decision-3",
-   "target": "pipe-v0.5.2",
+   "target": "pipe-v0.7.17",
    "kind": "in"
   },
   {
@@ -46139,7 +47059,7 @@
   },
   {
    "source": "pipe-decision-4",
-   "target": "pipe-v0.5.3",
+   "target": "pipe-v0.4.3",
    "kind": "in"
   },
   {
@@ -46149,7 +47069,7 @@
   },
   {
    "source": "pipe-decision-5",
-   "target": "pipe-v0.5.4",
+   "target": "pipe-v0.4.4",
    "kind": "in"
   },
   {
@@ -46159,7 +47079,7 @@
   },
   {
    "source": "pipe-decision-6",
-   "target": "pipe-v0.5.5",
+   "target": "pipe-v0.5.1",
    "kind": "in"
   },
   {
@@ -46169,7 +47089,7 @@
   },
   {
    "source": "pipe-decision-7",
-   "target": "pipe-v0.4.2",
+   "target": "pipe-v0.5.2",
    "kind": "in"
   },
   {
@@ -46179,7 +47099,7 @@
   },
   {
    "source": "pipe-decision-8",
-   "target": "pipe-v0.4.1",
+   "target": "pipe-v0.5.3",
    "kind": "in"
   },
   {
@@ -46189,7 +47109,7 @@
   },
   {
    "source": "pipe-decision-9",
-   "target": "pipe-v0.3.8",
+   "target": "pipe-v0.5.4",
    "kind": "in"
   },
   {
@@ -46199,7 +47119,7 @@
   },
   {
    "source": "pipe-decision-10",
-   "target": "pipe-v0.3.7",
+   "target": "pipe-v0.5.5",
    "kind": "in"
   },
   {
@@ -46209,7 +47129,7 @@
   },
   {
    "source": "pipe-decision-11",
-   "target": "pipe-v0.3.7",
+   "target": "pipe-v0.4.2",
    "kind": "in"
   },
   {
@@ -46219,7 +47139,7 @@
   },
   {
    "source": "pipe-decision-12",
-   "target": "pipe-v0.3.6",
+   "target": "pipe-v0.4.1",
    "kind": "in"
   },
   {
@@ -46229,7 +47149,7 @@
   },
   {
    "source": "pipe-decision-13",
-   "target": "pipe-v0.3.5",
+   "target": "pipe-v0.3.8",
    "kind": "in"
   },
   {
@@ -46239,7 +47159,7 @@
   },
   {
    "source": "pipe-decision-14",
-   "target": "pipe-v0.3.5",
+   "target": "pipe-v0.3.7",
    "kind": "in"
   },
   {
@@ -46249,7 +47169,7 @@
   },
   {
    "source": "pipe-decision-15",
-   "target": "pipe-v0.3.4",
+   "target": "pipe-v0.3.7",
    "kind": "in"
   },
   {
@@ -46259,7 +47179,7 @@
   },
   {
    "source": "pipe-decision-16",
-   "target": "pipe-v0.3.3",
+   "target": "pipe-v0.3.6",
    "kind": "in"
   },
   {
@@ -46269,7 +47189,7 @@
   },
   {
    "source": "pipe-decision-17",
-   "target": "pipe-v0.3.3",
+   "target": "pipe-v0.3.5",
    "kind": "in"
   },
   {
@@ -46279,7 +47199,7 @@
   },
   {
    "source": "pipe-decision-18",
-   "target": "pipe-v0.3.2",
+   "target": "pipe-v0.3.5",
    "kind": "in"
   },
   {
@@ -46289,13 +47209,8 @@
   },
   {
    "source": "pipe-decision-19",
-   "target": "pipe-v0.3.1",
+   "target": "pipe-v0.3.4",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-19",
-   "target": "pipe-file-crates-core-src-vessel-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46304,7 +47219,7 @@
   },
   {
    "source": "pipe-decision-20",
-   "target": "pipe-v0.3.1",
+   "target": "pipe-v0.3.3",
    "kind": "in"
   },
   {
@@ -46314,7 +47229,7 @@
   },
   {
    "source": "pipe-decision-21",
-   "target": "pipe-v0.3.1",
+   "target": "pipe-v0.3.3",
    "kind": "in"
   },
   {
@@ -46324,7 +47239,7 @@
   },
   {
    "source": "pipe-decision-22",
-   "target": "pipe-v0.3.0",
+   "target": "pipe-v0.3.2",
    "kind": "in"
   },
   {
@@ -46334,8 +47249,13 @@
   },
   {
    "source": "pipe-decision-23",
-   "target": "pipe-v0.3.0",
+   "target": "pipe-v0.3.1",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-23",
+   "target": "pipe-file-crates-core-src-vessel-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46344,7 +47264,7 @@
   },
   {
    "source": "pipe-decision-24",
-   "target": "pipe-v0.3.0",
+   "target": "pipe-v0.3.1",
    "kind": "in"
   },
   {
@@ -46354,13 +47274,8 @@
   },
   {
    "source": "pipe-decision-25",
-   "target": "pipe-v0.2.6",
+   "target": "pipe-v0.3.1",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-25",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -46369,7 +47284,7 @@
   },
   {
    "source": "pipe-decision-26",
-   "target": "pipe-v0.2.6",
+   "target": "pipe-v0.3.0",
    "kind": "in"
   },
   {
@@ -46379,7 +47294,7 @@
   },
   {
    "source": "pipe-decision-27",
-   "target": "pipe-v0.2.6",
+   "target": "pipe-v0.3.0",
    "kind": "in"
   },
   {
@@ -46389,7 +47304,7 @@
   },
   {
    "source": "pipe-decision-28",
-   "target": "pipe-v0.2.7",
+   "target": "pipe-v0.3.0",
    "kind": "in"
   },
   {
@@ -46399,8 +47314,13 @@
   },
   {
    "source": "pipe-decision-29",
-   "target": "pipe-v0.2.7",
+   "target": "pipe-v0.2.6",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-29",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -46409,7 +47329,7 @@
   },
   {
    "source": "pipe-decision-30",
-   "target": "pipe-v0.2.8",
+   "target": "pipe-v0.2.6",
    "kind": "in"
   },
   {
@@ -46419,7 +47339,7 @@
   },
   {
    "source": "pipe-decision-31",
-   "target": "pipe-v0.2.8",
+   "target": "pipe-v0.2.6",
    "kind": "in"
   },
   {
@@ -46429,7 +47349,7 @@
   },
   {
    "source": "pipe-decision-32",
-   "target": "pipe-v0.2.9",
+   "target": "pipe-v0.2.7",
    "kind": "in"
   },
   {
@@ -46439,13 +47359,8 @@
   },
   {
    "source": "pipe-decision-33",
-   "target": "pipe-v0.2.4",
+   "target": "pipe-v0.2.7",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-33",
-   "target": "pipe-file-crates-core-src-flange-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46454,13 +47369,8 @@
   },
   {
    "source": "pipe-decision-34",
-   "target": "pipe-v0.2.5",
+   "target": "pipe-v0.2.8",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-34",
-   "target": "pipe-file-crates-core-src-relief-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46469,7 +47379,7 @@
   },
   {
    "source": "pipe-decision-35",
-   "target": "pipe-v0.2.5",
+   "target": "pipe-v0.2.8",
    "kind": "in"
   },
   {
@@ -46479,7 +47389,7 @@
   },
   {
    "source": "pipe-decision-36",
-   "target": "pipe-v0.2.5",
+   "target": "pipe-v0.2.9",
    "kind": "in"
   },
   {
@@ -46489,8 +47399,13 @@
   },
   {
    "source": "pipe-decision-37",
-   "target": "pipe-v0.2.5",
+   "target": "pipe-v0.2.4",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-37",
+   "target": "pipe-file-crates-core-src-flange-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46499,8 +47414,13 @@
   },
   {
    "source": "pipe-decision-38",
-   "target": "pipe-v0.2.4",
+   "target": "pipe-v0.2.5",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-38",
+   "target": "pipe-file-crates-core-src-relief-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46509,7 +47429,7 @@
   },
   {
    "source": "pipe-decision-39",
-   "target": "pipe-v0.2.3",
+   "target": "pipe-v0.2.5",
    "kind": "in"
   },
   {
@@ -46519,7 +47439,7 @@
   },
   {
    "source": "pipe-decision-40",
-   "target": "pipe-v0.2.3",
+   "target": "pipe-v0.2.5",
    "kind": "in"
   },
   {
@@ -46529,7 +47449,7 @@
   },
   {
    "source": "pipe-decision-41",
-   "target": "pipe-v0.2.3",
+   "target": "pipe-v0.2.5",
    "kind": "in"
   },
   {
@@ -46539,7 +47459,7 @@
   },
   {
    "source": "pipe-decision-42",
-   "target": "pipe-v0.2.3",
+   "target": "pipe-v0.2.4",
    "kind": "in"
   },
   {
@@ -46549,7 +47469,7 @@
   },
   {
    "source": "pipe-decision-43",
-   "target": "pipe-v0.2.2",
+   "target": "pipe-v0.2.3",
    "kind": "in"
   },
   {
@@ -46559,7 +47479,7 @@
   },
   {
    "source": "pipe-decision-44",
-   "target": "pipe-v0.2.2",
+   "target": "pipe-v0.2.3",
    "kind": "in"
   },
   {
@@ -46569,7 +47489,7 @@
   },
   {
    "source": "pipe-decision-45",
-   "target": "pipe-v0.2.2",
+   "target": "pipe-v0.2.3",
    "kind": "in"
   },
   {
@@ -46579,13 +47499,8 @@
   },
   {
    "source": "pipe-decision-46",
-   "target": "pipe-v0.2.2",
+   "target": "pipe-v0.2.3",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-46",
-   "target": "tech-xvfb",
-   "kind": "about"
   },
   {
    "source": "app-pipe",
@@ -46594,7 +47509,7 @@
   },
   {
    "source": "pipe-decision-47",
-   "target": "pipe-v0.2.1",
+   "target": "pipe-v0.2.2",
    "kind": "in"
   },
   {
@@ -46604,7 +47519,7 @@
   },
   {
    "source": "pipe-decision-48",
-   "target": "pipe-v0.2.1",
+   "target": "pipe-v0.2.2",
    "kind": "in"
   },
   {
@@ -46614,13 +47529,8 @@
   },
   {
    "source": "pipe-decision-49",
-   "target": "pipe-v0.2.1",
+   "target": "pipe-v0.2.2",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-49",
-   "target": "pipe-file-ui-src-units-ts",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46629,13 +47539,23 @@
   },
   {
    "source": "pipe-decision-50",
-   "target": "pipe-v0.2.1",
+   "target": "pipe-v0.2.2",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-50",
+   "target": "tech-xvfb",
+   "kind": "about"
   },
   {
    "source": "app-pipe",
    "target": "pipe-decision-51",
    "kind": "decided"
+  },
+  {
+   "source": "pipe-decision-51",
+   "target": "pipe-v0.2.1",
+   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -46644,7 +47564,7 @@
   },
   {
    "source": "pipe-decision-52",
-   "target": "pipe-v0.2.0",
+   "target": "pipe-v0.2.1",
    "kind": "in"
   },
   {
@@ -46654,8 +47574,13 @@
   },
   {
    "source": "pipe-decision-53",
-   "target": "pipe-v0.2.0",
+   "target": "pipe-v0.2.1",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-53",
+   "target": "pipe-file-ui-src-units-ts",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46664,7 +47589,7 @@
   },
   {
    "source": "pipe-decision-54",
-   "target": "pipe-v0.2.0",
+   "target": "pipe-v0.2.1",
    "kind": "in"
   },
   {
@@ -46673,18 +47598,13 @@
    "kind": "decided"
   },
   {
-   "source": "pipe-decision-55",
-   "target": "pipe-v0.2.0",
-   "kind": "in"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-56",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-56",
-   "target": "pipe-v0.1.11",
+   "target": "pipe-v0.2.0",
    "kind": "in"
   },
   {
@@ -46694,13 +47614,8 @@
   },
   {
    "source": "pipe-decision-57",
-   "target": "pipe-v0.1.11",
+   "target": "pipe-v0.2.0",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-57",
-   "target": "pipe-file-crates-core-src-import-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46709,13 +47624,8 @@
   },
   {
    "source": "pipe-decision-58",
-   "target": "pipe-v0.1.11",
+   "target": "pipe-v0.2.0",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-58",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -46724,7 +47634,7 @@
   },
   {
    "source": "pipe-decision-59",
-   "target": "pipe-v0.1.10",
+   "target": "pipe-v0.2.0",
    "kind": "in"
   },
   {
@@ -46734,7 +47644,7 @@
   },
   {
    "source": "pipe-decision-60",
-   "target": "pipe-v0.1.10",
+   "target": "pipe-v0.1.11",
    "kind": "in"
   },
   {
@@ -46744,8 +47654,13 @@
   },
   {
    "source": "pipe-decision-61",
-   "target": "pipe-v0.1.10",
+   "target": "pipe-v0.1.11",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-61",
+   "target": "pipe-file-crates-core-src-import-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46754,8 +47669,13 @@
   },
   {
    "source": "pipe-decision-62",
-   "target": "pipe-v0.1.10",
+   "target": "pipe-v0.1.11",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-62",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -46764,7 +47684,7 @@
   },
   {
    "source": "pipe-decision-63",
-   "target": "pipe-v0.1.9",
+   "target": "pipe-v0.1.10",
    "kind": "in"
   },
   {
@@ -46774,7 +47694,7 @@
   },
   {
    "source": "pipe-decision-64",
-   "target": "pipe-v0.1.9",
+   "target": "pipe-v0.1.10",
    "kind": "in"
   },
   {
@@ -46784,7 +47704,7 @@
   },
   {
    "source": "pipe-decision-65",
-   "target": "pipe-v0.1.9",
+   "target": "pipe-v0.1.10",
    "kind": "in"
   },
   {
@@ -46794,7 +47714,7 @@
   },
   {
    "source": "pipe-decision-66",
-   "target": "pipe-v0.1.9",
+   "target": "pipe-v0.1.10",
    "kind": "in"
   },
   {
@@ -46814,7 +47734,7 @@
   },
   {
    "source": "pipe-decision-68",
-   "target": "pipe-v0.1.8",
+   "target": "pipe-v0.1.9",
    "kind": "in"
   },
   {
@@ -46824,7 +47744,7 @@
   },
   {
    "source": "pipe-decision-69",
-   "target": "pipe-v0.1.8",
+   "target": "pipe-v0.1.9",
    "kind": "in"
   },
   {
@@ -46834,7 +47754,7 @@
   },
   {
    "source": "pipe-decision-70",
-   "target": "pipe-v0.1.8",
+   "target": "pipe-v0.1.9",
    "kind": "in"
   },
   {
@@ -46844,7 +47764,7 @@
   },
   {
    "source": "pipe-decision-71",
-   "target": "pipe-v0.1.8",
+   "target": "pipe-v0.1.9",
    "kind": "in"
   },
   {
@@ -46874,7 +47794,7 @@
   },
   {
    "source": "pipe-decision-74",
-   "target": "pipe-v0.1.7",
+   "target": "pipe-v0.1.8",
    "kind": "in"
   },
   {
@@ -46884,7 +47804,7 @@
   },
   {
    "source": "pipe-decision-75",
-   "target": "pipe-v0.1.7",
+   "target": "pipe-v0.1.8",
    "kind": "in"
   },
   {
@@ -46894,7 +47814,7 @@
   },
   {
    "source": "pipe-decision-76",
-   "target": "pipe-v0.1.7",
+   "target": "pipe-v0.1.8",
    "kind": "in"
   },
   {
@@ -46904,7 +47824,7 @@
   },
   {
    "source": "pipe-decision-77",
-   "target": "pipe-v0.1.7",
+   "target": "pipe-v0.1.8",
    "kind": "in"
   },
   {
@@ -46924,13 +47844,8 @@
   },
   {
    "source": "pipe-decision-79",
-   "target": "pipe-v0.1.6",
+   "target": "pipe-v0.1.7",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-79",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -46939,13 +47854,8 @@
   },
   {
    "source": "pipe-decision-80",
-   "target": "pipe-v0.1.5",
+   "target": "pipe-v0.1.7",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-80",
-   "target": "pipe-file-ui-src-help-tsx",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -46954,7 +47864,7 @@
   },
   {
    "source": "pipe-decision-81",
-   "target": "pipe-v0.1.5",
+   "target": "pipe-v0.1.7",
    "kind": "in"
   },
   {
@@ -46964,7 +47874,7 @@
   },
   {
    "source": "pipe-decision-82",
-   "target": "pipe-v0.1.5",
+   "target": "pipe-v0.1.7",
    "kind": "in"
   },
   {
@@ -46974,8 +47884,13 @@
   },
   {
    "source": "pipe-decision-83",
-   "target": "pipe-v0.1.5",
+   "target": "pipe-v0.1.6",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-83",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -46986,6 +47901,11 @@
    "source": "pipe-decision-84",
    "target": "pipe-v0.1.5",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-84",
+   "target": "pipe-file-ui-src-help-tsx",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -47003,14 +47923,19 @@
    "kind": "decided"
   },
   {
+   "source": "pipe-decision-86",
+   "target": "pipe-v0.1.5",
+   "kind": "in"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-87",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-87",
-   "target": "tech-rust",
-   "kind": "about"
+   "target": "pipe-v0.1.5",
+   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -47019,18 +47944,8 @@
   },
   {
    "source": "pipe-decision-88",
-   "target": "app-plan",
-   "kind": "mentions"
-  },
-  {
-   "source": "pipe-decision-88",
-   "target": "app-sim",
-   "kind": "mentions"
-  },
-  {
-   "source": "pipe-decision-88",
-   "target": "app-mesh",
-   "kind": "mentions"
+   "target": "pipe-v0.1.5",
+   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -47039,7 +47954,7 @@
   },
   {
    "source": "pipe-decision-89",
-   "target": "pipe-v0.1.0",
+   "target": "pipe-v0.1.5",
    "kind": "in"
   },
   {
@@ -47048,19 +47963,14 @@
    "kind": "decided"
   },
   {
-   "source": "pipe-decision-90",
-   "target": "pipe-v0.1.0",
-   "kind": "in"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-91",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-91",
-   "target": "pipe-v0.1.0",
-   "kind": "in"
+   "target": "tech-rust",
+   "kind": "about"
   },
   {
    "source": "app-pipe",
@@ -47069,13 +47979,18 @@
   },
   {
    "source": "pipe-decision-92",
-   "target": "pipe-v0.1.0",
-   "kind": "in"
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "pipe-decision-92",
-   "target": "hub",
-   "kind": "family-wide"
+   "target": "app-sim",
+   "kind": "mentions"
+  },
+  {
+   "source": "pipe-decision-92",
+   "target": "app-mesh",
+   "kind": "mentions"
   },
   {
    "source": "app-pipe",
@@ -47088,11 +48003,6 @@
    "kind": "in"
   },
   {
-   "source": "pipe-decision-93",
-   "target": "hub",
-   "kind": "family-wide"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-94",
    "kind": "decided"
@@ -47101,16 +48011,6 @@
    "source": "pipe-decision-94",
    "target": "pipe-v0.1.0",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-94",
-   "target": "app-atlas",
-   "kind": "mentions"
-  },
-  {
-   "source": "pipe-decision-94",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -47123,11 +48023,6 @@
    "kind": "in"
   },
   {
-   "source": "pipe-decision-95",
-   "target": "app-calc",
-   "kind": "mentions"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-96",
    "kind": "decided"
@@ -47136,6 +48031,11 @@
    "source": "pipe-decision-96",
    "target": "pipe-v0.1.0",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-96",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -47148,14 +48048,29 @@
    "kind": "in"
   },
   {
+   "source": "pipe-decision-97",
+   "target": "hub",
+   "kind": "family-wide"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-98",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-98",
-   "target": "pipe-v0.1.1",
+   "target": "pipe-v0.1.0",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-98",
+   "target": "app-atlas",
+   "kind": "mentions"
+  },
+  {
+   "source": "pipe-decision-98",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -47164,8 +48079,13 @@
   },
   {
    "source": "pipe-decision-99",
-   "target": "pipe-v0.1.1",
+   "target": "pipe-v0.1.0",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-99",
+   "target": "app-calc",
+   "kind": "mentions"
   },
   {
    "source": "app-pipe",
@@ -47174,7 +48094,7 @@
   },
   {
    "source": "pipe-decision-100",
-   "target": "pipe-v0.1.1",
+   "target": "pipe-v0.1.0",
    "kind": "in"
   },
   {
@@ -47184,7 +48104,7 @@
   },
   {
    "source": "pipe-decision-101",
-   "target": "pipe-v0.1.1",
+   "target": "pipe-v0.1.0",
    "kind": "in"
   },
   {
@@ -47254,7 +48174,7 @@
   },
   {
    "source": "pipe-decision-108",
-   "target": "pipe-v0.1.2",
+   "target": "pipe-v0.1.1",
    "kind": "in"
   },
   {
@@ -47264,7 +48184,7 @@
   },
   {
    "source": "pipe-decision-109",
-   "target": "pipe-v0.1.2",
+   "target": "pipe-v0.1.1",
    "kind": "in"
   },
   {
@@ -47274,13 +48194,8 @@
   },
   {
    "source": "pipe-decision-110",
-   "target": "pipe-v0.1.4",
+   "target": "pipe-v0.1.1",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-110",
-   "target": "pipe-file-crates-core-src-worked-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -47289,7 +48204,7 @@
   },
   {
    "source": "pipe-decision-111",
-   "target": "pipe-v0.1.4",
+   "target": "pipe-v0.1.1",
    "kind": "in"
   },
   {
@@ -47299,7 +48214,7 @@
   },
   {
    "source": "pipe-decision-112",
-   "target": "pipe-v0.1.4",
+   "target": "pipe-v0.1.2",
    "kind": "in"
   },
   {
@@ -47309,7 +48224,7 @@
   },
   {
    "source": "pipe-decision-113",
-   "target": "pipe-v0.1.4",
+   "target": "pipe-v0.1.2",
    "kind": "in"
   },
   {
@@ -47321,6 +48236,11 @@
    "source": "pipe-decision-114",
    "target": "pipe-v0.1.4",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-114",
+   "target": "pipe-file-crates-core-src-worked-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -47339,7 +48259,7 @@
   },
   {
    "source": "pipe-decision-116",
-   "target": "pipe-v0.1.3",
+   "target": "pipe-v0.1.4",
    "kind": "in"
   },
   {
@@ -47349,7 +48269,7 @@
   },
   {
    "source": "pipe-decision-117",
-   "target": "pipe-v0.1.3",
+   "target": "pipe-v0.1.4",
    "kind": "in"
   },
   {
@@ -47359,7 +48279,7 @@
   },
   {
    "source": "pipe-decision-118",
-   "target": "pipe-v0.1.3",
+   "target": "pipe-v0.1.4",
    "kind": "in"
   },
   {
@@ -47369,6 +48289,46 @@
   },
   {
    "source": "pipe-decision-119",
+   "target": "pipe-v0.1.4",
+   "kind": "in"
+  },
+  {
+   "source": "app-pipe",
+   "target": "pipe-decision-120",
+   "kind": "decided"
+  },
+  {
+   "source": "pipe-decision-120",
+   "target": "pipe-v0.1.3",
+   "kind": "in"
+  },
+  {
+   "source": "app-pipe",
+   "target": "pipe-decision-121",
+   "kind": "decided"
+  },
+  {
+   "source": "pipe-decision-121",
+   "target": "pipe-v0.1.3",
+   "kind": "in"
+  },
+  {
+   "source": "app-pipe",
+   "target": "pipe-decision-122",
+   "kind": "decided"
+  },
+  {
+   "source": "pipe-decision-122",
+   "target": "pipe-v0.1.3",
+   "kind": "in"
+  },
+  {
+   "source": "app-pipe",
+   "target": "pipe-decision-123",
+   "kind": "decided"
+  },
+  {
+   "source": "pipe-decision-123",
    "target": "pipe-v0.1.2",
    "kind": "in"
   },
