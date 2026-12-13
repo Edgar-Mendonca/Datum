@@ -4,13 +4,13 @@ import Hero from "../components/Hero.astro";
 import Rail from "../components/Rail.astro";
 import Safe from "../components/Safe.astro";
 import Stats from "../components/Stats.astro";
-import { loadAll, loadHome, latestPerApp, statusOf, fmtDate, fmtSize, familyLogo, totals, cadence, fmtNum, history, change, spark, loadHub } from "../lib/github";
+import AppGlyph from "../components/AppGlyph.astro";
+import { loadAll, loadHome, latestPerApp, statusOf, fmtDate, fmtSize, familyLogo, totals, cadence, fmtNum, history, change, spark, loadHub, familyIssues } from "../lib/github";
 
 const apps = await loadAll();
 const recent = latestPerApp(apps);
 const home = await loadHome();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const letters = "ABCDEFGHIJ";
 // Section headings come into focus word by word as they scroll in.
 const words = (t: string) => t.split(" ");
 const rail: [string, string][] = [["top", "Datum"], ["apps", "Apps"], ["method", "Method"], ["releases", "Releases"], ["in-use", "In use"]];
@@ -47,12 +47,16 @@ const dl: Row[] = [
 ].sort((x, y) => y.n - x.n);
 const dlMax = Math.max(1, ...dl.map(d => d.n));
 const dlSum = dl.reduce((n, d) => n + d.n, 0) || 1;
+// Issues: opened and closed each week (all apps), and each app's closed share.
+const fi = familyIssues(apps);
+const wkTop = fi ? Math.max(4, Math.ceil(Math.max(...fi.weeks.flatMap(w => [w.opened, w.closed])) * 1.15 / 4) * 4) : 4;
+const issRows = apps.filter(a => a.issues && a.issues.opened > 0).sort((x, y) => y.issues!.opened - x.issues!.opened);
 const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 ---
 <Base title="Datum: free, open-source desktop tools for technical work" description="Datum is a family of free, open-source desktop tools for engineers, scientists, researchers and analysts.">
   <!-- Hero: "Datum" and "Tools to …" on the left, one animated tile per app on the right. -->
   <section id="top" class="hero ruled" aria-labelledby="hero-title" data-rail>
-    <div class="frame pad"><Hero apps={apps} /></div>
+    <div class="frame pad graph"><Hero apps={apps} /></div>
   </section>
 
   <!-- 01 The apps -->
@@ -63,59 +67,60 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
         <h2 id="apps-h" class="h2"><span class="words">{words("Tools that work the same way, for every").map(w => <span>{w}</span>)}</span><span class="rot it" aria-hidden="true"><span>project.</span><span>dataset.</span><span>material.</span><span>next idea.</span></span><span class="sr">project.</span></h2>
         <p class="lead">Each app does one kind of technical work well. They share one window, one ribbon, one help system and one updater, so learning one means knowing them all.</p>
       </div>
-      <!-- Datum Home: every app from one window; or each app on its own (the cards below). -->
-      <div class="home-band reveal">
-        <img src={familyLogo} width="48" height="48" alt="" />
-        <div class="home-text">
-          <h3 class="h3">Datum Home {home && <span class="mono muted">v{home.version}</span>}</h3>
-          <p class="muted">One small window to install, update, open and remove every Datum app. It checks for new versions when you open it. Prefer just one app? Download it on its own below.</p>
-          <Safe compact sha={home?.sha} sums={home?.sums} />
-        </div>
-        <div class="btns">
-          {home
-            ? <a class="btn btn-solid" href={home.download}>Get Datum Home{home.size ? <span class="dim">{fmtSize(home.size)}</span> : null}</a>
-            : <span class="btn btn-line" aria-disabled="true">Coming soon</span>}
-          <a class="btn btn-line" href="https://github.com/Edgar-Mendonca/Datum/tree/HEAD/home">Source</a>
-        </div>
-      </div>
-      <div class="apps">
-        {apps.map((a, i) => (
-          <article id={`app-${a.id}`} class:list={["app", "reveal", { flip: i % 2 }]} style={`--c:var(--${a.id}, ${a.accent})`} aria-labelledby={`${a.id}-name`}>
-            <div class="app-bar mono"><span><b>{letters[i]}</b> / {a.name}</span><span>{a.latest ? `v${a.latest.version} · ${fmtDate(a.latest.date)}` : "Coming soon"}</span></div>
-            <div class="app-body">
-              <figure class="app-shot">
-                {a.shots[0]
-                  ? <img src={`${base}/${a.shots[0].file}`} width="1440" height="900" alt={`${a.name}: the main window`} loading="lazy" decoding="async" />
-                  : <img class="app-logo-big" src={a.logo} width="160" height="160" alt="" />}
-              </figure>
-              <div class="app-text">
-                <div class="app-head">
-                  <img src={a.logo} width="40" height="40" alt="" />
-                  <h3 id={`${a.id}-name`} class="app-name"><a href={`${base}/apps/${a.id}`}>{a.name}</a></h3>
-                  <span class:list={["badge", "mono", statusOf(a).toLowerCase().replace(/\s+/g, "-")]}>{statusOf(a)}</span>
-                </div>
-                <p class="app-tag">{a.tagline}</p>
-                <p class="app-for"><span class="mono">For</span> {a.for}</p>
-                {a.highlights.length > 0 && <ul class="hl">{a.highlights.slice(0, 3).map((h, k) => <li style={`--k:${k}`}>{h}</li>)}</ul>}
-                <div class="btns">
-                  {a.latest
-                    ? <a class="btn btn-solid" href={a.latest.download}>Download{a.latest.size ? <span class="dim">{fmtSize(a.latest.size)}</span> : null}</a>
-                    : <span class="btn btn-line" aria-disabled="true">Coming soon</span>}
-                  <a class="btn btn-line" href={`${base}/apps/${a.id}`}>About {a.name.replace(/^Datum /, "")}<span aria-hidden="true">→</span></a>
-                </div>
-                <p class="mono app-links"><a href={`https://github.com/${a.repo}`}>Source</a><a href={`https://github.com/${a.repo}/blob/HEAD/CHANGELOG.md`}>What's new</a><a href={`https://github.com/${a.repo}/releases`}>All releases</a><a href={`https://github.com/${a.repo}/issues/new`}>Report an issue</a></p>
-                {a.stats && <Stats stats={a.stats} repo={a.repo} size="sm" />}
+      <!-- The apps as cards in one grid with shared borders: the window, the app's animated drawing over its corner, the badges.
+           Datum Home and "What should come next?" take the last cells. -->
+      <div class="cards">
+        {apps.map(a => (
+          <article id={`app-${a.id}`} class="card reveal" style={`--c:var(--${a.id}, ${a.accent})`} aria-labelledby={`${a.id}-name`}>
+            <a class="card-shot" href={`${base}/apps/${a.id}`} tabindex="-1" aria-hidden="true">
+              {a.shots[0]
+                ? <img src={`${base}/${a.shots[0].file}`} width="1440" height="900" alt="" loading="lazy" decoding="async" />
+                : <span class="noshot"></span>}
+              <span class="card-glyph"><AppGlyph id={a.id} logo={a.logo} /></span>
+            </a>
+            <div class="card-body">
+              <div class="card-head">
+                <img src={a.logo} width="30" height="30" alt="" />
+                <h3 id={`${a.id}-name`} class="card-name"><a href={`${base}/apps/${a.id}`}>{a.name}</a></h3>
+                <span class:list={["badge", "mono", statusOf(a).toLowerCase().replace(/\s+/g, "-")]}>{statusOf(a)}</span>
               </div>
+              <p class="card-tag">{a.tagline}</p>
+              {a.stats && <Stats stats={a.stats} repo={a.repo} size="sm" />}
+              <p class="mono card-links">
+                {a.latest ? <a href={a.latest.download}>Download{a.latest.size ? ` · ${fmtSize(a.latest.size)}` : ""}</a> : <span>Coming soon</span>}
+                <a href={`${base}/apps/${a.id}`}>About {a.name.replace(/^Datum /, "")} →</a>
+                <a href={`https://github.com/${a.repo}/issues/new`}>Report an issue</a>
+              </p>
             </div>
           </article>
         ))}
+        <article class="card extra reveal" style="--c:var(--em)" aria-labelledby="home-name">
+          <div class="card-body">
+            <div class="card-head"><img src={familyLogo} width="30" height="30" alt="" /><h3 id="home-name" class="card-name">Datum Home</h3>{home && <span class="mono muted vtag">v{home.version}</span>}</div>
+            <p class="card-tag">One small window to install, update, open and remove every Datum app. It checks for new versions when you open it.</p>
+            <Safe compact sha={home?.sha} sums={home?.sums} />
+            <div class="btns">
+              {home
+                ? <a class="btn btn-solid" href={home.download}>Get Datum Home{home.size ? <span class="dim">{fmtSize(home.size)}</span> : null}</a>
+                : <span class="btn btn-line" aria-disabled="true">Coming soon</span>}
+              <a class="btn btn-line" href="https://github.com/Edgar-Mendonca/Datum/tree/HEAD/home">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="card extra reveal" style="--c:var(--amber)" aria-labelledby="next-name">
+          <div class="card-body">
+            <h3 id="next-name" class="card-name">What should come next?</h3>
+            <p class="card-tag">Suggest a tool for the family, or tell us what your field is missing.</p>
+            <div class="btns"><a class="btn btn-line" href="https://github.com/Edgar-Mendonca/Datum/issues/new">Suggest an app</a></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- 02 Built the same way -->
   <section id="method" class="ruled" aria-labelledby="built-h" data-rail>
-    <div class="frame">
+    <div class="frame graph">
       <div class="bar glass mono"><span><b>02</b> / Built the same way</span><span class="r">Engine · window · release · memory</span></div>
       <div class="pad sec-intro">
         <h2 id="built-h" class="h2 words">{words("One method for every app.").map(w => <span>{w}</span>)}</h2>
@@ -153,8 +158,8 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
 
 
   <!-- 04 In use: public numbers from GitHub, and how often the apps ship -->
-  <section id="in-use" class="ruled" aria-labelledby="use-h" data-rail>
-    <div class="frame">
+  <section id="in-use" class="ruled uc" aria-labelledby="use-h" data-rail>
+    <div class="frame graph">
       <div class="bar glass mono"><span><b>04</b> / In use</span><span class="r">From GitHub · read {readAt}</span></div>
       <div class="pad sec-intro">
         <h2 id="use-h" class="h2 words">{words("Built in the open, used every day.").map(w => <span>{w}</span>)}</h2>
@@ -215,7 +220,7 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
         {dl.length > 0 && (
           <figure class="chart">
             <figcaption class="mono">Installer downloads, by app</figcaption>
-            <ol class="hbars">
+            <ol class="hbars glassy">
               {dl.map(({ name, logo, href, c, n }) => (
                 <li style={`--c:${c}; --w:${(n / dlMax * 100).toFixed(1)}%`}>
                   <a class="mono" href={href}><img src={logo} width="18" height="18" alt="" loading="lazy" />{name}</a>
@@ -227,6 +232,38 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
           </figure>
         )}
       </div>
+      {fi && (
+        <div class="charts">
+          <figure class="chart">
+            <figcaption class="mono">Issues opened and closed, each week <span>all apps · {fmtNum(fi.open)} open now</span></figcaption>
+            <div class="wk" role="img" aria-label={`Issues each week for the last 12 weeks: ${fi.weeks.map(w => `${short(w.start)} ${w.opened} opened, ${w.closed} closed`).join("; ")}`}>
+              <div class="wk-plot">
+                {[0, 1, 2, 3, 4].map(k => <span class="tl-y mono" style={`bottom:${k * 25}%`}><i>{wkTop * k / 4}</i></span>)}
+                {fi.weeks.map(w => (
+                  <div class="wk-col" data-tip={`Week of ${short(w.start)} · ${w.opened} opened · ${w.closed} closed`}>
+                    <span class="g op" style={`height:${(w.opened / wkTop * 100).toFixed(1)}%`}></span>
+                    <span class="g cl" style={`height:${(w.closed / wkTop * 100).toFixed(1)}%`}></span>
+                  </div>
+                ))}
+              </div>
+              <div class="wk-x mono" aria-hidden="true">{fi.weeks.map((w, i) => <span>{i % 2 === 0 ? short(w.start) : ""}</span>)}</div>
+            </div>
+            <p class="key mono" aria-hidden="true"><span class="g op"></span>Opened <span class="g cl"></span>Closed</p>
+          </figure>
+          <figure class="chart">
+            <figcaption class="mono">Issues by app <span>closed of all reported</span></figcaption>
+            <ol class="hbars glassy">
+              {issRows.map(a => (
+                <li style={`--c:var(--${a.id}, ${a.accent}); --w:${(a.issues!.closed / a.issues!.opened * 100).toFixed(1)}%`}>
+                  <a class="mono" href={`${base}/apps/${a.id}#activity`}><img src={a.logo} width="18" height="18" alt="" loading="lazy" />{a.name.replace(/^Datum /, "")}</a>
+                  <span class="track" title={`${a.name}: ${a.issues!.closed} closed of ${a.issues!.opened}${a.issues!.medianDays !== undefined ? `, median ${a.issues!.medianDays} days to close` : ""}`}><span /></span>
+                  <span class="mono num"><b>{fmtNum(a.issues!.closed)}</b><i>of {fmtNum(a.issues!.opened)}</i></span>
+                </li>
+              ))}
+            </ol>
+          </figure>
+        </div>
+      )}
       {cols.length > 0 && (
         <figure class="chart heat-wrap">
           <figcaption class="mono">Releases per {cad!.weekly ? "week" : "day"}, by app</figcaption>
@@ -265,53 +302,35 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
   @keyframes words { 0% { opacity: 0; transform: translateY(.3em); filter: blur(3px); } 4%, 23% { opacity: 1; transform: none; filter: none; } 27%, 100% { opacity: 0; transform: translateY(-.3em); filter: blur(3px); } }
   @media (prefers-reduced-motion: reduce) { .rot span:first-child { opacity: 1; } }
 
-  /* Datum Home: one band above the app cards */
-  .home-band { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 20px; align-items: center; padding: 22px var(--pad); border-top: 1px solid var(--line);
-    background: color-mix(in srgb, var(--amber) 9%, var(--paper)); }
-  .home-band .h3 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .home-band .mono { font-size: 10.5px; }
-  .home-band p { font-size: 15px; max-width: 64ch; margin-top: 4px; }
-  @media (max-width: 860px) { .home-band { grid-template-columns: 48px minmax(0, 1fr); } .home-band .btns { grid-column: 1 / -1; } }
-
-  /* Apps: compact cards with a label bar, the screenshot on a tinted grid, the text beside it */
-  .app { border-top: 1px solid var(--line); position: relative; }
-  .app::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--c); transform-origin: left; transform: scaleX(0); transition: transform .8s var(--ease); }
-  .app:hover::before { transform: scaleX(1); }
-  @supports (animation-timeline: view()) { .app::before { transition: none; animation: line both linear; animation-timeline: view(); animation-range: entry 20% cover 30%; } @keyframes line { to { transform: scaleX(1); } } }
-  .app-bar { display: flex; justify-content: space-between; gap: 12px; padding: 12px var(--pad); color: var(--muted); font-size: 11px; border-bottom: 1px solid var(--line); }
-  .app-bar b { color: var(--c); }
-  .app-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .app.flip .app-shot { order: 2; border-right: 0; border-left: 1px solid var(--line); }
-  .app-shot { display: grid; place-items: center; padding: clamp(18px, 3vw, 36px); border-right: 1px solid var(--line); overflow: hidden;
-    background-color: color-mix(in srgb, var(--c) 7%, var(--paper));
-    background-image: linear-gradient(color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px);
-    background-size: 24px 24px; }
-  .app-shot img { width: 100%; max-height: 320px; object-fit: cover; object-position: top left; border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line));
-    box-shadow: 0 20px 40px -30px rgb(12 26 43 / .5); transition: transform .6s var(--ease); }
-  .app:hover .app-shot img { transform: scale(1.03); }
-  .app-shot .app-logo-big { width: 140px; border: 0; box-shadow: none; }
-  .app-text { padding: clamp(22px, 3vw, 36px) var(--pad); display: grid; gap: 12px; align-content: center; justify-items: start; }
-  .app-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .app-name a:hover { color: var(--c); }
-  .app-name { font: 600 clamp(24px, 2.4vw, 30px)/1.1 var(--display); letter-spacing: -.02em; }
+  /* The apps: one grid with shared borders (no gaps), three across on a wide screen */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); border-top: 1px solid var(--line-2); }
+  .card { position: relative; display: flex; flex-direction: column; background: var(--card); border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); transition: background-color .35s; }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); z-index: 2; }
+  .card:hover { background: color-mix(in srgb, var(--c) 4%, var(--card)); }
+  .card:hover::before { transform: none; }
+  .card-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line-2); background: color-mix(in srgb, var(--c) 6%, var(--paper)); }
+  .card-shot > img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
+  .card:hover .card-shot > img { transform: scale(1.05); }
+  .noshot { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px); background-size: 24px 24px; }
+  .card-glyph { position: absolute; right: 10px; bottom: 10px; width: 42%; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 12px 26px -16px rgb(12 26 43 / .5); }
+  .card-glyph :global(.glyph) { background: var(--paper); }
+  .card-body { display: grid; gap: 12px; align-content: start; padding: 18px 20px 20px; flex: 1; }
+  .card-head { display: flex; align-items: center; gap: 10px; }
+  .card-head img { width: 30px; height: 30px; }
+  .card-name { font: 600 20px/1.2 var(--display); letter-spacing: -.015em; }
+  .card-name a:hover { color: var(--c); }
+  .card-head .badge, .card-head .vtag { margin-left: auto; }
+  .vtag { font-size: 10.5px; }
+  .card-tag { color: var(--ink-2); font-size: 15px; }
+  .card-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 10.5px; margin-top: auto; padding-top: 4px; }
+  .card-links a { color: var(--muted); border-bottom: 1px solid var(--line-2); }
+  .card-links a:hover { color: var(--c); border-color: var(--c); }
+  .card.extra { background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 9px), var(--paper); }
+  .card.extra .card-body { align-content: center; padding: 28px; }
+  .card.extra .btn { min-height: 42px; padding: 0 18px; font-size: 11px; }
   .badge { font-size: 10px; padding: 3px 8px; border: 1px solid currentColor; letter-spacing: .12em; }
-  .badge.stable { color: #1F7A4D; } .badge.beta { color: var(--c); } .badge.alpha { color: #8A5A00; } .badge.coming-soon { color: var(--muted); }
+  .badge.stable { color: #1F7A4D; } .badge.beta { color: var(--c); } .badge.alpha { color: #8A5A00; background: color-mix(in srgb, var(--amber) 14%, var(--card)); } .badge.coming-soon { color: var(--muted); }
   :root[data-theme="dark"] .badge.stable { color: #4CC38A; } :root[data-theme="dark"] .badge.alpha { color: #F0B450; }
-  .app-tag { font-size: 17px; font-weight: 600; max-width: 34ch; }
-  .app-for { color: var(--muted); font-size: 14.5px; }
-  .app-for .mono { color: var(--ink); margin-right: 8px; font-size: 11px; }
-  .hl { display: grid; gap: 6px; font-size: 14.5px; color: var(--ink-2); }
-  .hl li { padding-left: 18px; position: relative; }
-  .hl li::before { content: ""; position: absolute; left: 2px; top: .6em; width: 6px; height: 6px; background: var(--amber); }
-  .app .btn { min-height: 42px; padding: 0 18px; font-size: 11px; }
-  .app .btn-solid:hover { background: var(--c); border-color: var(--c); }
-  .app-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 10.5px; }
-  .app-links a { color: var(--muted); border-bottom: 1px solid var(--line-2); }
-  .app-links a:hover { color: var(--c); border-color: var(--c); }
-  @media (max-width: 900px) {
-    .app-body { grid-template-columns: 1fr; }
-    .app-shot, .app.flip .app-shot { order: 0; border: 0; border-bottom: 1px solid var(--line); }
-  }
 
   /* Method: A–D cells; each little drawing draws itself on hover */
   .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
@@ -340,63 +359,8 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
 
   /* Card stats: stars, forks, downloads, releases */
 
-  /* 04 In use: the figures (icon, number, 7-day change, sparkline), downloads over time, downloads by app, release activity */
-  #in-use { --ok-c: #1F7A4D; --star-c: #D99A16; --done-c: #0B7468; }
-  :global(:root[data-theme="dark"]) #in-use { --ok-c: #4CC38A; --star-c: #F2B233; --done-c: #3FC2B2; }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) #in-use { --ok-c: #4CC38A; --star-c: #F2B233; --done-c: #3FC2B2; } }
-  .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 0; border-top: 1px solid var(--line); }
-  .fig { position: relative; display: grid; align-content: start; gap: 6px; padding: 22px var(--pad) 18px; border-right: 1px solid var(--line); overflow: hidden; }
-  .fig:last-child { border-right: 0; }
-  .fig::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--k); transform-origin: left; }
-  .fig dt { display: flex; align-items: center; gap: 9px; color: var(--muted); font-size: 10.5px; }
-  .fi { display: grid; place-items: center; width: 24px; height: 24px; background: color-mix(in srgb, var(--k) 14%, var(--card)); color: var(--k); }
-  .fi svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-  .fig dd { margin: 0; }
-  .fig dd:nth-of-type(1) { margin-top: 4px; font: 600 clamp(26px, 3vw, 36px)/1 var(--display); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
-  .delta { font-size: 10.5px; letter-spacing: .06em; color: var(--ink-2); }
-  .spark { margin-top: 6px !important; height: 30px; }
-  .spark svg { width: 100%; height: 100%; overflow: visible; }
-  .spark path { fill: none; stroke: var(--k); stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-
-  .charts { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); border-top: 1px solid var(--line); }
-  .chart { display: grid; gap: 14px; align-content: start; padding: 24px var(--pad) 28px; margin: 0; min-width: 0; }
-  .chart + .chart { border-left: 1px solid var(--line); }
-  .chart figcaption { color: var(--ink-2); font-size: 10.5px; }
-  .chart figcaption span { color: var(--muted); margin-left: 8px; }
-
-  /* Downloads over time */
-  .tl { display: grid; gap: 8px; padding-left: 44px; }
-  .tl-plot { position: relative; height: 220px; border-bottom: 1.5px solid var(--ink); }
-  .tl-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .tl-y { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--muted); }
-  .tl-y i { position: absolute; right: calc(100% + 8px); top: -7px; font-style: normal; white-space: nowrap; }
-  .tl-area { fill: color-mix(in srgb, var(--em) 12%, transparent); }
-  .tl-line { fill: none; stroke: var(--em); stroke-width: 2; stroke-linejoin: round; }
-  .tl-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; background: var(--em); border: 2px solid var(--bg); border-radius: 50%; }
-  .tl-last { position: absolute; right: 0; transform: translateY(calc(-100% - 10px)); font-size: 12px; font-weight: 600; color: var(--ink); }
-  .tl-hits { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); margin: 0 calc(-50% / (var(--n) - 1)); }
-  .tl-hits span { position: relative; }
-  .tl-hits span:hover::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1px dashed var(--ink-2); }
-  .tl-hits span:hover::after { content: attr(data-tip); position: absolute; left: 50%; top: var(--y); transform: translate(-50%, calc(-100% - 12px)); padding: 5px 8px; white-space: nowrap; font: 600 11px var(--mono); color: var(--on-ink, #fff); background: var(--ink); pointer-events: none; z-index: 2; }
-  .tl-x { position: relative; height: 14px; font-size: 10.5px; color: var(--muted); }
-  .tl-x span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
-  .tl-x span:last-child { transform: translateX(-100%); }
-
-  /* Downloads by app */
-  .hbars { display: grid; gap: 12px; }
-  .hbars li { display: grid; grid-template-columns: 84px minmax(0, 1fr) 82px; gap: 12px; align-items: center; }
-  .hbars a { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--ink-2); }
-  .hbars a:hover { color: var(--c); }
-  .hbars img { width: 18px; height: 18px; }
-  .hbars .track { height: 12px; background: var(--bg-2); }
-  .hbars .track span { display: block; height: 100%; width: var(--w); background: var(--c); border-radius: 0 4px 4px 0; transform-origin: left; transition: filter .2s; }
-  .hbars li:hover .track span { filter: brightness(1.12); }
-  .hbars .num { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-variant-numeric: tabular-nums; }
-  .hbars .num b { font-weight: 600; color: var(--ink); }
-  .hbars .num i { font-style: normal; color: var(--muted); }
-
   /* Release activity */
-  .heat-wrap { border-top: 1px solid var(--line); }
+  .heat-wrap { border-top: 1px solid var(--line-2); }
   .heat { display: grid; gap: 4px; }
   .hrow { display: grid; grid-template-columns: 84px minmax(0, 1fr) 36px; gap: 12px; align-items: center; }
   .hlab { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--ink-2); }
@@ -419,24 +383,10 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
   .hkey .l3 { background: color-mix(in srgb, var(--c) 78%, var(--card)); }
   .hkey .l4 { background: var(--c); }
 
-  /* Things grow in as the section scrolls into view, where the browser supports it. */
-  @supports (animation-timeline: view()) {
-    .fig::before { animation: grow-x both linear; animation-timeline: view(); animation-range: entry 0% cover 30%; }
-    .hbars .track span { animation: grow-x both linear; animation-timeline: view(); animation-range: entry 10% cover 40%; }
-    .tl-plot svg, .spark svg { animation: wipe both linear; animation-timeline: view(); animation-range: entry 0% cover 40%; }
-  }
-  @keyframes grow-x { from { transform: scaleX(0); } to { transform: none; } }
-  @keyframes wipe { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
-  @media (prefers-reduced-motion: reduce) { .fig::before, .hbars .track span, .tl-plot svg, .spark svg { animation: none !important; } }
-
-  @media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .chart + .chart { border-left: 0; border-top: 1px solid var(--line); } }
   @media (max-width: 560px) {
-    .fig { border-right: 0; border-bottom: 1px solid var(--line); }
-    .hbars li, .hrow { grid-template-columns: 72px minmax(0, 1fr) 64px; gap: 8px; }
-    .hrow { grid-template-columns: 72px minmax(0, 1fr) 24px; }
+    .hrow { grid-template-columns: 72px minmax(0, 1fr) 24px; gap: 8px; }
     .hcells { gap: 2px; }
     .hcells span { height: 14px; }
     .hx .hcells span:not(.k2) { visibility: hidden; }
-    .tl-plot { height: 180px; }
   }
 </style>

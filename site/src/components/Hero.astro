@@ -1,12 +1,10 @@
 ---
 // The hero: "Datum" and "Tools to <phrase>" on the left; on the right one animated drawing per app: two columns up to four apps,
-// three columns for five or six, a 3×3 bench for seven or eight (the datum in the centre cell, "More to come" filling the last place),
-// and a 4×3 bench for nine or ten (the datum across the two middle cells of the centre row, "More to come" at the end).
-// Up to six, the datum is the amber square where the tiles meet. The italic phrase changes by itself every few seconds and the tile of its
+// three columns for five to eight, four columns from nine (rows fill left to right; the last row may be short, e.g. 4 + 4 + 2).
+// Up to four, the datum is the amber square where the tiles meet. The italic phrase changes by itself every few seconds and the tile of its
 // app lights up; hovering or focusing a tile shows that app's phrase until the pointer leaves, then the cycle goes on.
 import type { App } from "../lib/github";
 import AppGlyph from "./AppGlyph.astro";
-import Mark from "./Mark.astro";
 interface Props { apps: App[] }
 const { apps } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -25,10 +23,8 @@ const say: Record<string, { cap: string; phrases: string[] }> = {
   layout: { cap: "3D plant layout", phrases: ["lay out plants.", "route pipes in 3D."] },
   flow: { cap: "Fluid flow (CFD)", phrases: ["simulate fluid flow.", "trace streamlines."] },
 };
-const tiles = apps.slice(0, 10).map(a => ({ a, cap: say[a.id]?.cap ?? a.tagline, phrases: say[a.id]?.phrases ?? [`${a.tagline.split(":")[0].replace(/\.$/, "").toLowerCase()}.`] }));
+const tiles = apps.slice(0, 16).map(a => ({ a, cap: say[a.id]?.cap ?? a.tagline, phrases: say[a.id]?.phrases ?? [`${a.tagline.split(":")[0].replace(/\.$/, "").toLowerCase()}.`] }));
 const twelve = tiles.length > 8;
-const nine = tiles.length > 6 && !twelve;
-const centreAt = twelve ? 5 : 4, slots = twelve ? 10 : 8;
 // The phrase cycle takes the first phrase of every app, then the second, so the tiles take turns.
 const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, text: t.phrases[k] }] : []));
 ---
@@ -43,10 +39,9 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
     </div>
   </div>
 
-  <div class:list={["quad", { three: tiles.length > 4 && !twelve, nine, twelve }]} data-quad data-cycle={JSON.stringify(cycle)}>
+  <div class:list={["quad", { three: tiles.length > 4 && !twelve, twelve }]} data-quad data-cycle={JSON.stringify(cycle)}>
     {tiles.map(({ a, cap }, i) => (
       <Fragment>
-        {(nine || twelve) && i === centreAt && <div class="centre" aria-hidden="true"><Mark class="m" /><span class="mono">Datum</span></div>}
         <a class:list={["q", { on: i === 0 }]} href={`${base}/apps/${a.id}`} data-q={i} style={`--c:var(--${a.id}, ${a.accent})`} aria-label={`${a.name}: ${cap}`}>
           <span class="q-top mono"><img src={a.logo} width="18" height="18" alt="" /><b>{short(a)}</b><span class="arrow" aria-hidden="true">→</span></span>
           <AppGlyph id={a.id} logo={a.logo} />
@@ -54,8 +49,7 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
         </a>
       </Fragment>
     ))}
-    {(nine || twelve) && tiles.length < slots && <a class="more" href="https://github.com/Edgar-Mendonca/Datum/issues/new"><span class="plus" aria-hidden="true">+</span><span class="mono">More to come</span></a>}
-    {!nine && !twelve && <span class="origin" aria-hidden="true"></span>}
+    {tiles.length <= 4 && <span class="origin" aria-hidden="true"></span>}
   </div>
 </div>
 
@@ -97,8 +91,7 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
   .lead { max-width: 48ch; }
 
   /* Four tiles in a square; the datum square sits where they meet. */
-  .quad { justify-self: end; width: min(100%, 540px); position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 10px;
-    border: 1px solid var(--line-2); background: var(--bg-2); }
+  .quad { justify-self: end; width: min(100%, 540px); position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
   .q { display: grid; background: var(--card); border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s, transform .25s var(--ease); }
   .q :global(.glyph) { background: var(--paper); border-block: 1px solid var(--line); }
   .q-top, .q-cap { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; overflow: hidden; }
@@ -109,25 +102,16 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
   .q.on .q-cap, .q:hover .q-cap { color: var(--c); }
   .q.on .arrow, .q:hover .arrow { opacity: 1; transform: none; }
   .q:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-  .quad.three { width: min(100%, 600px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 8px; }
+  .quad.three { width: min(100%, 600px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .quad.three .q-top, .quad.three .q-cap { padding: 6px 8px; letter-spacing: .06em; }
   .quad.three .q-cap { font-size: 9px; }
-  .quad.nine { width: min(100%, 620px); }
-  .quad.twelve { width: min(100%, 700px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; padding: 7px; }
-  .quad.twelve .centre { grid-column: span 2; }
+  .quad.twelve { width: min(100%, 700px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
   .quad.twelve .q-top, .quad.twelve .q-cap { padding: 5px 7px; letter-spacing: .05em; }
   .quad.twelve .q-top { font-size: 9.5px; }
   .quad.twelve .q-cap { font-size: 8.5px; }
-  .centre { display: grid; place-content: center; justify-items: center; gap: 10px; border: 1px dashed var(--line-2); background: var(--paper); }
-  .centre :global(.m) { width: 44px; height: 48px; color: var(--ink); }
-  .centre .mono { font-size: 10px; color: var(--muted); }
-  .more { display: grid; place-content: center; justify-items: center; gap: 8px; border: 1px dashed var(--line-2); color: var(--muted); transition: border-color .25s, color .25s; }
-  .more .plus { font: 300 34px/1 var(--display); color: var(--amber); }
-  .more .mono { font-size: 9.5px; }
-  .more:hover { border-color: var(--amber); color: var(--ink); }
-  .origin { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--amber); outline: 4px solid var(--bg-2); pointer-events: none; }
+  .origin { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--amber); outline: 4px solid var(--bg); pointer-events: none; }
 
   @media (max-width: 960px) { .hero-in { grid-template-columns: 1fr; } .quad { justify-self: stretch; width: 100%; } }
-  @media (max-width: 560px) { .quad.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quad.nine .centre, .quad.twelve .centre { display: none; } .quad.twelve { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 420px) { .quad { gap: 6px; padding: 6px; } .q-top, .q-cap { padding: 6px 7px; letter-spacing: .05em; } .q-cap { font-size: 8.5px; } }
+  @media (max-width: 560px) { .quad.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quad.twelve { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .quad { gap: 6px; } .q-top, .q-cap { padding: 6px 7px; letter-spacing: .05em; } .q-cap { font-size: 8.5px; } }
 </style>

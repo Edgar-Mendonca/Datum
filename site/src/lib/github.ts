@@ -13,6 +13,8 @@ export type Section = { version: string; date: string; summary: string; html: st
 export type Release = { app: string; name: string; accent: string; version: string; date: string; url: string; summary: string };
 /** Public numbers from GitHub: stars, forks, every release's installer downloads, issues closed. */
 export type Stats = { stars: number; forks: number; downloads: number; releases: number; closedIssues?: number };
+/** An app's issues from GitHub (pull requests left out): totals, the median days to close, and opened and closed per week for the last 12 weeks (oldest first). */
+export type Issues = { opened: number; closed: number; open: number; medianDays?: number; weeks: { start: string; opened: number; closed: number }[] };
 export type Latest = { version: string; date: string; url: string; download: string; size?: number; sums?: string; sha?: string; fromChangelog?: boolean };
 
 /** The installer's SHA-256: GitHub's own digest of the asset, else its line in the release's SHA256SUMS.txt. */
@@ -27,7 +29,7 @@ async function shaOf(exe: any, sums: any): Promise<string | undefined> {
 export type App = {
   id: string; repo: string; branch: string; name: string; accent: string; tagline: string; for: string;
   logo: string; about: string[]; steps: Step[]; highlights: string[]; shots: Shot[]; roadmap: Stage[]; changelog: Section[];
-  latest?: Latest; releases: Release[]; hasSite: boolean; statusSet?: string; stats?: Stats;
+  latest?: Latest; releases: Release[]; hasSite: boolean; statusSet?: string; stats?: Stats; issues?: Issues;
 };
 
 // The repo root (the build runs in site/; import.meta.url moves when Astro bundles this file).
@@ -79,6 +81,36 @@ export function parseChangelog(md: string, where = "CHANGELOG"): Section[] {
   return out;
 }
 
+/** The Monday (UTC) that starts each of the last `n` weeks, oldest first, as YYYY-MM-DD. */
+export function weekStarts(n = 12, now = new Date()) {
+  const d = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const monday = d - ((new Date(d).getUTCDay() + 6) % 7) * 86400000;
+  return Array.from({ length: n }, (_, i) => new Date(monday - (n - 1 - i) * 7 * 86400000).toISOString().slice(0, 10));
+}
+
+/** Every issue of a repository (open and closed, pull requests left out), page by page; null when GitHub did not answer. */
+async function issuesOf(repo: string): Promise<Issues | null> {
+  const all: any[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const r = await get(`https://api.github.com/repos/${repo}/issues?state=all&per_page=100&page=${page}`, "json");
+    if (!Array.isArray(r)) { if (page === 1) return null; break; }
+    all.push(...r.filter((i: any) => !i.pull_request));
+    if (r.length < 100) break;
+  }
+  const starts = weekStarts(12), t0 = Date.parse(`${starts[0]}T00:00:00Z`);
+  const week = (iso?: string) => { if (!iso) return -1; const t = Date.parse(iso); return t < t0 ? -1 : Math.min(11, Math.floor((t - t0) / (7 * 86400000))); };
+  const weeks = starts.map(start => ({ start, opened: 0, closed: 0 }));
+  const days: number[] = [];
+  for (const i of all) {
+    const o = week(i.created_at); if (o >= 0) weeks[o].opened++;
+    if (i.closed_at) { const c = week(i.closed_at); if (c >= 0) weeks[c].closed++; days.push((Date.parse(i.closed_at) - Date.parse(i.created_at)) / 86400000); }
+  }
+  days.sort((a, b) => a - b);
+  const medianDays = days.length ? Math.round((days.length % 2 ? days[(days.length - 1) / 2] : (days[days.length / 2 - 1] + days[days.length / 2]) / 2) * 10) / 10 : undefined;
+  const closed = all.filter(i => i.state === "closed").length;
+  return { opened: all.length, closed, open: all.length - closed, medianDays, weeks };
+}
+
 /** Every release of a repository: GitHub gives at most 100 per page, so the pages are read until one comes back short. */
 async function releasesOf(repo: string): Promise<any[] | null> {
   const all: any[] = [];
@@ -94,8 +126,8 @@ async function releasesOf(repo: string): Promise<any[] | null> {
 async function loadApp(e: any): Promise<App> {
   const raw = (p: string) => `https://raw.githubusercontent.com/${e.repo}/${e.branch ?? "HEAD"}/${p}`;
   const site = JSON.parse((await get(raw("docs/site.json"))) ?? "null");
-  const [md, rels, repo, closed] = await Promise.all([get(raw("CHANGELOG.md")), releasesOf(e.repo),
-    get(`https://api.github.com/repos/${e.repo}`, "json"), get(`https://api.github.com/search/issues?q=repo:${e.repo}+is:issue+is:closed&per_page=1`, "json")]);
+  const [md, rels, repo, closed, issues] = await Promise.all([get(raw("CHANGELOG.md")), releasesOf(e.repo),
+    get(`https://api.github.com/repos/${e.repo}`, "json"), get(`https://api.github.com/search/issues?q=repo:${e.repo}+is:issue+is:closed&per_page=1`, "json"), issuesOf(e.repo)]);
   const s = site ?? {};
   const svg = await get(raw(s.logo ?? `docs/brand/datum-${e.id}-icon.svg`));
   const logo = svgUri(svg?.trimStart().startsWith("<svg") ? svg : localSvg(`datum-${e.id}-icon.svg`) ?? read("brand/datum-icon.svg"));
@@ -138,7 +170,8 @@ async function loadApp(e: any): Promise<App> {
   if (repo && typeof repo.stargazers_count === "number") {
     const downloads = list.reduce((n: number, r: any) => n + (r.assets ?? []).filter((a: any) => /\.(exe|msi|dmg|appimage|deb|rpm)$/i.test(a.name)).reduce((m: number, a: any) => m + (a.download_count ?? 0), 0), 0);
     app.stats = { stars: repo.stargazers_count, forks: repo.forks_count ?? 0, downloads, releases: list.length,
-      closedIssues: typeof closed?.total_count === "number" ? closed.total_count : undefined };
+      closedIssues: issues ? issues.closed : typeof closed?.total_count === "number" ? closed.total_count : undefined };
+    if (issues) app.issues = issues;
   }
   return app;
 }
@@ -153,7 +186,7 @@ export function loadAll(): Promise<App[]> {
       return { ...e, branch: e.branch ?? "HEAD", logo: familyLogo, about: [e.about ?? []].flat(), steps: e.steps ?? [], highlights: [], shots: [], roadmap: [], changelog: [], releases: [], hasSite: false } as App;
     })));
     // One line per app in the build log: the version the site shows, where it came from, and the CHANGELOG's newest.
-    for (const a of apps) console.log(`[datum] ${a.id}: ${a.latest ? `v${a.latest.version} (${a.latest.fromChangelog ? "from CHANGELOG, no release API" : "GitHub release"})` : "no release"}; CHANGELOG ${a.changelog[0]?.version ?? "none"}${a.stats ? `; ★${a.stats.stars} ⑂${a.stats.forks} ${a.stats.downloads} downloads, ${a.stats.releases} releases, ${a.stats.closedIssues ?? "?"} issues closed` : "; no GitHub numbers"}`);
+    for (const a of apps) console.log(`[datum] ${a.id}: ${a.latest ? `v${a.latest.version} (${a.latest.fromChangelog ? "from CHANGELOG, no release API" : "GitHub release"})` : "no release"}; CHANGELOG ${a.changelog[0]?.version ?? "none"}${a.stats ? `; ★${a.stats.stars} ⑂${a.stats.forks} ${a.stats.downloads} downloads, ${a.stats.releases} releases, ${a.stats.closedIssues ?? "?"} issues closed${a.issues ? ` (${a.issues.open} open, median ${a.issues.medianDays ?? "?"} days)` : ""}` : "; no GitHub numbers"}`);
     if (flagged.length) console.warn(`[datum] ${flagged.length} lines name another product and are left out:\n  ${flagged.join("\n  ")}`);
     return apps;
   })();
@@ -287,6 +320,28 @@ export function history(): Day[] {
   });
 }
 
+/** One app's daily history (carried forward like the family's), for its own page; empty when the app is not in the file. */
+export function appHistory(id: string): Day[] {
+  let days: any[] = [];
+  try { days = JSON.parse(read("stats/history.json")).days ?? []; } catch { return []; }
+  let p: Day | null = null;
+  const out: Day[] = [];
+  for (const d of days) {
+    const v = d.apps?.[id]; if (!v && !p) continue;
+    const day = { date: d.date, downloads: Math.max(v?.downloads ?? 0, p?.downloads ?? 0), releases: Math.max(v?.releases ?? 0, p?.releases ?? 0), stars: Math.max(v?.stars ?? 0, p?.stars ?? 0) };
+    out.push(day); p = day;
+  }
+  return out;
+}
+
+/** Releases in each of the last 12 weeks (Monday to Sunday, UTC), from the release dates. */
+export function releaseWeeks(rels: { date: string }[]) {
+  const starts = weekStarts(12), t0 = Date.parse(`${starts[0]}T00:00:00Z`);
+  const n = starts.map(start => ({ start, n: 0 }));
+  for (const r of rels) { const t = Date.parse(`${r.date}T00:00:00Z`); if (t >= t0) n[Math.min(11, Math.floor((t - t0) / (7 * 86400000)))].n++; }
+  return n;
+}
+
 /** The change over the last `n` days of the history (or over all of it when shorter), and how many days that covers. */
 export function change(h: Day[], k: "downloads" | "releases" | "stars", n = 7) {
   if (h.length < 2) return null;
@@ -301,4 +356,12 @@ export function spark(h: Day[], k: "downloads" | "releases" | "stars", n = 30) {
   if (s.length < 2) return "";
   const lo = Math.min(...s), hi = Math.max(...s), r = hi - lo || 1;
   return s.map((v, i) => `${i ? "L" : "M"}${(i / (s.length - 1) * 100).toFixed(2)} ${(28 - (v - lo) / r * 26).toFixed(2)}`).join("");
+}
+
+/** The family's issues: every app's weeks added up, and the totals. Null when no app's issues were read. */
+export function familyIssues(apps: App[]) {
+  const with_ = apps.filter(a => a.issues);
+  if (!with_.length) return null;
+  const weeks = with_[0].issues!.weeks.map((w, k) => ({ start: w.start, opened: with_.reduce((n, a) => n + a.issues!.weeks[k].opened, 0), closed: with_.reduce((n, a) => n + a.issues!.weeks[k].closed, 0) }));
+  return { weeks, opened: with_.reduce((n, a) => n + a.issues!.opened, 0), closed: with_.reduce((n, a) => n + a.issues!.closed, 0), open: with_.reduce((n, a) => n + a.issues!.open, 0) };
 }

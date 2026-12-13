@@ -6,7 +6,7 @@ import AppGlyph from "../../components/AppGlyph.astro";
 import Rail from "../../components/Rail.astro";
 import Safe from "../../components/Safe.astro";
 import Stats from "../../components/Stats.astro";
-import { loadAll, statusOf, fmtDate, fmtSize, fmtNum, type App } from "../../lib/github";
+import { loadAll, statusOf, fmtDate, fmtSize, fmtNum, appHistory, change, spark, releaseWeeks, type App } from "../../lib/github";
 
 export async function getStaticPaths() {
   const apps = await loadAll();
@@ -26,9 +26,22 @@ const notes = (html: string, summary: string) => {
   return m && m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim() === summary ? html.slice(m[0].length) : html;
 };
 
+// Activity: this app's daily numbers, issues each week and releases each week.
+const hist = appHistory(a.id);
+const ch = { downloads: change(hist, "downloads"), releases: change(hist, "releases") };
+const sp = { downloads: spark(hist, "downloads"), releases: spark(hist, "releases"), stars: spark(hist, "stars") };
+const since = (c: { by: number; days: number } | null) => c && c.days > 0 ? `+${fmtNum(c.by)} in ${c.days === 7 ? "the last 7 days" : `${c.days} days`}` : "";
+const iss = a.issues;
+const wkTop = iss ? Math.max(4, Math.ceil(Math.max(...iss.weeks.flatMap(w => [w.opened, w.closed])) * 1.15 / 4) * 4) : 4;
+const rw = releaseWeeks(a.releases);
+const rwTop = Math.max(4, Math.ceil(Math.max(...rw.map(w => w.n)) * 1.15 / 4) * 4);
+const wk = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+const TOP = 6; // highlights shown before "Show all"
+
 // Sections that have something to show, numbered in order.
 const secs = [
   ["overview", "Overview", true],
+  ["activity", "Activity", !!a.stats],
   ["features", "What it does", a.highlights.length > 0],
   ["screens", "Screens", a.shots.length > 0],
   ["roadmap", "Roadmap", a.roadmap.length > 0],
@@ -40,7 +53,7 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
   <div style={`--c:var(--${a.id}, ${a.accent})`}>
     <!-- Hero: the name, what it is for, download; the app's drawing on the right. -->
     <section id="top" class="ruled" aria-labelledby="app-title" data-rail>
-      <div class="frame pad hero">
+      <div class="frame pad hero graph">
         <div class="hero-text">
           <p class="crumbs mono"><a href={`${base}/`}>Datum</a><span>/</span><a href={`${base}/#apps`}>Apps</a><span>/</span><b>{short(a)}</b></p>
           <div class="name-row">
@@ -58,7 +71,9 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
             <a class="btn btn-line" href={gh}>Source on GitHub</a>
           </div>
         </div>
-        <div class="hero-art"><AppGlyph id={a.id} logo={a.logo} /></div>
+        {a.shots[0]
+          ? <div class="hero-art win"><div class="win-bar mono"><i></i><i></i><i></i>{a.name}</div><img src={`${base}/${a.shots[0].file}`} width="1440" height="900" alt={a.shots[0].alt} decoding="async" /><span class="win-glyph"><AppGlyph id={a.id} logo={a.logo} /></span></div>
+          : <div class="hero-art"><AppGlyph id={a.id} logo={a.logo} /></div>}
       </div>
     </section>
 
@@ -80,14 +95,90 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
       </div>
     </section>
 
+    {a.stats && (
+      <section id="activity" class="ruled uc" aria-labelledby="ac-h" data-rail>
+        <div class="frame graph">
+          <div class="bar glass mono"><span><b>{sec("activity").n}</b> / Activity</span><span class="r">From GitHub</span></div>
+          <h2 id="ac-h" class="sr">Activity</h2>
+          <dl class="figs">
+            <div class="fig" style="--k:var(--ok-c)">
+              <dt class="mono"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v11M7 9.5l5 5 5-5M4 16.5V20h16v-3.5" /></svg></span>Installer downloads</dt>
+              <dd>{fmtNum(a.stats.downloads)}</dd>
+              {since(ch.downloads) && <dd class="delta mono">{since(ch.downloads)}</dd>}
+              {sp.downloads && <dd class="spark" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d={sp.downloads} /></svg></dd>}
+            </div>
+            <div class="fig" style="--k:var(--em)">
+              <dt class="mono"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3h8.2L21 12.8 12.8 21 3 11.2z" /><circle cx="7.6" cy="7.6" r="1.6" /></svg></span>Releases</dt>
+              <dd>{fmtNum(a.stats.releases)}</dd>
+              {since(ch.releases) && <dd class="delta mono">{since(ch.releases)}</dd>}
+              {sp.releases && <dd class="spark" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d={sp.releases} /></svg></dd>}
+            </div>
+            <div class="fig" style="--k:var(--star-c)">
+              <dt class="mono"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.9l-5.5 2.85 1.05-6.12L3.1 9.3l6.15-.9z" /></svg></span>GitHub stars</dt>
+              <dd>{fmtNum(a.stats.stars)}</dd>
+              <dd class="delta mono">{fmtNum(a.stats.forks)} fork{a.stats.forks === 1 ? "" : "s"}</dd>
+              {sp.stars && <dd class="spark" aria-hidden="true"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d={sp.stars} /></svg></dd>}
+            </div>
+            {iss && (
+              <div class="fig" style="--k:var(--done-c)">
+                <dt class="mono"><span class="fi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M7.5 12.3l3 3 6-6.3" /></svg></span>Issues closed</dt>
+                <dd>{fmtNum(iss.closed)}</dd>
+                <dd class="delta mono">{iss.open} open{iss.medianDays !== undefined ? ` · median ${iss.medianDays} day${iss.medianDays === 1 ? "" : "s"} to close` : ""}</dd>
+              </div>
+            )}
+          </dl>
+          <div class="charts">
+            {iss && (
+              <figure class="chart">
+                <figcaption class="mono">Issues opened and closed, each week <span>last 12 weeks</span></figcaption>
+                <div class="wk" role="img" aria-label={`Issues each week: ${iss.weeks.map(w => `${wk(w.start)} ${w.opened} opened, ${w.closed} closed`).join("; ")}`}>
+                  <div class="wk-plot">
+                    {[0, 1, 2, 3, 4].map(k => <span class="tl-y mono" style={`bottom:${k * 25}%`}><i>{wkTop * k / 4}</i></span>)}
+                    {iss.weeks.map(w => (
+                      <div class="wk-col" data-tip={`Week of ${wk(w.start)} · ${w.opened} opened · ${w.closed} closed`}>
+                        <span class="g op" style={`height:${(w.opened / wkTop * 100).toFixed(1)}%;--k:var(--c)`}></span>
+                        <span class="g cl" style={`height:${(w.closed / wkTop * 100).toFixed(1)}%`}></span>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="wk-x mono" aria-hidden="true">{iss.weeks.map((w, i) => <span>{i % 2 === 0 ? wk(w.start) : ""}</span>)}</div>
+                </div>
+                <p class="key mono" aria-hidden="true"><span class="g op" style="--k:var(--c)"></span>Opened <span class="g cl"></span>Closed</p>
+              </figure>
+            )}
+            <figure class="chart">
+              <figcaption class="mono">Releases each week <span>last 12 weeks</span></figcaption>
+              <div class="wk" role="img" aria-label={`Releases each week: ${rw.map(w => `${wk(w.start)} ${w.n}`).join("; ")}`}>
+                <div class="wk-plot">
+                  {[0, 1, 2, 3, 4].map(k => <span class="tl-y mono" style={`bottom:${k * 25}%`}><i>{rwTop * k / 4}</i></span>)}
+                  {rw.map(w => (
+                    <div class="wk-col" data-tip={`Week of ${wk(w.start)} · ${w.n} release${w.n === 1 ? "" : "s"}`}>
+                      <span class="g one" style={`height:${(w.n / rwTop * 100).toFixed(1)}%;--k:var(--c)`}></span>
+                    </div>
+                  ))}
+                </div>
+                <div class="wk-x mono" aria-hidden="true">{rw.map((w, i) => <span>{i % 2 === 0 ? wk(w.start) : ""}</span>)}</div>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+    )}
+
     {a.highlights.length > 0 && (
       <section id="features" class="ruled" aria-labelledby="ft-h" data-rail>
         <div class="frame">
           <div class="bar glass mono"><span><b>{sec("features").n}</b> / What it does</span><span class="r">From the app's own summary</span></div>
           <h2 id="ft-h" class="sr">What it does</h2>
           <ul class="feats">
-            {a.highlights.map((h, k) => <li class="reveal"><span class="mono">{String.fromCharCode(65 + k)}</span><p>{h}</p></li>)}
+            {a.highlights.slice(0, TOP).map((h, k) => <li class="reveal"><span class="mono">{String.fromCharCode(65 + k)}</span><p>{h}</p></li>)}
           </ul>
+          {a.highlights.length > TOP && (
+            <details class="more-feats">
+              <summary class="mono">Show all {a.highlights.length} <span aria-hidden="true">+</span></summary>
+              <ul class="feats">{a.highlights.slice(TOP).map((h, k) => <li><span class="mono">{k + TOP < 26 ? String.fromCharCode(65 + k + TOP) : k + TOP + 1}</span><p>{h}</p></li>)}</ul>
+            </details>
+          )}
         </div>
       </section>
     )}
@@ -111,7 +202,7 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
 
     {a.roadmap.length > 0 && (
       <section id="roadmap" class="ruled" aria-labelledby="rm-h" data-rail>
-        <div class="frame">
+        <div class="frame graph">
           <div class="bar glass mono"><span><b>{sec("roadmap").n}</b> / Roadmap</span><span class="r">Next · Soon · Later · Goal</span></div>
           <h2 id="rm-h" class="sr">Roadmap</h2>
           <ol class="road">
@@ -189,6 +280,12 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
   .for .mono { color: var(--ink); font-size: 11px; margin-right: 8px; }
   .btn-solid:hover { background: var(--c); border-color: var(--c); }
   .hero-art { border: 1px solid var(--line-2); background: var(--bg-2); padding: 10px; }
+  .win { position: relative; padding: 0; background: var(--card); box-shadow: 0 40px 70px -44px rgb(12 26 43 / .55); }
+  .win-bar { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 10.5px; }
+  .win-bar i { width: 9px; height: 9px; background: var(--line-2); }
+  .win > img { width: 100%; }
+  .win-glyph { position: absolute; right: -14px; bottom: -18px; width: 38%; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 14px 30px -16px rgb(12 26 43 / .5); }
+  .win-glyph :global(.glyph) { background: var(--paper); border-top: 3px solid var(--c); }
   .hero-art :global(.glyph) { background: var(--paper); border: 1px solid var(--c); box-shadow: inset 0 2px 0 var(--c); }
   .hero-art :global(.glyph-logo) { padding: 40px 0; }
   @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
@@ -208,6 +305,11 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
   .feats li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 22px var(--pad); border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); transition: background-color .3s; }
   .feats li:nth-child(2n) { border-right: 0; }
   .feats li:hover { background: var(--paper); }
+  .more-feats { border-bottom: 1px solid var(--line); }
+  .more-feats > summary { list-style: none; cursor: pointer; padding: 16px var(--pad); color: var(--c); font-size: 11px; }
+  .more-feats > summary::-webkit-details-marker { display: none; }
+  .more-feats[open] > summary span { display: inline-block; transform: rotate(45deg); }
+  .more-feats .feats { border-top: 1px solid var(--line); }
   .feats .mono { color: var(--c); font-weight: 600; padding-top: 2px; }
   .feats p { color: var(--ink-2); font-size: 15.5px; }
   @media (max-width: 760px) { .feats { grid-template-columns: 1fr; } .feats li { border-right: 0; } }
@@ -227,7 +329,9 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
   @media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
 
   .road { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin-right: -1px; }
-  .road > li { display: grid; gap: 8px; align-content: start; padding: 22px var(--pad) 26px; position: relative; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .road > li { display: grid; gap: 8px; align-content: start; padding: 30px var(--pad) 26px; position: relative; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--card); }
+  .road > li::after { content: ""; position: absolute; left: var(--pad); top: -6px; width: 11px; height: 11px; transform: rotate(45deg); background: var(--card); border: 2px solid var(--c); }
+  .road > li.w-next::after { background: var(--amber); }
   .road > li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--c); opacity: .25; }
   .road > li.w-next::before { opacity: 1; }
   .road .when { font-size: 10px; color: var(--muted); }
