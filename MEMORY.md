@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.35 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.11.37 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -301,6 +301,8 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.11.33 (2026-12-13): Keep Dates: when the status date passes unfinished work (started tasks too), keep it on its planned dates, shown late, or move it after the status date; switched from Progress › Keep Dates or the status bar (all open plans of a project at once), asked in Setup.
 - Plan 0.11.34 (2026-12-13): safe links between plans: each plan has a permanent identity; a link finds its plan by its place next to the linking plan, its saved path, then that identity; two same-named candidates or a missing file leave the link stale with its last dates and ask; Update Links previews what moves.
 - Plan 0.11.35 (2026-12-13): XER files with several projects are listed and one is chosen (window and command line); nothing is dropped silently; a fuller import report (what was read, changed, left out, dates); datum-cli report [--strict].
+- Plan 0.11.36 (2026-12-13): Keep Dates travels through Project XML (and files from other programs open as those programs schedule: XML kept, XER moved, with a note); exports say how many tasks another program would date differently; loops of links between plans are named; the command-line CSV quotes line breaks; CI runs the live window tests.
+- Plan 0.11.37 (2026-12-13): register row selection fixed (a click that wrapped the toolbar moved the rows under the pointer and counted as a drag).
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
