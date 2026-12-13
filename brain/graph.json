@@ -1003,7 +1003,7 @@
    "app": "hub",
    "label": "Session 55 (from Datum Plan's chat…",
    "date": "2026-11-09",
-   "text": "· A full comparison of Datum Plan with the main planning tools. Ahead: reports, sheets, the registers, openness, speed. Gaps: XER exchange, schedule quality, delay analysis, what-if scenarios, risk depth. Not to do: a server or shared database (the user works alone), 4D, timesheets, enterprise finance.\n· Plan's new roadmap: 0.8.0 XER files you can send, 0.8.1 schedule quality, 0.8.2 and 0.8.3 delay analysis (neutral, by the data available), 0.8.4 what-if scenarios, 0.8.5 risk depth; numbering continues 0.8.6 and on. \"Working together\" dropped.\n· Plan 0.8.0: Export to XER asks the version, carries activity codes, custom fields, steps and notes, and reports what went in; import reads them back.\n· Plan 0.8.1: schedule quality: a health score (weighted checks, weights kept with the plan, a score in each snapshot and its trend), Compare Projects as a full change log with export, ghost bars, and a milestone trend chart.\n· Plan 0.8.2: delay analysis part one: what the plan holds and which methods can run, as-planned against as-built, windows between snapshots, export; neutral (measures, does not assign responsibility).\n· Plan 0.8.3: delay analysis part two: a register of delay events (extra days, holds, new activities) and time impact, impacted as-planned and collapsed as-built, each saying which plan it ran on.\n· Plan 0.8.4: what-if scenarios: copies saved beside the plan, compared with it (change log, ghost bars) and merged back kind by kind.\n· Plan 0.8.5: deeper schedule risk: tasks that move together, joint confidence of finish and cost, risks with their own chance and delay range. The 0.8 plan from the comparison is complete.\n· Plan 0.8.6: S-curves read planned and actual on the status date (they matched the KPIs, the curve did not look it); charts copied to documents are drawn page-wide and sharp.\n· Plan 0.8.7: risk register fixes: the probability × impact matrix follows the register; Link tasks… in the register.\n· Plan 0.8.8: sheet tabs can be dragged in the installed app (the window no longer takes drags for file drops); editing a merged cell no longer shows its text twice. Next: a Sheets overhaul (engine update, behaviour check, UI).\n· Plan 0.8.9: Sheets daily-use check with a live harness on the real engine (63 checks); fixed Percent Style, merge keeping hidden values, copy now pastes into Word as a table; added Sum/Average/Count of the selection.\n· Plan 0.8.10: the Gantt's Project Summary Task tick (and the other Show/Hide and bar ticks) is kept across restarts (user bug).\n· Plan 0.8.11: plans reopen the way they were left (each plan's view kept by its file, layout per computer; tabs no longer share a view).\n· Plan 0.8.12: S-curves drawn as in a progress report (period bars, cumulative curves on two axes, data date under a centred title) with a Format dialog (user: they looked unprofessional next to the spreadsheet's).\n· Plan 0.8.13: S-curves saved to a workbook (Weekly and Monthly sheets, figures and an editable native chart) and to a plan sheet (user: wanted spreadsheet-quality, editable S-curves).\n· Plan 0.8.14: baseline lock/unlock (Progress › Unlock Baseline lets baseline dates be typed; plans open locked).\n· Plan 0.8.15: project summary row shows Baseline % Complete; percentages with 0–2 decimals (Gantt Chart Tools › Format › Percent).\n· Plan 0.8.16: Spelling (Home › Proofing, F7) with English UK/US dictionaries and the user's own words.\n· Plan 0.9.0: AI Link: Claude (Claude Desktop) reads and changes the open plan live through the window (MCP, 25 tools, every change an Undo step; off by default, local only). Came out of a comparison with the open-source and commercial planners.\n· Plan 0.9.2: AI Link set 1, 26 more tools (51): resources and assignments, calendars and exceptions, activity codes, custom fields, constraints, deadlines, notes, filters and outline. Sets 2 and 3 (0.9.3, 0.9.4) follow.\n· Plan 0.9.3: Add to Claude, a one-click Claude Desktop extension (.mcpb) instead of editing Claude's settings file. Other apps could use the same pattern for their own AI links.\n· Plan 0.9.4: AI Link set 2 (76 tools: risks, delays, snapshots, reports, earned value, health, levelling, updating), tools marked read-only or changing, three ready-made requests (MCP prompts). Checked against PlanCraft's way (server + command line, no one-click install).\n· Plan 0.9.5: AI Link set 3, 101 tools (registers, baselines, sheets and formats, dashboards, exports). The AI tool plan (0.9.2–0.9.5) is complete; next is Task Path (0.9.6).\n· Plan 0.9.6: Task Path (Schedule › Paths: driving predecessors, predecessors, driven successors, successors coloured in the sheet and Gantt) and 7 more AI tools (108). Next: work contours (0.9.7).\n· Plan README rewritten (what makes it different; the AI Link in general words, Claude named once as the current link) and new pictures on its app page (Gantt, dashboards, sheets, schedule risk), taken with README=1 node tests_ui/guide_shots.cjs in the Plan repo.\n· Plan 0.9.7: the AI Link's labels in general words (AI group, AI Link on, Add to Claude Desktop), after checking Anthropic's legal page: MCP through Claude Desktop or Claude Code is fine; a panel driven by the user's Claude login is not (not built). Family rule for any app's AI link: name Claude only as the app it works with, never as our feature's name.\n· Plan 0.9.8: the AI Link's install steps as they really go (drag Datum Plan.mcpb onto Claude Desktop › Settings › Extensions; it opens by itself only on some computers); export tools marked as writing.\n· Plan 0.9.9: the AI Link survives a second copy of the app; columns tools (110). Lesson for every app's AI link: when a tool is missing, the assistant falls back to screen control, so cover every command with a tool, keep the link file per window, and tell the assistant to use only the tools. Next for Plan (user): an AI-tools drive before the roadmap.\n· Plan 0.9.10: AI tools batch 1 of 5 (127 tools): the assistant drives the window (views, filters, zoom, selection, panes) and opens, saves and closes plans; docs/AI-TOOLS.md maps every command to a tool (a pattern for the other apps). Extensions must declare tools_generated, or Claude Desktop shows only the manifest's tools.\n· Plan 0.9.11: AI tools batch 2 of 5 (147 tools): project settings and options, looks (titles, bar colours, conditional formatting), report notes, task and resource details, rules of credit, spelling, find and replace.\n· Plan 0.9.12: AI tools batch 3 of 5 (162 tools): Sheets in full (rows, columns, cells, merge, freeze, conditional formatting, notes, hide, tab colour, heights, sort, duplicates, pictures).\n· Plan 0.9.13: AI tools batch 4 of 5 (182 tools): many plans (links between plans, subplans, apply setup, scenarios, compare, portfolio, resource pool, import).\n· Plan 0.9.14: AI tools batch 5 of 5 (190 tools): print and reports (page setup, a view or report as PDF in Downloads, Report Builder, period notes); every window command now has a tool. Next: 0.9.15 work contours.\n· Plan 0.9.15: fix, printed Gantt links drawn whole (row lines had been painted over the links). Planned items after it move up by one (work contours 0.9.16).\n· Plan 0.9.16: print wraps long text in every column (predecessors and other text columns, long headings); work contours move to 0.9.17.\n· Plan 0.9.17: the status date in the status bar (bold, amber when over a week old, click to change). Approved next: spreadsheet-style charts for the whole app (0.9.18 engine and Sheets charts, 0.9.19 dashboards and views); dashboard layout after.\n· Plan 0.9.18: charts in Sheets (Insert › Chart, Format Chart, saved chart styles, vector print, native workbook charts; 193 AI tools). Next: 0.9.19 dashboards and views on the same charts.\n· Plan 0.9.19: every view and dashboard chart on the same vector engine, Format chart on each (look kept with the plan), old chart library removed. Next: dashboards (layout, filters, drill-down, templates), as the user decides.\n· Plan 0.9.20: work on a chart directly: values under the pointer, click a part to select it and double-click to format it, the chart's own right-click menu (type, select data, templates, pictures, order), title edited in place, Delete per part. Next: 0.9.21 Chart Tools tab + side buttons + chart type dialog; 0.9.22 select data, data table, chart sheets. Dashboards on hold.\n· Plan 0.9.21: Chart Tools: a Chart Design ribbon tab while a sheet chart is selected (elements, quick layouts, colours, styles drawn with the chart's data, switch row/column, select data, chart type), the + / brush / funnel buttons beside the chart (the funnel hides series or categories, cells unchanged), and a Change Chart Type dialog with previews and a Combo tab. Next: 0.9.22 select data, data table, chart sheets.\n· Plan 0.9.22: Select Data (ranges picked on the sheet), chart sheets and Move Chart, a data table under the chart, one bar's own colour, month date axes with label angle and interval, data label content and position, empty cells as gaps, zero or joined. The chart track (0.9.18 to 0.9.22) is complete; next by the roadmap: work contours, unless the user picks the dashboards or the register work.\n· Plan 0.9.23: fixes found in use: a chart drags smoothly and stays where dropped (cell + offset), File closes the Format pane, text-free style previews, the Format pane never covers the chart, no buttons over the chart, and Task Mode and other list cells in two clicks (▾ on hover; double-click or Alt+Down opens the list). Work contours moved to 0.9.24.\n· Plan 0.9.24: small icons for every chart command (right-click menu, Chart Design ribbon, Add Chart Element, the + box, Format pane tabs) and for every command of a sheet cell's menu. Work contours moved to 0.9.25.\n· Plan 0.9.25: Resource Names and lookup fields in two clicks (▾ list; one click per person, units kept). Comparison redone (PlanCraft 0.5.0, ProjectCraft 0.0.1); roadmap proposed: registers from pasted sheets, dashboards, Multiple Baselines Gantt + Milestones view, resource depth, Mac/Linux builds (waiting on the user).\n· Plan 0.9.26: the Document Register follows each client's rules: return codes with their meaning (accepts or resubmit), named classes with their own steps (purposes, sent or returned, codes that count, weight, own days), register templates in the app options; checked privately against a real client register (identical planned dates and progress).\n· Plan 0.9.27: fixes seen in screenshots of the window (register settings with the classes full width, register Progress charts at full height, return codes shown in the transmittal log).\n· Plan 0.9.28: the Document Register rebuilt as spreadsheets after the user's mock-up review: register and transmittal log grids (type, paste from a workbook, fill down, lists that drop down), Settings in tabs with Lists, own columns (formulas per document), status words and Delete register; Log submission and Log return for many documents; the document card; transmittals with a cover sheet; settings-sheet import; Documents[…] and Transmittals[…] in sheet formulas. Procurement next in the same way.\n· Plan 0.9.29: a formula bar above the register grids (the selected cell whole, editable), from the user's screenshot.\n· Plan 0.9.30: the Procurement Register rebuilt as spreadsheets like the Document Register (register and expediting log grids, record milestone and note for many, order card, lists, own columns, status words, templates, delete, settings-sheet import, Orders[…]/Expediting[…] in Sheets); shared register code.\n· Plan 0.9.31: the AI Link reaches Claude Code (two commands to copy: the plan open in the window, or plan files without it); Datum Plan.exe --mcp-file and datum-cli mcp now serve every one-plan tool on files. Agreed next: register layout (dashboard + bottom tabs), Contract Register, Task Board, Milestones + several baselines, Workload; Timesheet skipped.\n· Plan 0.9.32: the registers as workbooks: Document, Procurement and Contract open on a Dashboard (key figures, what needs attention, S-curves, breakdowns), with tabs along the bottom as in Sheets and the grids filling the window.\n· Plan 0.9.33: the Contract Register: contract dates, payments, variations, notices with their time bars, guarantees and insurances, invoices and obligations as grids on bottom tabs with badges and a Dashboard of what needs attention; contract tables in sheet formulas; AI tools for many documents or orders at once.\n· Plan 0.9.34: the Task Board: tasks as cards by status or any field, swimlanes, drag sets actual start or finish, critical edge, float, steps, people and the vendor documents and orders a task waits for (blocked by itself when they are late), Blocked with reasons, look-ahead, WIP limits, Print A3; the same board for documents and orders.\n· Plan 0.9.35: a Milestones view (every milestone against each baseline, deadline and contract date, float, days moved since the last period close, status, a chart of baselines and forecast) and up to three more baselines drawn under the Gantt bars, each in its own colour.\n· Plan 0.9.36: the Workload view: people against weeks or months by trade, hours booked against capacity (red when over on any day), peak per person, open a person to their tasks and drag one to someone else or to a later week. The agreed order after the review of the other planning tool is done (Timesheet skipped).\n· Plan 0.9.37: hardening, a full audit of every calculation after faults turned up in another app: 118 audit tests across scheduling, progress and cost, analysis, registers, files and sheets, many plans and window dates; every fault they proved is fixed (about 75), with all checks, live tests and speed checks passing.\n· Plan 0.9.38: work contours: a Work Contour column (flat, back or front loaded, peaks, bell, turtle or a custom curve) shapes how each person's hours fall over a task; usage, workload, manpower and the S-curves follow it; Project XML keeps it.\n· Plan 0.9.39: type a person's hours per day in Task and Resource Usage (by Days); the work and cost follow the typed days and the dates stay.\n· Plan 0.9.40: roles: generic resources (a Mechanical Engineer × 2) planned before names are known; Assign people lists who could take the role's tasks (trade first, free hours on its days) and hands them over.\n· Plan 0.9.41: Expected Finish for tasks under way (remaining work fits the date; XER both ways); a finish no earlier than a day off now rolls to the next working day.\n· Plan 0.10.0: risk branching: a risk can carry activities (days, range, cost) that Schedule Risk adds only in the runs where it happens; each risk's effect on the finish in days.\n· Plan 0.10.1: weather in schedule risk: each calendar can lose a share of its working days by month; Schedule Risk loses them at random in each run, so outdoor work slips by season.\n· Plan 0.11.0: the time-scaled logic diagram (Logic view): bars on the timescale packed into lanes, each chain on one line, links, bands by phase, zoom and print.\n· Plan 0.11.1: the time-location view (chainage against time, for pipelines and roads) and the closing audit of everything added since 0.9.37 (16 tests, 9 faults fixed). The plan agreed for the owner's travel is done.\n· Plan 0.11.2: the Logic view opened with \"invalid args\" in the app (issue #3 from the owner, handled by the scheduled issue check); command argument names fixed, with a test over every command; url 2.5.9 for a new advisory.\n· Plan 0.11.3: the Logic and Location views show their legend at the top, in a box like the Network Diagram's (issue #5 from the owner, fixed by the scheduled issue check).\n· Plan 0.11.4: the S-curve page scrolls again (issue #8); for large plans on a laptop screen the ribbon collapses to its tabs (Ctrl+F1) and the Logic view gets Fit, zoom, drag and a date ruler that stays at the top (issue #7); cookie 0.18.3 for a new advisory.\n· Plan 0.11.5 (2026-11-28, quality of life at the user's request, numbered in small steps): Wrap Text for task sheet columns with the Gantt following the taller rows, find bar (Ctrl+F) and Go To (Ctrl+G), shortcuts in ribbon tooltips and F1, the window title names the file, Insert Task Below, measured Best Fit, register widths kept with the plan, confirmations before deleting summaries and calendars, Unsaved and sort chips, Gantt zoom keys, Today and SS/FF drag links. Parity with the desktop scheduler moves to 0.11.6.\n· Plan 0.11.6 (2026-11-28, quality of life 2): editing a wrapped cell fixed (the box covers and wraps the cell, as the Sheets fix did), rows dragged into place by their ID, Undo and Redo lists by name, Replace in the task sheet (Ctrl+H), a choice of bar label (task name, resources, dates, %), dialogs that remember their choices. Parity with the desktop scheduler moves to 0.11.7.\n· Plan 0.11.7 (2026-12-03): critical chain — safe and focused durations, the chain over links and people, project and feeding buffers, buffer status with a fever chart, finish odds from focused to safe; chosen after a comparison with two new open-source schedulers that had it. Next proposed: Mac/Linux builds; parity with the desktop scheduler is 0.11.8.\n· Plan 0.11.8 (2026-12-03): critical chain II — a buffer for every chain end (phase buffers for phases held by dates), milestone buffers before phase gates, feeding chains started as late as their buffers allow, resource alerts, buffers sized by a share of the chain or from the risk analysis, a smallest buffer, warnings for unprotected ends and overlapping phases, buffer columns, and Project XML that keeps it all; after reviewing a critical chain request on another open-source planner. Parity with the desktop scheduler moves to 0.11.9.\n· Plan 0.11.9 (2026-12-03): a cleaner timeline strip (date scale above a framed band, names inside bars, milestone names without overlaps, a TODAY flag, start and finish columns set off by lines), the timeline, formula bar and task sheet set apart, and the project summary row renamed in place; from the user's screenshots. Parity moves to 0.11.10.\n· Plan 0.11.10 (2026-12-03): security update, the spreadsheet reader moved to calamine 0.39 after a new advisory (crafted .xls, .xlsb or .ods files could crash the import); found by the dependency check in CI.\n· Plan 0.11.11 (2026-12-05): dashboard progress cards follow the plan's percent decimals (no \"-0.0%\", signed variance); the timeline strip's height is adjustable and compact on short windows; from the user's screenshots of a real plan.\n· Plan 0.11.12 (2026-12-05): progress only when meant: Update Project defaults to moving the status date only and previews and confirms before recording progress as planned; a Status Date dialog; assumed progress is marked and listed by Check Schedule. From the user finding progress they had not entered in a real plan.\n· Plan 0.11.13 (2026-12-05): Update from Spreadsheet, progress from a workbook or CSV matched to tasks by Activity ID with a preview of every change, applied as one Undo step as measured progress; a CSV with a title line is now read correctly.\n· Plan 0.11.14 (2026-12-06): a schedule option to keep unstarted work on its planned dates when the status date passes it (shown late), so dates change only with actuals and edits; late and the invalid-dates check now cover work due to start before the status date.\n· Plan 0.11.15 (2026-12-06): Save All and an AutoSave switch in the quick access toolbar; the status date and the baseline set for a master and its open subplans at once; a layout fix in Schedule Options.\n· Plan 0.11.16 (2026-12-08): the chart data table now shows under charts on a date axis (the S-curve with period bars); serde_json 1.0.157 for a new advisory.\n· Plan 0.11.17 (2026-12-08): man-hours by package and discipline for a master and its subplans (planned from the baseline against earned, weekly or monthly, hours or people, histogram, workbook with Summary, Monthly, Weekly, By package and Detail).\n· Plan 0.11.18 (2026-12-08): calmer, square plan tabs (one line in the project's colour, the master marked ◆ M, no badges), short tab names, a project colour chosen from eight, Add to Project for a plain tab; a framed ribbon fold button and status bar dividers.\n· Plan 0.11.19 (2026-12-09): a project's tabs fold into one chip, tabs shrink to fit with a ▾ list of every open plan, more space above the timeline.\n· Plan 0.11.20 (2026-12-09): an HSE module (off until switched on): a monthly safety log, the HSE pyramid at six levels, LTIFR and TRIR per 1,000,000 h (or 200,000), days and man-hours since the last lost time injury, man-hours from the plan's earned hours unless typed, a master adding its subplans' logs, a workbook and a dashboard tile.\n· Plan 0.11.21 (2026-12-09): HSE written out as Health, Safety and Environment (HSE); the pyramid copied and saved like the charts; LTIFR and TRIR targets; twelve-month rolling rates; the pyramid's ratios; By plan in a master; month names and the partial status month.\n· Plan 0.11.22 (2026-12-10): a second calendar beside the Gregorian dates (issue #12, closed): Hijri, Persian, Hebrew, Chinese and others, display only; Project XML that opens in other scheduling programs with the same dates (dated assignments, Fixed Duration, exact holds for links to other plans, level-of-effort as fixed bars, started tasks to their finish, week length from the calendar).\n· Plan 0.11.23 (2026-12-10): the Home page in sections like the family's other apps (New, Templates with filter chips, Examples, Recent plans as cards grouped by project with Open all); % Complete as a thin bar, a filled cell or the number; unfavourable variances in red (an option); the project summary row takes formatting; Text Styles by row kind.\n· Plan 0.11.24 (2026-12-10): two-tone icons like Mesh and Flow (dark outline, a pale fill that means something, one accent; fills from CSS variables, darker in the dark theme): every side-bar view with its own icon, the ribbon's main buttons redrawn.\n· Plan 0.11.25 (2026-12-10): the rest of the ribbon's icons in the same two-tone style; border, line and alignment glyphs stay plain.\n· Plan 0.11.26 (2026-12-10): ▲▼ arrows on duration, date, percentage and number cells and Details boxes (dates by working day, % by 5; saved once on Enter or leaving the cell; Ctrl+Up/Down); fixed the filled % Complete (a CSS class clash drew a small square) and the Details General tab's shifted rows.\n· Plan 0.11.27 (2026-12-10): a typed finish on a task under way holds (the work left after the status date ends on that day; the % stays, the duration follows).\n· Plan 0.11.28 (2026-12-10): Project Setup reworked in the Options look (eight steps, working days and hours set on the spot, a Scheduling step, a summary and Finish setup); Progress › Clear Baseline (also all baselines at once); Align left fixed on number columns; ▲▼ inside the cell, not on dates.\n· Plan 0.11.29 (2026-12-11): the File page bar in white on blue again (icon colours are now theme variables) and fitting any window height.\n· Plan 0.11.30 (2026-12-11): % Complete to 2 decimals (Mark on Track claims the exact planned %, so no false negative variance); Mark on Track clears an Expected Finish; ▲▼ flush inside number cells, none on %.\n· Plan 0.11.31 (2026-12-11): the Indicators column: symbols for each task's constraint, status, logic, type, content and resources (up to four per cell), a legend under View with a filter per indicator, a filter on the column's menu, and the legend on prints.\n· Plan 0.11.32 (2026-12-13): parity with a desktop scheduler, checked on a real plan of over 800 tasks (dates, total float, late dates and critical match on every task); multiple critical paths (Schedule Options, Setup, read from Project XML); constraint dates before the project start hold the task there and are listed by Check Schedule; Project XML export writes float, late dates and critical.\n· 2026-12-04: briefs/AI-LINK.md written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the --mcp bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared datum-mcp crate suggested once three apps carry it.",
+   "text": "· A full comparison of Datum Plan with the main planning tools. Ahead: reports, sheets, the registers, openness, speed. Gaps: XER exchange, schedule quality, delay analysis, what-if scenarios, risk depth. Not to do: a server or shared database (the user works alone), 4D, timesheets, enterprise finance.\n· Plan's new roadmap: 0.8.0 XER files you can send, 0.8.1 schedule quality, 0.8.2 and 0.8.3 delay analysis (neutral, by the data available), 0.8.4 what-if scenarios, 0.8.5 risk depth; numbering continues 0.8.6 and on. \"Working together\" dropped.\n· Plan 0.8.0: Export to XER asks the version, carries activity codes, custom fields, steps and notes, and reports what went in; import reads them back.\n· Plan 0.8.1: schedule quality: a health score (weighted checks, weights kept with the plan, a score in each snapshot and its trend), Compare Projects as a full change log with export, ghost bars, and a milestone trend chart.\n· Plan 0.8.2: delay analysis part one: what the plan holds and which methods can run, as-planned against as-built, windows between snapshots, export; neutral (measures, does not assign responsibility).\n· Plan 0.8.3: delay analysis part two: a register of delay events (extra days, holds, new activities) and time impact, impacted as-planned and collapsed as-built, each saying which plan it ran on.\n· Plan 0.8.4: what-if scenarios: copies saved beside the plan, compared with it (change log, ghost bars) and merged back kind by kind.\n· Plan 0.8.5: deeper schedule risk: tasks that move together, joint confidence of finish and cost, risks with their own chance and delay range. The 0.8 plan from the comparison is complete.\n· Plan 0.8.6: S-curves read planned and actual on the status date (they matched the KPIs, the curve did not look it); charts copied to documents are drawn page-wide and sharp.\n· Plan 0.8.7: risk register fixes: the probability × impact matrix follows the register; Link tasks… in the register.\n· Plan 0.8.8: sheet tabs can be dragged in the installed app (the window no longer takes drags for file drops); editing a merged cell no longer shows its text twice. Next: a Sheets overhaul (engine update, behaviour check, UI).\n· Plan 0.8.9: Sheets daily-use check with a live harness on the real engine (63 checks); fixed Percent Style, merge keeping hidden values, copy now pastes into Word as a table; added Sum/Average/Count of the selection.\n· Plan 0.8.10: the Gantt's Project Summary Task tick (and the other Show/Hide and bar ticks) is kept across restarts (user bug).\n· Plan 0.8.11: plans reopen the way they were left (each plan's view kept by its file, layout per computer; tabs no longer share a view).\n· Plan 0.8.12: S-curves drawn as in a progress report (period bars, cumulative curves on two axes, data date under a centred title) with a Format dialog (user: they looked unprofessional next to the spreadsheet's).\n· Plan 0.8.13: S-curves saved to a workbook (Weekly and Monthly sheets, figures and an editable native chart) and to a plan sheet (user: wanted spreadsheet-quality, editable S-curves).\n· Plan 0.8.14: baseline lock/unlock (Progress › Unlock Baseline lets baseline dates be typed; plans open locked).\n· Plan 0.8.15: project summary row shows Baseline % Complete; percentages with 0–2 decimals (Gantt Chart Tools › Format › Percent).\n· Plan 0.8.16: Spelling (Home › Proofing, F7) with English UK/US dictionaries and the user's own words.\n· Plan 0.9.0: AI Link: Claude (Claude Desktop) reads and changes the open plan live through the window (MCP, 25 tools, every change an Undo step; off by default, local only). Came out of a comparison with the open-source and commercial planners.\n· Plan 0.9.2: AI Link set 1, 26 more tools (51): resources and assignments, calendars and exceptions, activity codes, custom fields, constraints, deadlines, notes, filters and outline. Sets 2 and 3 (0.9.3, 0.9.4) follow.\n· Plan 0.9.3: Add to Claude, a one-click Claude Desktop extension (.mcpb) instead of editing Claude's settings file. Other apps could use the same pattern for their own AI links.\n· Plan 0.9.4: AI Link set 2 (76 tools: risks, delays, snapshots, reports, earned value, health, levelling, updating), tools marked read-only or changing, three ready-made requests (MCP prompts). Checked against PlanCraft's way (server + command line, no one-click install).\n· Plan 0.9.5: AI Link set 3, 101 tools (registers, baselines, sheets and formats, dashboards, exports). The AI tool plan (0.9.2–0.9.5) is complete; next is Task Path (0.9.6).\n· Plan 0.9.6: Task Path (Schedule › Paths: driving predecessors, predecessors, driven successors, successors coloured in the sheet and Gantt) and 7 more AI tools (108). Next: work contours (0.9.7).\n· Plan README rewritten (what makes it different; the AI Link in general words, Claude named once as the current link) and new pictures on its app page (Gantt, dashboards, sheets, schedule risk), taken with README=1 node tests_ui/guide_shots.cjs in the Plan repo.\n· Plan 0.9.7: the AI Link's labels in general words (AI group, AI Link on, Add to Claude Desktop), after checking Anthropic's legal page: MCP through Claude Desktop or Claude Code is fine; a panel driven by the user's Claude login is not (not built). Family rule for any app's AI link: name Claude only as the app it works with, never as our feature's name.\n· Plan 0.9.8: the AI Link's install steps as they really go (drag Datum Plan.mcpb onto Claude Desktop › Settings › Extensions; it opens by itself only on some computers); export tools marked as writing.\n· Plan 0.9.9: the AI Link survives a second copy of the app; columns tools (110). Lesson for every app's AI link: when a tool is missing, the assistant falls back to screen control, so cover every command with a tool, keep the link file per window, and tell the assistant to use only the tools. Next for Plan (user): an AI-tools drive before the roadmap.\n· Plan 0.9.10: AI tools batch 1 of 5 (127 tools): the assistant drives the window (views, filters, zoom, selection, panes) and opens, saves and closes plans; docs/AI-TOOLS.md maps every command to a tool (a pattern for the other apps). Extensions must declare tools_generated, or Claude Desktop shows only the manifest's tools.\n· Plan 0.9.11: AI tools batch 2 of 5 (147 tools): project settings and options, looks (titles, bar colours, conditional formatting), report notes, task and resource details, rules of credit, spelling, find and replace.\n· Plan 0.9.12: AI tools batch 3 of 5 (162 tools): Sheets in full (rows, columns, cells, merge, freeze, conditional formatting, notes, hide, tab colour, heights, sort, duplicates, pictures).\n· Plan 0.9.13: AI tools batch 4 of 5 (182 tools): many plans (links between plans, subplans, apply setup, scenarios, compare, portfolio, resource pool, import).\n· Plan 0.9.14: AI tools batch 5 of 5 (190 tools): print and reports (page setup, a view or report as PDF in Downloads, Report Builder, period notes); every window command now has a tool. Next: 0.9.15 work contours.\n· Plan 0.9.15: fix, printed Gantt links drawn whole (row lines had been painted over the links). Planned items after it move up by one (work contours 0.9.16).\n· Plan 0.9.16: print wraps long text in every column (predecessors and other text columns, long headings); work contours move to 0.9.17.\n· Plan 0.9.17: the status date in the status bar (bold, amber when over a week old, click to change). Approved next: spreadsheet-style charts for the whole app (0.9.18 engine and Sheets charts, 0.9.19 dashboards and views); dashboard layout after.\n· Plan 0.9.18: charts in Sheets (Insert › Chart, Format Chart, saved chart styles, vector print, native workbook charts; 193 AI tools). Next: 0.9.19 dashboards and views on the same charts.\n· Plan 0.9.19: every view and dashboard chart on the same vector engine, Format chart on each (look kept with the plan), old chart library removed. Next: dashboards (layout, filters, drill-down, templates), as the user decides.\n· Plan 0.9.20: work on a chart directly: values under the pointer, click a part to select it and double-click to format it, the chart's own right-click menu (type, select data, templates, pictures, order), title edited in place, Delete per part. Next: 0.9.21 Chart Tools tab + side buttons + chart type dialog; 0.9.22 select data, data table, chart sheets. Dashboards on hold.\n· Plan 0.9.21: Chart Tools: a Chart Design ribbon tab while a sheet chart is selected (elements, quick layouts, colours, styles drawn with the chart's data, switch row/column, select data, chart type), the + / brush / funnel buttons beside the chart (the funnel hides series or categories, cells unchanged), and a Change Chart Type dialog with previews and a Combo tab. Next: 0.9.22 select data, data table, chart sheets.\n· Plan 0.9.22: Select Data (ranges picked on the sheet), chart sheets and Move Chart, a data table under the chart, one bar's own colour, month date axes with label angle and interval, data label content and position, empty cells as gaps, zero or joined. The chart track (0.9.18 to 0.9.22) is complete; next by the roadmap: work contours, unless the user picks the dashboards or the register work.\n· Plan 0.9.23: fixes found in use: a chart drags smoothly and stays where dropped (cell + offset), File closes the Format pane, text-free style previews, the Format pane never covers the chart, no buttons over the chart, and Task Mode and other list cells in two clicks (▾ on hover; double-click or Alt+Down opens the list). Work contours moved to 0.9.24.\n· Plan 0.9.24: small icons for every chart command (right-click menu, Chart Design ribbon, Add Chart Element, the + box, Format pane tabs) and for every command of a sheet cell's menu. Work contours moved to 0.9.25.\n· Plan 0.9.25: Resource Names and lookup fields in two clicks (▾ list; one click per person, units kept). Comparison redone (PlanCraft 0.5.0, ProjectCraft 0.0.1); roadmap proposed: registers from pasted sheets, dashboards, Multiple Baselines Gantt + Milestones view, resource depth, Mac/Linux builds (waiting on the user).\n· Plan 0.9.26: the Document Register follows each client's rules: return codes with their meaning (accepts or resubmit), named classes with their own steps (purposes, sent or returned, codes that count, weight, own days), register templates in the app options; checked privately against a real client register (identical planned dates and progress).\n· Plan 0.9.27: fixes seen in screenshots of the window (register settings with the classes full width, register Progress charts at full height, return codes shown in the transmittal log).\n· Plan 0.9.28: the Document Register rebuilt as spreadsheets after the user's mock-up review: register and transmittal log grids (type, paste from a workbook, fill down, lists that drop down), Settings in tabs with Lists, own columns (formulas per document), status words and Delete register; Log submission and Log return for many documents; the document card; transmittals with a cover sheet; settings-sheet import; Documents[…] and Transmittals[…] in sheet formulas. Procurement next in the same way.\n· Plan 0.9.29: a formula bar above the register grids (the selected cell whole, editable), from the user's screenshot.\n· Plan 0.9.30: the Procurement Register rebuilt as spreadsheets like the Document Register (register and expediting log grids, record milestone and note for many, order card, lists, own columns, status words, templates, delete, settings-sheet import, Orders[…]/Expediting[…] in Sheets); shared register code.\n· Plan 0.9.31: the AI Link reaches Claude Code (two commands to copy: the plan open in the window, or plan files without it); Datum Plan.exe --mcp-file and datum-cli mcp now serve every one-plan tool on files. Agreed next: register layout (dashboard + bottom tabs), Contract Register, Task Board, Milestones + several baselines, Workload; Timesheet skipped.\n· Plan 0.9.32: the registers as workbooks: Document, Procurement and Contract open on a Dashboard (key figures, what needs attention, S-curves, breakdowns), with tabs along the bottom as in Sheets and the grids filling the window.\n· Plan 0.9.33: the Contract Register: contract dates, payments, variations, notices with their time bars, guarantees and insurances, invoices and obligations as grids on bottom tabs with badges and a Dashboard of what needs attention; contract tables in sheet formulas; AI tools for many documents or orders at once.\n· Plan 0.9.34: the Task Board: tasks as cards by status or any field, swimlanes, drag sets actual start or finish, critical edge, float, steps, people and the vendor documents and orders a task waits for (blocked by itself when they are late), Blocked with reasons, look-ahead, WIP limits, Print A3; the same board for documents and orders.\n· Plan 0.9.35: a Milestones view (every milestone against each baseline, deadline and contract date, float, days moved since the last period close, status, a chart of baselines and forecast) and up to three more baselines drawn under the Gantt bars, each in its own colour.\n· Plan 0.9.36: the Workload view: people against weeks or months by trade, hours booked against capacity (red when over on any day), peak per person, open a person to their tasks and drag one to someone else or to a later week. The agreed order after the review of the other planning tool is done (Timesheet skipped).\n· Plan 0.9.37: hardening, a full audit of every calculation after faults turned up in another app: 118 audit tests across scheduling, progress and cost, analysis, registers, files and sheets, many plans and window dates; every fault they proved is fixed (about 75), with all checks, live tests and speed checks passing.\n· Plan 0.9.38: work contours: a Work Contour column (flat, back or front loaded, peaks, bell, turtle or a custom curve) shapes how each person's hours fall over a task; usage, workload, manpower and the S-curves follow it; Project XML keeps it.\n· Plan 0.9.39: type a person's hours per day in Task and Resource Usage (by Days); the work and cost follow the typed days and the dates stay.\n· Plan 0.9.40: roles: generic resources (a Mechanical Engineer × 2) planned before names are known; Assign people lists who could take the role's tasks (trade first, free hours on its days) and hands them over.\n· Plan 0.9.41: Expected Finish for tasks under way (remaining work fits the date; XER both ways); a finish no earlier than a day off now rolls to the next working day.\n· Plan 0.10.0: risk branching: a risk can carry activities (days, range, cost) that Schedule Risk adds only in the runs where it happens; each risk's effect on the finish in days.\n· Plan 0.10.1: weather in schedule risk: each calendar can lose a share of its working days by month; Schedule Risk loses them at random in each run, so outdoor work slips by season.\n· Plan 0.11.0: the time-scaled logic diagram (Logic view): bars on the timescale packed into lanes, each chain on one line, links, bands by phase, zoom and print.\n· Plan 0.11.1: the time-location view (chainage against time, for pipelines and roads) and the closing audit of everything added since 0.9.37 (16 tests, 9 faults fixed). The plan agreed for the owner's travel is done.\n· Plan 0.11.2: the Logic view opened with \"invalid args\" in the app (issue #3 from the owner, handled by the scheduled issue check); command argument names fixed, with a test over every command; url 2.5.9 for a new advisory.\n· Plan 0.11.3: the Logic and Location views show their legend at the top, in a box like the Network Diagram's (issue #5 from the owner, fixed by the scheduled issue check).\n· Plan 0.11.4: the S-curve page scrolls again (issue #8); for large plans on a laptop screen the ribbon collapses to its tabs (Ctrl+F1) and the Logic view gets Fit, zoom, drag and a date ruler that stays at the top (issue #7); cookie 0.18.3 for a new advisory.\n· Plan 0.11.5 (2026-11-28, quality of life at the user's request, numbered in small steps): Wrap Text for task sheet columns with the Gantt following the taller rows, find bar (Ctrl+F) and Go To (Ctrl+G), shortcuts in ribbon tooltips and F1, the window title names the file, Insert Task Below, measured Best Fit, register widths kept with the plan, confirmations before deleting summaries and calendars, Unsaved and sort chips, Gantt zoom keys, Today and SS/FF drag links. Parity with the desktop scheduler moves to 0.11.6.\n· Plan 0.11.6 (2026-11-28, quality of life 2): editing a wrapped cell fixed (the box covers and wraps the cell, as the Sheets fix did), rows dragged into place by their ID, Undo and Redo lists by name, Replace in the task sheet (Ctrl+H), a choice of bar label (task name, resources, dates, %), dialogs that remember their choices. Parity with the desktop scheduler moves to 0.11.7.\n· Plan 0.11.7 (2026-12-03): critical chain — safe and focused durations, the chain over links and people, project and feeding buffers, buffer status with a fever chart, finish odds from focused to safe; chosen after a comparison with two new open-source schedulers that had it. Next proposed: Mac/Linux builds; parity with the desktop scheduler is 0.11.8.\n· Plan 0.11.8 (2026-12-03): critical chain II — a buffer for every chain end (phase buffers for phases held by dates), milestone buffers before phase gates, feeding chains started as late as their buffers allow, resource alerts, buffers sized by a share of the chain or from the risk analysis, a smallest buffer, warnings for unprotected ends and overlapping phases, buffer columns, and Project XML that keeps it all; after reviewing a critical chain request on another open-source planner. Parity with the desktop scheduler moves to 0.11.9.\n· Plan 0.11.9 (2026-12-03): a cleaner timeline strip (date scale above a framed band, names inside bars, milestone names without overlaps, a TODAY flag, start and finish columns set off by lines), the timeline, formula bar and task sheet set apart, and the project summary row renamed in place; from the user's screenshots. Parity moves to 0.11.10.\n· Plan 0.11.10 (2026-12-03): security update, the spreadsheet reader moved to calamine 0.39 after a new advisory (crafted .xls, .xlsb or .ods files could crash the import); found by the dependency check in CI.\n· Plan 0.11.11 (2026-12-05): dashboard progress cards follow the plan's percent decimals (no \"-0.0%\", signed variance); the timeline strip's height is adjustable and compact on short windows; from the user's screenshots of a real plan.\n· Plan 0.11.12 (2026-12-05): progress only when meant: Update Project defaults to moving the status date only and previews and confirms before recording progress as planned; a Status Date dialog; assumed progress is marked and listed by Check Schedule. From the user finding progress they had not entered in a real plan.\n· Plan 0.11.13 (2026-12-05): Update from Spreadsheet, progress from a workbook or CSV matched to tasks by Activity ID with a preview of every change, applied as one Undo step as measured progress; a CSV with a title line is now read correctly.\n· Plan 0.11.14 (2026-12-06): a schedule option to keep unstarted work on its planned dates when the status date passes it (shown late), so dates change only with actuals and edits; late and the invalid-dates check now cover work due to start before the status date.\n· Plan 0.11.15 (2026-12-06): Save All and an AutoSave switch in the quick access toolbar; the status date and the baseline set for a master and its open subplans at once; a layout fix in Schedule Options.\n· Plan 0.11.16 (2026-12-08): the chart data table now shows under charts on a date axis (the S-curve with period bars); serde_json 1.0.157 for a new advisory.\n· Plan 0.11.17 (2026-12-08): man-hours by package and discipline for a master and its subplans (planned from the baseline against earned, weekly or monthly, hours or people, histogram, workbook with Summary, Monthly, Weekly, By package and Detail).\n· Plan 0.11.18 (2026-12-08): calmer, square plan tabs (one line in the project's colour, the master marked ◆ M, no badges), short tab names, a project colour chosen from eight, Add to Project for a plain tab; a framed ribbon fold button and status bar dividers.\n· Plan 0.11.19 (2026-12-09): a project's tabs fold into one chip, tabs shrink to fit with a ▾ list of every open plan, more space above the timeline.\n· Plan 0.11.20 (2026-12-09): an HSE module (off until switched on): a monthly safety log, the HSE pyramid at six levels, LTIFR and TRIR per 1,000,000 h (or 200,000), days and man-hours since the last lost time injury, man-hours from the plan's earned hours unless typed, a master adding its subplans' logs, a workbook and a dashboard tile.\n· Plan 0.11.21 (2026-12-09): HSE written out as Health, Safety and Environment (HSE); the pyramid copied and saved like the charts; LTIFR and TRIR targets; twelve-month rolling rates; the pyramid's ratios; By plan in a master; month names and the partial status month.\n· Plan 0.11.22 (2026-12-10): a second calendar beside the Gregorian dates (issue #12, closed): Hijri, Persian, Hebrew, Chinese and others, display only; Project XML that opens in other scheduling programs with the same dates (dated assignments, Fixed Duration, exact holds for links to other plans, level-of-effort as fixed bars, started tasks to their finish, week length from the calendar).\n· Plan 0.11.23 (2026-12-10): the Home page in sections like the family's other apps (New, Templates with filter chips, Examples, Recent plans as cards grouped by project with Open all); % Complete as a thin bar, a filled cell or the number; unfavourable variances in red (an option); the project summary row takes formatting; Text Styles by row kind.\n· Plan 0.11.24 (2026-12-10): two-tone icons like Mesh and Flow (dark outline, a pale fill that means something, one accent; fills from CSS variables, darker in the dark theme): every side-bar view with its own icon, the ribbon's main buttons redrawn.\n· Plan 0.11.25 (2026-12-10): the rest of the ribbon's icons in the same two-tone style; border, line and alignment glyphs stay plain.\n· Plan 0.11.26 (2026-12-10): ▲▼ arrows on duration, date, percentage and number cells and Details boxes (dates by working day, % by 5; saved once on Enter or leaving the cell; Ctrl+Up/Down); fixed the filled % Complete (a CSS class clash drew a small square) and the Details General tab's shifted rows.\n· Plan 0.11.27 (2026-12-10): a typed finish on a task under way holds (the work left after the status date ends on that day; the % stays, the duration follows).\n· Plan 0.11.28 (2026-12-10): Project Setup reworked in the Options look (eight steps, working days and hours set on the spot, a Scheduling step, a summary and Finish setup); Progress › Clear Baseline (also all baselines at once); Align left fixed on number columns; ▲▼ inside the cell, not on dates.\n· Plan 0.11.29 (2026-12-11): the File page bar in white on blue again (icon colours are now theme variables) and fitting any window height.\n· Plan 0.11.30 (2026-12-11): % Complete to 2 decimals (Mark on Track claims the exact planned %, so no false negative variance); Mark on Track clears an Expected Finish; ▲▼ flush inside number cells, none on %.\n· Plan 0.11.31 (2026-12-11): the Indicators column: symbols for each task's constraint, status, logic, type, content and resources (up to four per cell), a legend under View with a filter per indicator, a filter on the column's menu, and the legend on prints.\n· Plan 0.11.32 (2026-12-13): parity with a desktop scheduler, checked on a real plan of over 800 tasks (dates, total float, late dates and critical match on every task); multiple critical paths (Schedule Options, Setup, read from Project XML); constraint dates before the project start hold the task there and are listed by Check Schedule; Project XML export writes float, late dates and critical.\n· Plan 0.11.33 (2026-12-13): Keep Dates: when the status date passes unfinished work (started tasks too), keep it on its planned dates, shown late, or move it after the status date; switched from Progress › Keep Dates or the status bar (all open plans of a project at once), asked in Setup.\n· 2026-12-04: briefs/AI-LINK.md written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the --mcp bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared datum-mcp crate suggested once three apps carry it.",
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
@@ -1815,6 +1815,16 @@
    "accent": "#0B5CAD",
    "text": "Plan, schedule, track and report your projects: one small, fast app for Windows.\n\nFor: Project managers, planners, engineers and contractors.\n\nStack: Rust (engine + shell), Tauri 2, WebView2, SolidJS + Vite UI in strict TypeScript (TSX), plain CSS with light/dark tokens, Chart.js, IBM Plex fonts; spreadsheet formulas from the GridCraft crates (pinned git dependency, see NOTICE)",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plan"
+  },
+  {
+   "id": "plan-v0.11.33",
+   "type": "release",
+   "app": "plan",
+   "label": "Plan 0.11.33",
+   "version": "0.11.33",
+   "date": "2026-12-13",
+   "text": "Keep Dates: when the status date passes unfinished work, you choose what happens:",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plan/releases/tag/v0.11.33"
   },
   {
    "id": "plan-v0.11.32",
@@ -6248,6 +6258,56 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot"
   },
   {
+   "id": "plot-v0.5.0",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.5.0",
+   "version": "0.5.0",
+   "date": "2026-12-13",
+   "text": "The 0.5 series begins: a lighter installer, notebooks that run, and imports that never cut a file without saying so.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.5.0"
+  },
+  {
+   "id": "plot-v0.4.84",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.84",
+   "version": "0.4.84",
+   "date": "2026-12-13",
+   "text": "Text styling in every text field, the last part of the legend manager plan.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.84"
+  },
+  {
+   "id": "plot-v0.4.83",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.83",
+   "version": "0.4.83",
+   "date": "2026-12-13",
+   "text": "The legend manager, part three: several legends on one graph, and dragging a legend into place.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.83"
+  },
+  {
+   "id": "plot-v0.4.82",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.82",
+   "version": "0.4.82",
+   "date": "2026-12-13",
+   "text": "The legend manager, part two: legend entries of your own.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.82"
+  },
+  {
+   "id": "plot-v0.4.81",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.4.81",
+   "version": "0.4.81",
+   "date": "2026-12-13",
+   "text": "The legend manager, part one: choose, order and rename the legend's entries; title, columns and frame.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.4.81"
+  },
+  {
    "id": "plot-v0.4.80",
    "type": "release",
    "app": "plot",
@@ -7538,33 +7598,33 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.1.0"
   },
   {
-   "id": "plot-plan-0-4-x",
+   "id": "plot-plan-0-5-0-0-5-3",
    "type": "roadmap",
    "app": "plot",
-   "label": "0.4.x Your requests",
-   "version": "0.4.x",
+   "label": "0.5.0–0.5.3 Trust and reproducibility",
+   "version": "0.5.0–0.5.3",
    "when": "Next",
-   "text": "Fixes and requests from GitHub issues",
+   "text": "Notebooks that run, imports that report what they left out, a lighter installer\nLegends that follow data sets; honest fit status\nStudy bundles and replay\nTemplates and batch that match columns by meaning",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-plan-0-5",
+   "id": "plot-plan-0-5-4-0-5-12",
    "type": "roadmap",
    "app": "plot",
-   "label": "0.5 More modules",
-   "version": "0.5",
+   "label": "0.5.4–0.5.12 Guided tasks and deeper statistics",
+   "version": "0.5.4–0.5.12",
    "when": "Soon",
-   "text": "Analytical Chemistry, Astronomy, and Paper / Report: a whole paper from the project",
+   "text": "Compare Tensile Tests, Dose–Response, Calibration, Process quality, Light curves\nMore ANOVA follow-ups, fit precision, simulation and resampling, time series",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-plan-on-hold",
+   "id": "plot-plan-0-5-13-0-5-19",
    "type": "roadmap",
    "app": "plot",
-   "label": "on hold Mac and Linux",
-   "version": "on hold",
+   "label": "0.5.13–0.5.19 Fitting, graphs and files",
+   "version": "0.5.13–0.5.19",
    "when": "Later",
-   "text": "Mac and Linux versions",
+   "text": "Differential-equation and piecewise fits, about 120 models\nNew graph types, machine learning, HDF5 and NetCDF import",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -7574,7 +7634,7 @@
    "label": "1.0.0 Stable",
    "version": "1.0.0",
    "when": "Goal",
-   "text": "Signed installer\nValidation report against reference values\nImage profiles and measurements",
+   "text": "Signed installer\nMac and Linux versions\nImage profiles and measurements",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -9912,13 +9972,58 @@
    "id": "plot-decision-184",
    "type": "decision",
    "app": "plot",
+   "label": "0.4.81 Legend manager I (D64, GitHub #96, PLAN-0.4.81): the…",
+   "date": "Session 17",
+   "text": "0.4.81 Legend manager I (D64, GitHub #96, PLAN-0.4.81): the ~10 places that make legends stay as they are; Axes.legend is wrapped once (_recorded_legend) to note each legend's handles, labels and settings (_datum_src, via matplotlib's _parse_legend_args), and finish_legend (right after build in figure) remakes it only when the graph has legend settings (entries, title, columns > 1, frame or the Custom place): yours in your order, hidden ones out, own texts, then ncols, title, frame (frameon, fancybox, edgecolor, facecolor, framealpha, frame line width) and Custom (loc upper left at (x %, 1 − y %) of the axes). The original settings are kept, so broken axes keep their Both anchor. Entries are known by the text the graph gives them (key); a renamed data set starts a new entry. render returns entries (as drawn, all of them) for the window's list (lastRender). Rust Legend (camelCase now) gains title, cols, frame, frameWidth, frameColor, round, fill, fillAlpha, x, y, entries (checked: loc in the list, cols ≤ 6, ranges, lengths); LayoutItem.noCard. The legend row moved from the Graph page to the new Legend page; the ribbon's Format group has Legend Options (Layout › Legend still toggles it). Not yet: styles do not carry the legend's frame and columns\n\nWhy: the user, 2026-12-13",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-185",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.82 Legend manager II (D65, GitHub #96): legend.custom…",
+   "date": "Session 17",
+   "text": "0.4.82 Legend manager II (D65, GitHub #96): legend.custom [CustomEntry: id (stable, \"c1\", \"c2\" …), kind line/symbol/linesymbol/box/text, text, color, line solid/dashed/dotted/dashdot, width, symbol, size, filled, edge, pattern]; Rust keeps known kinds and styles, ranges, and drops entries without an id or with a repeated one. custom_handle makes a Line2D or Patch (text: an empty Line2D); finish_legend adds them to the first legend with keys \"custom:<id>\" (placed by entries like any other), text rows bold with their handle box set to width 0 (so they start at the left edge). A heading cannot span the columns (matplotlib lays legends out cell by cell); the Title is the centred heading. Window: entryDialog (the builder, with an SVG preview drawn in the window: only a picture of the settings) and the Legend page's rows (Edit…, ×, the text edits the entry). Adding one turns single on so it shows beside one data set. 0.4.81's guide PDFs (stale) ship correct with this release\n\nWhy: the user, 2026-12-13",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-186",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.83 Legend manager III (D66, GitHub #96): LegendEntry.group…",
+   "date": "Session 17",
+   "text": "0.4.83 Legend manager III (D66, GitHub #96): LegendEntry.group (0 main, 1… legend.more[group − 1]; Rust sends an entry whose legend is gone back to 0) and LegendBox (title, loc, x, y, cols, frame, frameWidth, frameColor, round, fill, fillAlpha; at most 5). finish_legend sorts the shown entries into groups; the main one stays ax.legend (so ax.get_legend() is it), the others are matplotlib.legend.Legend objects added with add_artist (on the first legend's axes); legend_kw builds any legend's settings (an extra one drops the main legend's anchor unless custom or outside), styled_legend the bold headings and frame width. fig._datum_legends [(legend, axes, group)] — also for an untouched legend — becomes legends [{box, ref, group}] in the render. graph.tsx: a press on a legend (no tool, no note) drags it (a dashed box follows), and the drop sets that legend's loc custom with x, y = its top-left in % of ref (the Custom place puts the top-left there, borderaxespad 0, so it lands where dropped); the cursor is move over a legend. Legend page: Add Another Legend, a row per legend (title, place, x and y, columns, frame, rounded, ×), a Legend column in the list\n\nWhy: the user, 2026-12-13",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-187",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.4.84 Text styling (D67, GitHub #96): subscript is ~sub~, not…",
+   "date": "Session 17",
+   "text": "0.4.84 Text styling (D67, GitHub #96): subscript is ~sub~, not the plan's _sub_ (underscores are common in names such as file_name_v2; ~ is the usual mark for subscripts in writing tools). STYLE_MARKS needs text right inside the marks (\"2 * 3\" stays); styled_text leaves $…$ alone and turns the marks into math text (\\\\mathbf, \\\\mathit, ^{\\\\mathrm}, _{\\\\mathrm}, special characters escaped, spaces as \\\\ ); style_texts(fig) runs over every Text after finish_legend (before titles are measured) and again after the notes, setting math_fontfamily \"custom\" only on texts it changed; rc_for points the custom math fonts at the graph's family (mathtext.rm/it/bf/bfit/cal = sans or serif, which follow font.sans-serif / font.serif with the graph's font first), so equations in texts without marks look as before. Layout text items too. The Legend page keeps the names as typed (entries come from the labels before styling). The legend-manager plan (PLAN-0.4.81) is complete\n\nWhy: the user, 2026-12-13",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-188",
+   "type": "decision",
+   "app": "plot",
+   "label": "0.5.0 (PLAN-0.5.0: I11, H6, I12): the user moved to the 0.5…",
+   "date": "Session 17",
+   "text": "0.5.0 (PLAN-0.5.0: I11, H6, I12): the user moved to the 0.5 series and asked to build 0.5.0–0.5.12 one by one without waiting (2026-12-13). Installer: runtime.zip is now STORED (the NSIS LZMA compresses the whole runtime at once; measured here 119 → 75 MB for the runtime) and the libraries ship as legacy .pyc only (compileall -b, .py deleted; the whole engine suite, 329 tests, passed against such a copy); release.yml runs smoke.py with rt/python.exe on every sample project before packing; tauri.release.conf.json sets NSIS compression lzma. Notebook (console.notebook): bound(t, a) writes the data an analysis used (its sets, or all; excluded values out) under the names the snippets use (sets, a b c…, v, before/after, x/y, conc/response, T/k, N/S, strain/stress, time/status/group, strengths, controls/cases (ROC: first set = controls), M, df for grouped and nested); runs() executes the snippet on that data at export: runnable → a code cell, otherwise a markdown sketch (also when a dropped placeholder line did more than assign data, e.g. Arrhenius's + 273.15); tables as Python (_arr, nan), not JSON. On the 34 samples: 16 analyses runnable, 7 sketches, every notebook runs. Tests execute notebooks (test_console.run_all). Imports: io.cut_note and size per sheet (text and xlsx count every row and column, keep MAX_ROWS × MAX_COLS); read_many(..., notes) lists sheets left out, files skipped and cuts; import_files returns notes; the window shows them (a dialog for batch, a line in the import dialog). Catalogue: the whole 0.5 roadmap (I11, H6, I12, D68, B52, G10, A31, K3–K7, B53–B59, D69, A32; D50/D51 at 0.5.15/0.5.16)\n\nWhy: the user, 2026-12-13",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-189",
+   "type": "decision",
+   "app": "plot",
    "label": "Dated audit exceptions (audit-allow.json + scripts/audit.cjs…",
    "date": "Session 14",
    "text": "Dated audit exceptions (audit-allow.json + scripts/audit.cjs, used by the CI audit job and the checks before pushing): npm audit fails on any high or critical advisory not listed, and on any listed one past its review date; npm audit --omit=dev (what ships) stays strict. First entry: GHSA-fc5q-39xc-vjpf (picomatch ReDoS, published 2026-11-17, no fixed version, only in the build tool through vite), until 2026-12-17\n\nWhy: The user chose option 2 (\"a narrow 30-day exception\") over leaving CI red; the shipped app had 0 advisories. When picomatch publishes a fix: update and empty the list.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-185",
+   "id": "plot-decision-190",
    "type": "decision",
    "app": "plot",
    "label": "Wavelets are operations of the Signals analysis (op: cwt…",
@@ -10033,6 +10138,36 @@
    "accent": "#6C4AB6",
    "text": "A materials workbench: referenced materials data, property charts and selection, eco audit, process selection and microstructures, in one app for Windows.\n\nFor: Design and materials engineers, and students.\n\nStack: Rust engine (crates/core) + Rust shell (src-tauri), Tauri 2, WebView2, SolidJS + Vite UI in strict TypeScript, plain CSS tokens, IBM Plex. Own SVG chart engine (geometry in Rust). Chart.js later for bar/radar, GridCraft later for expressions. No Python.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Atlas"
+  },
+  {
+   "id": "atlas-v0.3.29",
+   "type": "release",
+   "app": "atlas",
+   "label": "Atlas 0.3.29",
+   "version": "0.3.29",
+   "date": "2026-12-13",
+   "text": "The fourth of five releases that make the window clearer: Atlas now leads you through each module.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/releases/tag/v0.3.29"
+  },
+  {
+   "id": "atlas-v0.3.28",
+   "type": "release",
+   "app": "atlas",
+   "label": "Atlas 0.3.28",
+   "version": "0.3.28",
+   "date": "2026-12-13",
+   "text": "The third of five releases that make the window clearer: icons in the family's two-tone style, so they are quicker to tell apart.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/releases/tag/v0.3.28"
+  },
+  {
+   "id": "atlas-v0.3.27",
+   "type": "release",
+   "app": "atlas",
+   "label": "Atlas 0.3.27",
+   "version": "0.3.27",
+   "date": "2026-12-13",
+   "text": "The second of five releases that make the window clearer: one always sees which module and which step one is in, and what comes next.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/releases/tag/v0.3.27"
   },
   {
    "id": "atlas-v0.3.26",
@@ -10305,42 +10440,12 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/releases/tag/v0.1.0"
   },
   {
-   "id": "atlas-plan-0-3-27",
-   "type": "roadmap",
-   "app": "atlas",
-   "label": "0.3.27 Find your way",
-   "version": "0.3.27",
-   "when": "Next",
-   "text": "Modules always in the sidebar with the open module's pages as numbered steps (done, to do, what is missing); each module's own ribbon commands.",
-   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
-  },
-  {
-   "id": "atlas-plan-0-3-28",
-   "type": "roadmap",
-   "app": "atlas",
-   "label": "0.3.28 Icons",
-   "version": "0.3.28",
-   "when": "Soon",
-   "text": "Two-tone icons that follow the theme; one icon for each module and page.",
-   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
-  },
-  {
-   "id": "atlas-plan-0-3-29",
-   "type": "roadmap",
-   "app": "atlas",
-   "label": "0.3.29 Guidance",
-   "version": "0.3.29",
-   "when": "Soon",
-   "text": "Hint cards, empty pages that offer the first step, a status line in words for each module, Getting Started for each module.",
-   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
-  },
-  {
    "id": "atlas-plan-0-3-30",
    "type": "roadmap",
    "app": "atlas",
    "label": "0.3.30 Access",
    "version": "0.3.30",
-   "when": "Soon",
+   "when": "Next",
    "text": "Ribbon collapse, shortcuts in tooltips, keyboard focus and labels, checked on laptop screens.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
   },
@@ -10855,8 +10960,17 @@
    "app": "atlas",
    "label": "modules.ts",
    "path": "ui/src/modules.ts",
-   "text": "The modules (pages, ribbon tabs, moduleOf(view), planned modules) and the Microstructure › Structures page (MicroFig, microFocus). The sidebar shows the open module's pages; tests open pages with goTo and tabs with tabTo.",
+   "text": "The modules (pages, ribbon tabs, moduleOf(view), planned modules) and the Microstructure › Structures page (MicroFig, microFocus). Also AREAS (Home and sidebar), EXAMPLES and ACTS (each page's ribbon commands, pressing the page's own buttons). Tests open pages with goTo (sidebar .smod[data-m], .sstep[data-p]) and tabs with tabTo.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/ui/src/modules.ts"
+  },
+  {
+   "id": "atlas-file-ui-src-side-tsx",
+   "type": "file",
+   "app": "atlas",
+   "label": "side.tsx",
+   "path": "ui/src/side.tsx",
+   "text": "The sidebar (0.3.27): every module by area, the open module's pages as numbered steps, step(view) (done / can do now / waits, and what is missing), Next, folding to icons.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/ui/src/side.tsx"
   },
   {
    "id": "atlas-file-crates-core-src-micro-rs",
@@ -11324,6 +11438,15 @@
    "label": "A clearer window before more features (PLAN-0.8): 0.3.26 Home…",
    "date": "2026-12-13",
    "text": "A clearer window before more features (PLAN-0.8): 0.3.26 Home, 0.3.27 find your way, 0.3.28 icons, 0.3.29 guidance, 0.3.30 access; Heat treatment moves to 0.3.31 (the user: \"UI first, go with your recommendations\")\n\nWhy: The other family apps moved ahead on the home page, workflow steps, icons and access; new modules should be built in the new shape.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "atlas-decision-39",
+   "type": "decision",
+   "app": "atlas",
+   "label": "\"Grading\" means a graded look: the main action strong…",
+   "date": "2026-12-13",
+   "text": "\"Grading\" means a graded look: the main action strong (filled), the others lighter (outlined, then a link); steps green when done, faded when waiting. Not colour gradients.\n\nWhy: The user, after a picture of both.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -11800,7 +11923,34 @@
    "app": "atlas",
    "label": "Session 19 (plan for a clearer window)",
    "date": "2026-12-13",
-   "text": "· The user: Atlas has not been touched for a while; the other apps (Plan, Plot, Mesh, Flow) have had a lot of UI work (home page, icon colours, workflow of each part, ease of access); study them and plan how Atlas's window can be made clearer first.\n· Read the family hub (FAMILY.md moved to Edgar-Mendonca/Datum; Plan's copy is now a link) and the four apps' code, MEMORY and CHANGELOG; ran the UI tests with screenshots of the current window.\n· Found: Home leads with 11 module cards and puts starting below the fold; the module switch is hidden; eight modules show the Select module's ribbon commands (Design Goal on the Tensile page); pages have no order or state; 13 icons stand for several things, all in one hard-coded tint; no hints, status in words, ribbon collapse or aria labels.\n· Wrote PLAN-0.8.md: five small UI releases (0.3.26 Home, 0.3.27 find your way, 0.3.28 icons, 0.3.29 guidance, 0.3.30 access), Heat treatment after them; seven questions. Nothing built yet.\n· Built 0.3.26 (Home): sections as in Plan and Mesh; nine examples open their own page and press its example button (one place for each example); a start of the page that fits 1280×720; the File bar clamps to the window height as Plan 0.11.29. Found while testing: starting a selection from Home stayed on the page that was open before (now always Charts).\n· Released 0.3.26.",
+   "text": "· The user: Atlas has not been touched for a while; the other apps (Plan, Plot, Mesh, Flow) have had a lot of UI work (home page, icon colours, workflow of each part, ease of access); study them and plan how Atlas's window can be made clearer first.\n· Read the family hub (FAMILY.md moved to Edgar-Mendonca/Datum; Plan's copy is now a link) and the four apps' code, MEMORY and CHANGELOG; ran the UI tests with screenshots of the current window.\n· Found: Home leads with 11 module cards and puts starting below the fold; the module switch is hidden; eight modules show the Select module's ribbon commands (Design Goal on the Tensile page); pages have no order or state; 13 icons stand for several things, all in one hard-coded tint; no hints, status in words, ribbon collapse or aria labels.\n· Wrote PLAN-0.8.md: five small UI releases (0.3.26 Home, 0.3.27 find your way, 0.3.28 icons, 0.3.29 guidance, 0.3.30 access), Heat treatment after them; seven questions. Nothing built yet.\n· Built 0.3.26 (Home): sections as in Plan and Mesh; nine examples open their own page and press its example button (one place for each example); a start of the page that fits 1280×720; the File bar clamps to the window height as Plan 0.11.29. Found while testing: starting a selection from Home stayed on the page that was open before (now always Charts).\n· Released 0.3.26 (second run: the Windows runner no longer has unzip; release.yml now unpacks the embedded Python with 7-Zip, PowerShell as fallback). New advisories fixed on the way: calamine 0.38 → 0.40 (damaged .xls/.xlsb/.ods), serde_json, url, cookie. The ",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "atlas-session-53",
+   "type": "session",
+   "app": "atlas",
+   "label": "Session 20 (0.3.27 Find your way)",
+   "date": "2026-12-13",
+   "text": "· Built 0.3.27: the sidebar keeps every module in sight by area (side.tsx); the open module's pages are numbered steps with a state from the project (step(): kept research work, tests, stages, the eco parts, the process material) and a tooltip saying what is missing; Next opens the next step that can be done; « folds to icons. Each module has its own Home tab; a page's ribbon commands press the page's own buttons (ACTS), so each command still lives in one place, and say what is missing when the page cannot run them yet. The old Data tab is Library's Home; Eco and Make lost Select's Report tab.\n· Page buttons stay on their pages too (they are the empty page's first step); 0.3.29 Guidance decides which leave the page.\n· The sidebar at 184 px fits Select's seven steps at 1280×720; rows are 23 px (modules) and 22 px (steps).\n· Test fix: the galvanic test read a result still on its way when the engine was busy; it now waits for the final one.\n· Released 0.3.27.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "atlas-session-54",
+   "type": "session",
+   "app": "atlas",
+   "label": "Session 21 (0.3.28 Icons)",
+   "date": "2026-12-13",
+   "text": "· The user asked what \"graded\" meant; a picture (Atlas's icons now, Plan's two-tone icons light and dark, buttons and steps without and with a graded look) settled it: a graded look, not gradients. Decision recorded.\n· Built 0.3.28: Plan's two-tone symbols for every shared name (Plan's blue accents mapped to Violet; Plan keeps accents as var(--ia,colour) fallbacks, so --ia is only set on the File bar); Atlas's own symbols got --ic-* fills and var(--ia,…) accents; 26 new symbols so each of the 11 modules and 35 pages has its own icon. Two style attributes on one shape made the browser drop the second (lost outlines on box, poly, peak): merged.\n· Released 0.3.28.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "atlas-session-55",
+   "type": "session",
+   "app": "atlas",
+   "label": "Session 22 (0.3.29 Guidance)",
+   "date": "2026-12-13",
+   "text": "· Built 0.3.29: hint cards per module (Mesh's pattern: × for now, Don't show again in localStorage, Help › Show Hints Again), a waiting page's amber card with Go to (the step that supplies it, needs()), the status line in words per module (status()), Getting Started per module with an Open button for each step (DOES, one line per page). The old method page of Getting Started is now a few lines under Select.\n· Decided: page buttons stay on their pages as well as on the ribbon (an empty page's first step).\n· UI tests and the guide pictures start with the hints closed (an init script) so the pages keep their layout; the 0.3.29 checks bring them back.\n· Released 0.3.29.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Atlas/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -15710,7 +15860,7 @@
    "app": "calc",
    "label": "Session 1, continued (0.2.24 layout)",
    "date": "2026-12-13",
-   "text": "· The user found the window hard to work with: symbols and functions as rows of keys across the ribbon, variables on the right. A mockup (left bar, a white pane beside it, the sheet on the right) was approved; accessibility moves to 0.2.25 and the numeric tools to 0.2.26.\n· New ui/src/panes.tsx with six panes; pane state in store.ts (kept per user, closed by default under 1100 px, Ctrl+B shows or hides the last one); the Variables panel on the right is gone. Ribbon: Math by named buttons, Engineering by field menus from lists().groups. function_groups() in the engine; dump writes lists into the UI test fixture. Menus close with Escape.\n· UI tests rewritten for the panes and menus; before/after screenshots sent to the user before release.",
+   "text": "· The user found the window hard to work with: symbols and functions as rows of keys across the ribbon, variables on the right. A mockup (left bar, a white pane beside it, the sheet on the right) was approved; accessibility moves to 0.2.25 and the numeric tools to 0.2.26.\n· New ui/src/panes.tsx with six panes; pane state in store.ts (kept per user, closed by default under 1100 px, Ctrl+B shows or hides the last one); the Variables panel on the right is gone. Ribbon: Math by named buttons, Engineering by field menus from lists().groups. function_groups() in the engine; dump writes lists into the UI test fixture. Menus close with Escape.\n· UI tests rewritten for the panes and menus; before/after screenshots sent to the user before release.\n· Independent review fixed: a symbol or statement clicked with a line only selected was appended to its end (now: back where the cursor was left in that line, else into an empty selected line, else a new line; statements always on a new line unless the line being edited is empty); a click while a table cell was edited made a stray line (now typed into the cell); the bar's buttons took focus from the line being edited; the arrow keys from a heading jumped to step 1; Enter on a heading edited it instead of folding; a pane that failed to draw could not be closed; the drag grip leaked its listeners after a cancelled drag; clicks typed one after another; step numbers skip empty text; the pane is at most 85 % of the window and Escape closes it on a narrow one.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -31595,12 +31745,17 @@
    "kind": "then"
   },
   {
+   "source": "plan-v0.11.32",
+   "target": "plan-v0.11.33",
+   "kind": "then"
+  },
+  {
    "source": "app-plan",
-   "target": "plan-v0.11.32",
+   "target": "plan-v0.11.33",
    "kind": "released"
   },
   {
-   "source": "plan-v0.11.32",
+   "source": "plan-v0.11.33",
    "target": "plan-plan-0-8",
    "kind": "next"
   },
@@ -35635,27 +35790,52 @@
    "kind": "then"
   },
   {
+   "source": "plot-v0.4.80",
+   "target": "plot-v0.4.81",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.81",
+   "target": "plot-v0.4.82",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.82",
+   "target": "plot-v0.4.83",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.83",
+   "target": "plot-v0.4.84",
+   "kind": "then"
+  },
+  {
+   "source": "plot-v0.4.84",
+   "target": "plot-v0.5.0",
+   "kind": "then"
+  },
+  {
    "source": "app-plot",
-   "target": "plot-v0.4.80",
+   "target": "plot-v0.5.0",
    "kind": "released"
   },
   {
-   "source": "plot-v0.4.80",
-   "target": "plot-plan-0-4-x",
+   "source": "plot-v0.5.0",
+   "target": "plot-plan-0-5-0-0-5-3",
    "kind": "next"
   },
   {
-   "source": "plot-plan-0-4-x",
-   "target": "plot-plan-0-5",
+   "source": "plot-plan-0-5-0-0-5-3",
+   "target": "plot-plan-0-5-4-0-5-12",
    "kind": "next"
   },
   {
-   "source": "plot-plan-0-5",
-   "target": "plot-plan-on-hold",
+   "source": "plot-plan-0-5-4-0-5-12",
+   "target": "plot-plan-0-5-13-0-5-19",
    "kind": "next"
   },
   {
-   "source": "plot-plan-on-hold",
+   "source": "plot-plan-0-5-13-0-5-19",
    "target": "plot-plan-1-0-0",
    "kind": "next"
   },
@@ -37746,7 +37926,12 @@
   },
   {
    "source": "plot-decision-184",
-   "target": "tech-vite",
+   "target": "tech-rust",
+   "kind": "about"
+  },
+  {
+   "source": "plot-decision-184",
+   "target": "tech-matplotlib",
    "kind": "about"
   },
   {
@@ -37756,11 +37941,91 @@
   },
   {
    "source": "plot-decision-185",
-   "target": "tech-numpy",
+   "target": "tech-rust",
    "kind": "about"
   },
   {
    "source": "plot-decision-185",
+   "target": "tech-matplotlib",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-186",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-186",
+   "target": "plot-file-ui-src-graph-tsx",
+   "kind": "touches"
+  },
+  {
+   "source": "plot-decision-186",
+   "target": "tech-rust",
+   "kind": "about"
+  },
+  {
+   "source": "plot-decision-186",
+   "target": "tech-matplotlib",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-187",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-187",
+   "target": "hub",
+   "kind": "family-wide"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-188",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-188",
+   "target": "plot-file-py-tests-smoke-py",
+   "kind": "touches"
+  },
+  {
+   "source": "plot-decision-188",
+   "target": "plot-file-github-workflows-release-yml",
+   "kind": "touches"
+  },
+  {
+   "source": "plot-decision-188",
+   "target": "tech-python",
+   "kind": "about"
+  },
+  {
+   "source": "plot-decision-188",
+   "target": "tech-nsis",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-189",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-189",
+   "target": "tech-vite",
+   "kind": "about"
+  },
+  {
+   "source": "app-plot",
+   "target": "plot-decision-190",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-190",
+   "target": "tech-numpy",
+   "kind": "about"
+  },
+  {
+   "source": "plot-decision-190",
    "target": "tech-scipy",
    "kind": "about"
   },
@@ -38160,27 +38425,27 @@
    "kind": "then"
   },
   {
+   "source": "atlas-v0.3.26",
+   "target": "atlas-v0.3.27",
+   "kind": "then"
+  },
+  {
+   "source": "atlas-v0.3.27",
+   "target": "atlas-v0.3.28",
+   "kind": "then"
+  },
+  {
+   "source": "atlas-v0.3.28",
+   "target": "atlas-v0.3.29",
+   "kind": "then"
+  },
+  {
    "source": "app-atlas",
-   "target": "atlas-v0.3.26",
+   "target": "atlas-v0.3.29",
    "kind": "released"
   },
   {
-   "source": "atlas-v0.3.26",
-   "target": "atlas-plan-0-3-27",
-   "kind": "next"
-  },
-  {
-   "source": "atlas-plan-0-3-27",
-   "target": "atlas-plan-0-3-28",
-   "kind": "next"
-  },
-  {
-   "source": "atlas-plan-0-3-28",
-   "target": "atlas-plan-0-3-29",
-   "kind": "next"
-  },
-  {
-   "source": "atlas-plan-0-3-29",
+   "source": "atlas-v0.3.29",
    "target": "atlas-plan-0-3-30",
    "kind": "next"
   },
@@ -38477,6 +38742,11 @@
   {
    "source": "app-atlas",
    "target": "atlas-file-ui-src-modules-ts",
+   "kind": "contains"
+  },
+  {
+   "source": "app-atlas",
+   "target": "atlas-file-ui-src-side-tsx",
    "kind": "contains"
   },
   {
@@ -38986,6 +39256,11 @@
   },
   {
    "source": "app-atlas",
+   "target": "atlas-decision-39",
+   "kind": "decided"
+  },
+  {
+   "source": "app-atlas",
    "target": "workflow-1",
    "kind": "works by"
   },
@@ -39473,6 +39748,36 @@
    "source": "app-atlas",
    "target": "atlas-session-52",
    "kind": "session"
+  },
+  {
+   "source": "app-atlas",
+   "target": "atlas-session-53",
+   "kind": "session"
+  },
+  {
+   "source": "atlas-session-53",
+   "target": "atlas-v0.3.27",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-atlas",
+   "target": "atlas-session-54",
+   "kind": "session"
+  },
+  {
+   "source": "atlas-session-54",
+   "target": "atlas-v0.3.28",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-atlas",
+   "target": "atlas-session-55",
+   "kind": "session"
+  },
+  {
+   "source": "atlas-session-55",
+   "target": "atlas-v0.3.29",
+   "kind": "shipped"
   },
   {
    "source": "hub",
