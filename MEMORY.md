@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.12.3 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.12.4 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -307,6 +307,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.12.1 (2026-12-14): a master's rows that mirror a package's tasks take their progress with Update Links (% complete, actual start and finish), not only their dates; marked "Progress from another plan".
 - Plan 0.12.2 (2026-12-14): a master adds up as its packages (mirrored rows weigh the work inside the package heading and take its planned %); progress-only changes mark links to update; different status dates between linked plans are named.
 - Plan 0.12.3 (2026-12-14): Update Links in the window applies the packages' progress to an open master (0.12.1–0.12.2 applied only the links' dates).
+- Plan 0.12.4 (2026-12-15): the marks beside a row's ID (late, manual, waits for another plan) print with their legend; Task Mode can be chosen for printing.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
