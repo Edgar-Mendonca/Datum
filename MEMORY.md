@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.13.9 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.13.10 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -321,6 +321,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.13.7 (2026-12-19): faster Sheets (a live workbook per plan recalculates only what changed: cell edit 250 → 115 ms, plan edit with a report open 200 → 60 ms; a runaway formula stops with #CALC! instead of freezing the window; fast Tab/Enter no longer lost).
 - Plan 0.13.8 (2026-12-19): Sheets, a new look: clean grid and selection, a formula bar with the Name Box list and coloured references, Sheets' own Home, one Plan Data button, selection figures on the status bar, tidier tabs and starter sheets.
 - Plan 0.13.9 (2026-12-19): Spreadsheet habits: point-mode formulas, fill handle double-click and Fill Series (working days on the plan calendar), filter drop-downs with funnels, drag to move, web-table paste, Paste Values, Plan Data lists by column name with live marks.
+- Plan 0.13.10 (2026-12-19): Own charts and tables: waterfall, Pareto, histogram, box plot, funnel and treemap charts with trendlines; Format as Table; sparklines, tick boxes, icon sets and date bars in cells; row and column grouping; Show Formulas and trace arrows.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
