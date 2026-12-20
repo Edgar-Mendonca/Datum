@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.14.2 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.14.3 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -330,6 +330,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.14.0 (2026-12-20): Protected dates and vendor revisions: contract dates only a direct, confirmed edit can change (imports, revisions, bulk edits, the AI and the command line are refused); a lock mark and a red warning with the driving task when the forecast passes one; a revision from others brought in change by change (theirs, ours, both), protected changes flagged, conflicts always asked, one Undo step. Opens the 0.14 series, Working with packages and people.
 - Plan 0.14.1 (2026-12-20): Shared plan mode: a plan on a shared folder, switched on per plan; a display name the user types (never the login); safe save merges different parts and always asks when both changed the same item; a change history in the plan and colour by who changed; a small who-has-it-open note; a changed-on-disk check (Compare, Reload, Keep mine) for everyone. No accounts, no server, no telemetry.
 - Plan 0.14.2 (2026-12-20): Save back for every exchange format: Project XML, XER, P6 XML, MPX and spreadsheets keep what Datum Plan does not use and write it back on export to the same format (our values win); P6 XML and MPX can now be imported; a newer file from the same source opens the accept-or-reject review.
+- Plan 0.14.3 (2026-12-20): WBS Map: the plan's breakdown as an editable picture of real tasks (add, rename, drag a branch, delete; each one Undo step), top-down or left to right, a chosen line per box, roll-ups and status colours, a coverage check, folding, focus and search for big plans, prints as a one-page scope picture. Completes the 0.14 stage, Working with packages and people.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
