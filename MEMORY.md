@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-11-01) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.13.14 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.13.15 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.3.10 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.2.1 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.2.0 | ✅ | Not yet |
@@ -326,6 +326,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.13.12 (2026-12-20): Guided period update: Progress › Update Period walks through the status date (proposed, with what moves), what happened, checks before applying (actuals after the status date, cleared progress, late starts, constraints kept) and the result (finish, SPI/CPI against the last period, what moved and why); one Undo step.
 - Plan 0.13.13 (2026-12-20): Compare revisions: one change record against the last saved version, the plan as opened, a baseline, a closed period or another file; what moved and why, sorted by effect on the finish, critical-path changes flagged; change marks and ghost bars on the Gantt; to a sheet, Excel and the progress report.
 - Plan 0.13.14 (2026-12-20): Named layouts and a project tree: View › Layouts saves the table, filter, grouping, sort, outline level and zoom under a name (built-ins: 3-week look-ahead, Critical, Late against baseline, Milestones, This period; a plan default; copy to another plan); a fold-out project tree of plan, subplans, sheets, dashboards, reports, registers and layouts. Ends the 0.13 fix-and-polish series.
+- Plan 0.13.15 (2026-12-20): Loose ends: sheet sparklines, icon sets and date bars print; date bars export to workbooks; filter by conditional-format colour; Plan Data lists with filter buttons; trace through defined names; Name Box size while dragging; modern dialog buttons; a future actual date asks first; per-plan dashboard limits; rename and remove subplans and registers from the tree; nothing folds at 1280 px in English; catalogues pruned.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
