@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-12-21) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.14.5 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.14.6 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.6.20 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.3.29 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.8.7 | ✅ | Not yet |
@@ -334,6 +334,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.14.3 (2026-12-20): WBS Map: the plan's breakdown as an editable picture of real tasks (add, rename, drag a branch, delete; each one Undo step), top-down or left to right, a chosen line per box, roll-ups and status colours, a coverage check, folding, focus and search for big plans, prints as a one-page scope picture. Completes the 0.14 stage, Working with packages and people.
 - Plan 0.14.4 (2026-12-21): Report Packs: the period's report built from the plan as a presentation (.pptx) written by the app itself, with native editable charts and tables, the Gantt chart, WBS map and network as pictures, eight templates in three looks, packs saved in the plan and exported in one click (also on the command line). First of three Report Pack releases (documents and narrative next, then your own templates).
 - Plan 0.14.5 (2026-12-21): Report Packs as documents (.docx) too: title page, contents from real headings, native tables and editable charts, pictures on landscape pages, page numbers; a pack exports as presentation, document or both. Narrative boxes typed by the user and kept per period, with a Draft with AI button that works only through the AI Link (two new assistant tools; Datum Plan never calls an AI itself, drafts stay marked until reviewed).
+- Plan 0.14.6 (2026-12-22): Your own report templates: a company presentation (.pptx/.potx) or document (.docx/.dotx) as a pack's style (its master, layouts, theme, header, footer, logos and title page used, the built-in look for what it lacks); {placeholders} filled from the plan in titles, texts, narrative and the template's own text, an item's name on its own line puts the item there; Save as Template to a gallery for all plans (one .dpack file), a shared template folder (no server); also on the command line. Completes the Report Packs stage.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
