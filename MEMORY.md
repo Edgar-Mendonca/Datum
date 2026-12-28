@@ -17,7 +17,7 @@
 
 | App | Repo (default branch) | Accent | Version (2026-12-21) | `docs/site.json` | Real users |
 | --- | --- | --- | --- | --- | --- |
-| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.14.10 | ✅ | **Yes** |
+| Datum Plan | `Edgar-Mendonca/Datum-Plan` (`claude/fervent-keller-ddas5s`) | Blue `#0B5CAD` | 0.14.11 | ✅ | **Yes** |
 | Datum Plot | `Edgar-Mendonca/Datum-Plot` (`claude/epic-mayer-6faugf`) | Teal `#0E8C7F` | 0.6.20 | ✅ | **Yes** (scientific labs, reporting issues) |
 | Datum Atlas | `Edgar-Mendonca/Datum-Atlas` (`claude/bold-volta-90lu2c`) | Violet `#6C4AB6` | 0.3.29 | ✅ | Not yet |
 | Datum Sim | `Edgar-Mendonca/Datum-Sim` (`claude/dreamy-babbage-dyf9nr`) | Orange `#C2410C` | 0.8.7 | ✅ | Not yet |
@@ -339,6 +339,7 @@ Deploy: on push to the default branch, hourly at :17 (was daily until session 12
 - Plan 0.14.8 (2026-12-27): weekly timesheet. Hours per person, task and day in a Timesheet view (spreadsheet keys, copy last week, fill planned), Apply to Progress with a preview (actual start, actual work, % by hours ÷ planned, never finishes a task), a step in Update Period, booked hours in Manpower and a Report Packs item, spreadsheet export/import of a week, merged per person in shared plans, AI Link and command-line tools.
 - Plan 0.14.9 (2026-12-27): correctness fixes from an independent audit. Calendars that never meet are flagged (never invented), overlapping hours merged, long exceptions kept, levelling respects split pauses, baseline man-hours stored per person, same-name packages kept apart, inactive phases left out of linked progress, newer files refused, unique calendar event IDs, empty plans Not assessed, safe shared-folder saves. Budget moves to 0.14.10.
 - Plan 0.14.10 (2026-12-27): budget, budget changes and funding. Budget by WBS account (original, approved changes, current, contingency, management reserve) against baseline, forecast, actual and committed cost; a change log (Draft, Submitted, Approved, Rejected; transfers and reserve draw-down; history never rewritten); funding sources checked period by period against planned and forecast spend; Budget view in a new Cost section, Report Packs items, a dashboard chart, Sheets tables, export/import, merge per change, AI tools (drafts only) and the command line.
+- Plan 0.14.11 (2026-12-28): issues raised by thresholds: 14 rules on float, slip, protected dates, milestones, SPI/CPI, budget, funding, documents, orders, HSE, health, checks and progress; a numbered issues register that is raised, cleared by the plan and reopened under the same issue, a Thresholds step in Update Period, report pack items, Sheets, export, merge, AI tools and `datum-cli issues`.
 - 2026-12-04: `briefs/AI-LINK.md` written (user: add the AI Link to the other Datum apps): how Plan's AI Link works part by part (tools in the engine, localhost link with a key, the `--mcp` bridge, the .mcpb extension, the file mode, the UI), its safety and tool-design rules, the tests, the steps for another app and the lessons; a shared `datum-mcp` crate suggested once three apps carry it.
 
 ### 2026-11-09: Session 54 (from Datum Plan's chat: 0.7.2 to 0.7.4, lessons from Datum Plot's testing)
