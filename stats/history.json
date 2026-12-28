@@ -5512,6 +5512,132 @@
      "peakTag": "home-v0.1.8"
     }
    }
+  },
+  {
+   "date": "2026-12-28",
+   "apps": {
+    "plan": {
+     "stars": 16,
+     "forks": 2,
+     "openIssues": 2,
+     "downloads": 860,
+     "releases": 192,
+     "first": 4,
+     "newest": 6,
+     "peak": 18,
+     "peakTag": "v0.14.6"
+    },
+    "plot": {
+     "stars": 14,
+     "forks": 1,
+     "openIssues": 24,
+     "downloads": 640,
+     "releases": 193,
+     "first": 3,
+     "newest": 1,
+     "peak": 26,
+     "peakTag": "v0.4.36"
+    },
+    "atlas": {
+     "stars": 3,
+     "forks": 0,
+     "openIssues": 1,
+     "downloads": 244,
+     "releases": 36,
+     "first": 5,
+     "newest": 8,
+     "peak": 89,
+     "peakTag": "v0.3.25"
+    },
+    "sim": {
+     "stars": 4,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 155,
+     "releases": 73,
+     "first": 5,
+     "newest": 1,
+     "peak": 15,
+     "peakTag": "v0.6.1"
+    },
+    "calc": {
+     "stars": 6,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 316,
+     "releases": 46,
+     "first": 3,
+     "newest": 3,
+     "peak": 23,
+     "peakTag": "v0.2.11"
+    },
+    "mesh": {
+     "stars": 3,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 234,
+     "releases": 82,
+     "first": 3,
+     "newest": 1,
+     "peak": 25,
+     "peakTag": "v0.10.10"
+    },
+    "pipe": {
+     "stars": 3,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 228,
+     "releases": 77,
+     "first": 2,
+     "newest": 1,
+     "peak": 40,
+     "peakTag": "v0.7.18"
+    },
+    "schema": {
+     "stars": 3,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 293,
+     "releases": 80,
+     "first": 1,
+     "newest": 20,
+     "peak": 21,
+     "peakTag": "v0.11.0"
+    },
+    "layout": {
+     "stars": 1,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 161,
+     "releases": 46,
+     "first": 7,
+     "newest": 1,
+     "peak": 40,
+     "peakTag": "v0.4.11"
+    },
+    "flow": {
+     "stars": 0,
+     "forks": 0,
+     "openIssues": 0,
+     "downloads": 95,
+     "releases": 25,
+     "first": 9,
+     "newest": 5,
+     "peak": 11,
+     "peakTag": "v0.1.12"
+    },
+    "home": {
+     "stars": 10,
+     "forks": 0,
+     "openIssues": 1,
+     "downloads": 82,
+     "releases": 9,
+     "first": 4,
+     "newest": 35,
+     "peak": 35,
+     "peakTag": "home-v0.1.8"
+    }
+   }
   }
  ]
 }
