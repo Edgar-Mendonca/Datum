@@ -102,17 +102,97 @@ pub fn browse(url: &str) -> Result<(), String> {
     r.map(|_| ()).map_err(|e| e.to_string())
 }
 
-/// Datum Home updates itself: once this process has closed, install silently and start the new version.
+/// The argument that starts Datum Home as its own update helper (no window).
+pub const APPLY_UPDATE: &str = "--apply-update";
+
+/// Datum Home updates itself: a copy of this program, in the download's folder, waits for this window to close,
+/// runs the checked installer, writes how it ended to `status`, and starts Datum Home again.
 #[cfg(windows)]
-pub fn replace_self(installer: &Path) -> Result<(), String> {
+pub fn start_self_update(installer: &Path, dir: &Path, status: &Path) -> Result<(), String> {
     use std::os::windows::process::CommandExt;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    let line = format!("/C ping -n 3 127.0.0.1 >nul & start \"\" /wait \"{}\" /S & start \"\" \"{}\"", installer.display(), exe.display());
-    std::process::Command::new("cmd").raw_arg(line).creation_flags(NO_WINDOW).spawn().map_err(|e| format!("Could not start the installer: {e}"))?;
+    let helper = dir.join("DatumHomeUpdate.exe");
+    std::fs::copy(&exe, &helper).map_err(|e| format!("Could not prepare the update: {e}"))?;
+    let _ = std::fs::remove_file(status);
+    std::process::Command::new(&helper)
+        .arg(APPLY_UPDATE)
+        .arg(std::process::id().to_string())
+        .arg(installer)
+        .arg(&exe)
+        .arg(status)
+        .creation_flags(NO_WINDOW)
+        .spawn()
+        .map_err(|e| format!("Could not start the update: {e}"))?;
     Ok(())
 }
 
 #[cfg(not(windows))]
-pub fn replace_self(_: &Path) -> Result<(), String> {
+pub fn start_self_update(_: &Path, _: &Path, _: &Path) -> Result<(), String> {
     Err("Updating Datum Home works on Windows.".into())
+}
+
+/// The helper's work: `<pid> <installer> <Datum Home's program> <status file>`. Returns the exit code.
+#[cfg(windows)]
+pub fn apply_update(args: &[String]) -> i32 {
+    let [pid, installer, exe, status] = args else { return 2 };
+    let status = Path::new(status);
+    let write = |msg: &str| {
+        let _ = std::fs::write(status, msg);
+    };
+    let ours = std::env::temp_dir().join("DatumHome");
+    let installer = Path::new(installer);
+    if !pid.chars().all(|c| c.is_ascii_digit()) || !installer.starts_with(&ours) || !installer.is_file() || !status.starts_with(&ours) {
+        return 2;
+    }
+    // Wait (up to a minute) until the old window has closed, so its files can be replaced.
+    let mut waited = 0;
+    while pid_alive(pid) {
+        if waited >= 240 {
+            write("failed Datum Home did not close in time, so the update did not run. Try again.");
+            return 3;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+        waited += 1;
+    }
+    let outcome = std::process::Command::new(installer).arg("/S").status();
+    let code = match outcome {
+        Ok(s) if s.success() && Path::new(exe).is_file() => {
+            write("ok");
+            0
+        }
+        Ok(s) if s.success() => {
+            write("failed The installer finished but Datum Home's program was not found. Download Datum Home again from the Datum site.");
+            4
+        }
+        Ok(s) => {
+            write(&format!("failed The installer stopped with code {}. Datum Home was not updated.", s.code().unwrap_or(-1)));
+            5
+        }
+        Err(e) => {
+            write(&format!("failed The installer could not start ({e}). Datum Home was not updated."));
+            6
+        }
+    };
+    // Start Datum Home again: the new version, or the old one if the update failed.
+    if Path::new(exe).is_file() {
+        let _ = start(exe);
+    }
+    code
+}
+
+#[cfg(not(windows))]
+pub fn apply_update(_: &[String]) -> i32 {
+    1
+}
+
+/// Whether a process with this id is still running.
+#[cfg(windows)]
+fn pid_alive(pid: &str) -> bool {
+    use std::os::windows::process::CommandExt;
+    std::process::Command::new("tasklist")
+        .args(["/FO", "CSV", "/NH", "/FI", &format!("PID eq {pid}")])
+        .creation_flags(NO_WINDOW)
+        .output()
+        .map(|o| String::from_utf8_lossy(&o.stdout).contains(&format!("\"{pid}\"")))
+        .unwrap_or(false)
 }

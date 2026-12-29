@@ -1,5 +1,18 @@
 # Datum Home changelog
 
+## 0.1.9 — 2026-12-29
+
+Safer installs and updates, from an outside review of Datum Home.
+
+- One job per app: pressing Check again, Update all or a button twice while an app installs no longer resets its card or starts a second installer. Only one installer runs at a time; another one waits and says so.
+- The app is checked again just before its installer runs (it may have been opened during the download), and afterwards Windows must list exactly the new version, or the card says what it found instead.
+- The installer and its checksum list must come from the same release; each download goes into its own new folder and is checked against its SHA-256 again just before it runs. Very large files are refused.
+- Datum Home updates itself more safely: a helper waits until the window has closed, runs the checked installer, checks how it ended and starts Datum Home again. If the update fails, Datum Home says so the next time it opens. It cannot start while an app is being installed.
+- When the Datum site cannot be reached, Datum Home shows the list of apps from its last good check (with the time), not only its built-in list.
+- Whether an app is open is checked again when you come back to the window; "Open" on an app with an update waiting now shows an error if the program is missing.
+- The progress bar no longer shows full while waiting to try again.
+- Download folders older than a day are cleaned up.
+
 ## 0.1.8 — 2026-11-13
 
 Datum Flow joins Datum Home.

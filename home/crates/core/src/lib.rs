@@ -80,8 +80,11 @@ pub fn parse_home(json: &str) -> Option<Release> {
 }
 
 /// A release Datum Home can install: an installer from the repository's own releases, with its checksum list.
+/// Both files must come from the same release (the same tag) of the app's own repository, and the version must be
+/// a plain one (1.2.3, or 1.2.3-beta.1).
 pub fn installable(repo: &str, r: &Release) -> bool {
-    r.sums.as_deref().is_some_and(|u| download_ok(repo, u)) && r.setup.as_deref().is_some_and(|u| download_ok(repo, u))
+    let tag = |u: &Option<String>| u.as_deref().and_then(|u| release_file(repo, u)).map(|(t, _)| t.to_string());
+    valid_version(&r.version) && matches!((tag(&r.setup), tag(&r.sums)), (Some(a), Some(b)) if a == b)
 }
 
 /// Only `Edgar-Mendonca/Datum` and `Edgar-Mendonca/Datum-<Name>`.
@@ -131,7 +134,7 @@ pub fn parse_release(rel: &Value) -> Option<Release> {
     }
     let tag = rel["tag_name"].as_str()?;
     let version = tag.trim_start_matches("home-").trim_start_matches('v').to_string();
-    if version.is_empty() || !version.starts_with(|c: char| c.is_ascii_digit()) {
+    if !valid_version(&version) {
         return None;
     }
     let assets = rel["assets"].as_array().cloned().unwrap_or_default();
@@ -150,7 +153,38 @@ pub fn parse_release(rel: &Value) -> Option<Release> {
 
 /// Downloads are accepted only from the app's own GitHub releases.
 pub fn download_ok(repo: &str, url: &str) -> bool {
-    repo_ok(repo) && url.starts_with(&format!("https://github.com/{repo}/releases/download/"))
+    release_file(repo, url).is_some()
+}
+
+/// The tag and file name of a download from the app's own GitHub releases
+/// (`https://github.com/<repo>/releases/download/<tag>/<file>`), or None for anything else.
+pub fn release_file<'a>(repo: &str, url: &'a str) -> Option<(&'a str, &'a str)> {
+    if !repo_ok(repo) {
+        return None;
+    }
+    let rest = url.strip_prefix("https://github.com/")?.strip_prefix(repo)?.strip_prefix("/releases/download/")?;
+    let (tag, file) = rest.split_once('/')?;
+    let plain = |s: &str| !s.is_empty() && s != "." && s != ".." && !s.contains(['/', '\\', ':', '?', '#']);
+    (plain(tag) && plain(file)).then_some((tag, file))
+}
+
+/// A plain version: one to three numbers (`1`, `1.2`, `1.2.3`, `v` or `home-v` allowed before), optionally
+/// followed by `-` and letters, digits and dots (`-beta.2`).
+pub fn valid_version(v: &str) -> bool {
+    let v = v.trim().trim_start_matches("home-").trim_start_matches('v');
+    let (main, pre) = match v.split_once('-') {
+        Some((m, p)) => (m, Some(p)),
+        None => (v, None),
+    };
+    let parts: Vec<&str> = main.split('.').collect();
+    (1..=3).contains(&parts.len())
+        && parts.iter().all(|p| !p.is_empty() && p.len() <= 9 && p.chars().all(|c| c.is_ascii_digit()))
+        && pre.is_none_or(|p| !p.is_empty() && p.chars().all(|c| c.is_ascii_alphanumeric() || c == '.'))
+}
+
+/// Whether an installed version is the one an update was meant to install (`0.2` and `0.2.0` are the same).
+pub fn same_version(a: &str, b: &str) -> bool {
+    valid_version(a) && valid_version(b) && version_key(a) == version_key(b)
 }
 
 /// The expected SHA-256 of `file` in a `SHA256SUMS.txt` (lines of `<hash>  <name>`, `*name` allowed).
@@ -393,4 +427,41 @@ mod tests {
         app.latest = r();
         assert_eq!(card(app, None, None).action, Action::Install);
     }
+
+    #[test]
+    fn same_release_only() {
+        let repo = "Edgar-Mendonca/Datum-Plan";
+        let base = format!("https://github.com/{repo}/releases/download");
+        let r = |setup: &str, sums: &str| Release { version: "0.2.0".into(), setup: Some(setup.into()), sums: Some(sums.into()), ..Default::default() };
+        assert!(installable(repo, &r(&format!("{base}/v0.2.0/P-setup.exe"), &format!("{base}/v0.2.0/SHA256SUMS.txt"))));
+        // Installer and checksum list from different releases.
+        assert!(!installable(repo, &r(&format!("{base}/v0.2.0/P-setup.exe"), &format!("{base}/v0.1.0/SHA256SUMS.txt"))));
+        // Odd file names and paths.
+        assert!(!installable(repo, &r(&format!("{base}/v0.2.0/a/../P-setup.exe"), &format!("{base}/v0.2.0/SHA256SUMS.txt"))));
+        assert!(!installable(repo, &r(&format!("{base}/v0.2.0/"), &format!("{base}/v0.2.0/SHA256SUMS.txt"))));
+        assert!(!installable(repo, &r(&format!("{base}/../v0.2.0/P-setup.exe"), &format!("{base}/v0.2.0/SHA256SUMS.txt"))));
+        // Another repository.
+        assert!(!installable(repo, &r("https://github.com/Edgar-Mendonca/Datum-Plot/releases/download/v0.2.0/P-setup.exe", &format!("{base}/v0.2.0/SHA256SUMS.txt"))));
+        // A bad version.
+        let mut bad = r(&format!("{base}/v0.2.0/P-setup.exe"), &format!("{base}/v0.2.0/SHA256SUMS.txt"));
+        bad.version = "0.2.x".into();
+        assert!(!installable(repo, &bad));
+        assert_eq!(release_file(repo, &format!("{base}/home-v0.1.9/DatumHome-0.1.9-setup.exe")), Some(("home-v0.1.9", "DatumHome-0.1.9-setup.exe")));
+    }
+
+    #[test]
+    fn plain_versions() {
+        for v in ["1", "0.2", "0.10.3", "v0.4.82", "home-v0.1.9", "1.0.0-beta.2", "2.0.0-rc1"] {
+            assert!(valid_version(v), "{v}");
+        }
+        for v in ["", "v", "0.2.x", "1.2.3.4", "1..2", "0.1.0-", "0.1.0-be ta", "latest", "1.2.3-a/b"] {
+            assert!(!valid_version(v), "{v}");
+        }
+        assert!(same_version("0.2", "0.2.0"));
+        assert!(same_version("v0.10.1", "0.10.1"));
+        assert!(!same_version("0.10.1", "0.10.0"));
+        assert!(!same_version("", "0.1.0"));
+        assert!(newer("0.10.0", "0.9.9") && newer("1.0.0", "1.0.0-rc.1") && !newer("0.9.0", "0.10.0"));
+    }
+
 }

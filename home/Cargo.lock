@@ -506,7 +506,7 @@ dependencies = [
 
 [[package]]
 name = "datum-home"
-version = "0.1.8"
+version = "0.1.9"
 dependencies = [
  "datum-home-core",
  "serde",

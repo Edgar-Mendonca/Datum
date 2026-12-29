@@ -1127,13 +1127,22 @@
    "id": "hub-session-20",
    "type": "session",
    "app": "hub",
+   "label": "Session 56 (outside audit of the site and…",
+   "date": "2026-12-29",
+   "text": "· The user shared an outside audit (site and Datum Home at 787d26e). Checked every finding against the source: the Home race and self-update findings were real; the version-ordering one was overstated (0.10 > 0.9 already works). Kept the user's own decisions (the changing hero phrase, Stats badges, signing at 1.0, no macOS CI yet); deferred the project workbench, durable job queue, receipts and channels.\n· Built Datum Home 0.1.9 (CHANGELOG there). Checked: npm run check:ui, build:ui, clippy (Linux and the Windows target), cargo test, a Windows release build (cross-compiled); not run on Windows here.\n· Next (agreed order): site fixes from the audit (network page loads its graph separately, raw stats without the running maximum, sanitised release notes, \"Look up on VirusTotal\", Flow in FAMILY §1, Home's built-in list from apps.json, social previews and a sitemap); then the design changes the user picks (Datum Home as the hero's first button, features before Activity on app pages, /download and /verification pages).",
+   "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
+  },
+  {
+   "id": "hub-session-21",
+   "type": "session",
+   "app": "hub",
    "label": "Session 55 (status review; Datum Bench in the…",
    "date": "2026-12-21",
    "text": "· User: brainstorm on two commercial classroom sensor-lab tools (in chat only); \"add it to the brainstorm\" → §7 Datum Bench, merged with the session 17 data-acquisition idea (open hardware, sound card, instruments, video analysis, simulated device; after the first 1.0).\n· A site design concept (home, Plan and Plot pages) was shown as a private preview page; nothing built, not in the repo.\n· Status review status/2026-12-21.md from shallow clones of all ten apps, the build log and the stats history. The §1 versions updated.\n· Found for the app chats (paste-in text given to the user): stale MEMORY headers and known limits (Plan, Pipe, Calc, Schema, Flow, Atlas); Plot's 1.0 differs between its MEMORY and site.json; Mesh has no \"next\" recorded; private-work wording to check in one app's docs (told to the user in chat).",
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-21",
+   "id": "hub-session-22",
    "type": "session",
    "app": "hub",
    "label": "Session 54 (site redesign)",
@@ -1142,7 +1151,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-22",
+   "id": "hub-session-23",
    "type": "session",
    "app": "hub",
    "label": "Session 53 (ranking; Schema on real data)",
@@ -1151,7 +1160,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-23",
+   "id": "hub-session-24",
    "type": "session",
    "app": "hub",
    "label": "Session 52 (status report)",
@@ -1160,7 +1169,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-24",
+   "id": "hub-session-25",
    "type": "session",
    "app": "hub",
    "label": "Session 51 (geometry engine names out of the…",
@@ -1169,7 +1178,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-25",
+   "id": "hub-session-26",
    "type": "session",
    "app": "hub",
    "label": "Session 50 (site numbers check)",
@@ -1178,7 +1187,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-26",
+   "id": "hub-session-27",
    "type": "session",
    "app": "hub",
    "label": "Session 49 (the In use section, redesigned)",
@@ -1187,7 +1196,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-27",
+   "id": "hub-session-28",
    "type": "session",
    "app": "hub",
    "label": "Session 48 (Alpha everywhere; stats badges)",
@@ -1196,7 +1205,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-28",
+   "id": "hub-session-29",
    "type": "session",
    "app": "hub",
    "label": "Session 47 (Datum Flow joins the site and…",
@@ -1205,7 +1214,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-29",
+   "id": "hub-session-30",
    "type": "session",
    "app": "hub",
    "label": "Session 46 (Datum Flow planned; the build…",
@@ -1214,7 +1223,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-30",
+   "id": "hub-session-31",
    "type": "session",
    "app": "hub",
    "label": "Session 45 (Datum Home 0.1.7: retries when…",
@@ -1223,7 +1232,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-31",
+   "id": "hub-session-32",
    "type": "session",
    "app": "hub",
    "label": "Session 44 (virus-scanner false positives)",
@@ -1232,7 +1241,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-32",
+   "id": "hub-session-33",
    "type": "session",
    "app": "hub",
    "label": "Session 43 (brag-slim skill; an intro video)",
@@ -1241,7 +1250,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-33",
+   "id": "hub-session-34",
    "type": "session",
    "app": "hub",
    "label": "Session 43 (from Datum Plan's chat: 0.5.24…",
@@ -1250,7 +1259,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-34",
+   "id": "hub-session-35",
    "type": "session",
    "app": "hub",
    "label": "Session 42 (from Datum Plan's chat: 0.5.23…",
@@ -1259,7 +1268,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-35",
+   "id": "hub-session-36",
    "type": "session",
    "app": "hub",
    "label": "Session 41 (from Datum Plan's chat: 0.5.22…",
@@ -1268,7 +1277,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-36",
+   "id": "hub-session-37",
    "type": "session",
    "app": "hub",
    "label": "Session 40 (from Datum Plan's chat: 0.5.21…",
@@ -1277,7 +1286,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-37",
+   "id": "hub-session-38",
    "type": "session",
    "app": "hub",
    "label": "Session 39 (from Datum Plan's chat: 0.5.20…",
@@ -1286,7 +1295,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-38",
+   "id": "hub-session-39",
    "type": "session",
    "app": "hub",
    "label": "Session 38 (from Datum Plan's chat: 0.5.19…",
@@ -1295,7 +1304,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-39",
+   "id": "hub-session-40",
    "type": "session",
    "app": "hub",
    "label": "Session 37 (from Datum Plan's chat: 0.5.18…",
@@ -1304,7 +1313,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-40",
+   "id": "hub-session-41",
    "type": "session",
    "app": "hub",
    "label": "Session 36 (from Datum Plan's chat: 0.5.17…",
@@ -1313,7 +1322,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-41",
+   "id": "hub-session-42",
    "type": "session",
    "app": "hub",
    "label": "Session 35 (from Datum Plan's chat: public…",
@@ -1322,7 +1331,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-42",
+   "id": "hub-session-43",
    "type": "session",
    "app": "hub",
    "label": "Session 34, continued (Plan §13 cleanup)",
@@ -1331,7 +1340,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-43",
+   "id": "hub-session-44",
    "type": "session",
    "app": "hub",
    "label": "Session 35 (from Datum Plan's chat: 0.5.16…",
@@ -1340,7 +1349,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-44",
+   "id": "hub-session-45",
    "type": "session",
    "app": "hub",
    "label": "Session 34, continued (Plot dates brief)",
@@ -1349,7 +1358,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-45",
+   "id": "hub-session-46",
    "type": "session",
    "app": "hub",
    "label": "Session 34 (from Datum Plan's chat: 0.5.15…",
@@ -1358,7 +1367,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-46",
+   "id": "hub-session-47",
    "type": "session",
    "app": "hub",
    "label": "Session 33 (from Datum Plan's chat: 0.5.14…",
@@ -1367,7 +1376,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-47",
+   "id": "hub-session-48",
    "type": "session",
    "app": "hub",
    "label": "Session 32 (from Datum Plan's chat: 0.5.13…",
@@ -1376,7 +1385,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-48",
+   "id": "hub-session-49",
    "type": "session",
    "app": "hub",
    "label": "Session 31 (from Datum Plan's chat: 0.5.12…",
@@ -1385,7 +1394,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-49",
+   "id": "hub-session-50",
    "type": "session",
    "app": "hub",
    "label": "Session 30 (from Datum Plan's chat: 0.5.11…",
@@ -1394,7 +1403,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-50",
+   "id": "hub-session-51",
    "type": "session",
    "app": "hub",
    "label": "Session 29 (from Datum Plan's chat: 0.5.10…",
@@ -1403,7 +1412,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-51",
+   "id": "hub-session-52",
    "type": "session",
    "app": "hub",
    "label": "Session 28 (from Datum Plan's chat: 0.5.7…",
@@ -1412,7 +1421,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-52",
+   "id": "hub-session-53",
    "type": "session",
    "app": "hub",
    "label": "Session 27 (from Datum Plan's chat: 0.5.4 and…",
@@ -1421,7 +1430,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-53",
+   "id": "hub-session-54",
    "type": "session",
    "app": "hub",
    "label": "Session 26 (from Datum Plan's chat: 0.5.0…",
@@ -1430,7 +1439,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-54",
+   "id": "hub-session-55",
    "type": "session",
    "app": "hub",
    "label": "Session 25 (from Datum Plan's chat: 0.4.4, the…",
@@ -1439,7 +1448,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-55",
+   "id": "hub-session-56",
    "type": "session",
    "app": "hub",
    "label": "Session 32 (Datum Layout joins; transparent…",
@@ -1448,7 +1457,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-56",
+   "id": "hub-session-57",
    "type": "session",
    "app": "hub",
    "label": "Session 31 (Datum Layout brief)",
@@ -1457,7 +1466,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-57",
+   "id": "hub-session-58",
    "type": "session",
    "app": "hub",
    "label": "Session 28 (stats on the website)",
@@ -1466,7 +1475,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-58",
+   "id": "hub-session-59",
    "type": "session",
    "app": "hub",
    "label": "Session 26 (pre-exhibition check)",
@@ -1475,7 +1484,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-59",
+   "id": "hub-session-60",
    "type": "session",
    "app": "hub",
    "label": "Session 25 (status review of all eight apps)",
@@ -1484,7 +1493,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-60",
+   "id": "hub-session-61",
    "type": "session",
    "app": "hub",
    "label": "Session 24 (Datum Schema joins the family…",
@@ -1493,7 +1502,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-61",
+   "id": "hub-session-62",
    "type": "session",
    "app": "hub",
    "label": "Session 23 (Schema's direction: enterprise…",
@@ -1502,7 +1511,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-62",
+   "id": "hub-session-63",
    "type": "session",
    "app": "hub",
    "label": "Session 22 (Datum Schema brief)",
@@ -1511,7 +1520,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-63",
+   "id": "hub-session-64",
    "type": "session",
    "app": "hub",
    "label": "Session 21 (publisher \"Datum\")",
@@ -1520,7 +1529,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-64",
+   "id": "hub-session-65",
    "type": "session",
    "app": "hub",
    "label": "Session 20 (Datum Home: no more rate-limit…",
@@ -1529,7 +1538,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-65",
+   "id": "hub-session-66",
    "type": "session",
    "app": "hub",
    "label": "Session 19 (brainstorm: the brain, AI and…",
@@ -1538,7 +1547,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-66",
+   "id": "hub-session-67",
    "type": "session",
    "app": "hub",
    "label": "Session 18 (Datum Pipe joins the family)",
@@ -1547,7 +1556,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-67",
+   "id": "hub-session-68",
    "type": "session",
    "app": "hub",
    "label": "Session 16 (Datum Pipe brief)",
@@ -1556,7 +1565,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-68",
+   "id": "hub-session-69",
    "type": "session",
    "app": "hub",
    "label": "Session 14 (from Datum Plan's chat: 0.4.0…",
@@ -1565,7 +1574,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-69",
+   "id": "hub-session-70",
    "type": "session",
    "app": "hub",
    "label": "Session 14 (Calc and Mesh join the family)",
@@ -1574,7 +1583,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-70",
+   "id": "hub-session-71",
    "type": "session",
    "app": "hub",
    "label": "Session 13 (from Datum Plan's chat: 0.3.12…",
@@ -1583,7 +1592,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-71",
+   "id": "hub-session-72",
    "type": "session",
    "app": "hub",
    "label": "Session 9 (from Datum Plan's chat: the…",
@@ -1592,7 +1601,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-72",
+   "id": "hub-session-73",
    "type": "session",
    "app": "hub",
    "label": "Session 13 (brainstorm: Calc and Mesh for the…",
@@ -1601,7 +1610,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-73",
+   "id": "hub-session-74",
    "type": "session",
    "app": "hub",
    "label": "Session 12 (Datum Home)",
@@ -1610,7 +1619,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-74",
+   "id": "hub-session-75",
    "type": "session",
    "app": "hub",
    "label": "Session 11 (app pages, simpler hero, README)",
@@ -1619,7 +1628,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-75",
+   "id": "hub-session-76",
    "type": "session",
    "app": "hub",
    "label": "Session 10 (Datum Sim joins the family)",
@@ -1628,7 +1637,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-76",
+   "id": "hub-session-77",
    "type": "session",
    "app": "hub",
    "label": "Session 9 (Datum Sim and Datum Field)",
@@ -1637,7 +1646,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-77",
+   "id": "hub-session-78",
    "type": "session",
    "app": "hub",
    "label": "Session 8 (live site 404)",
@@ -1646,7 +1655,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-78",
+   "id": "hub-session-79",
    "type": "session",
    "app": "hub",
    "label": "Session 7 (bucket list)",
@@ -1655,7 +1664,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
-   "id": "hub-session-79",
+   "id": "hub-session-80",
    "type": "session",
    "app": "hub",
    "label": "Session 6 (capability bench, scroll features…",
@@ -18430,6 +18439,16 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Calc"
   },
   {
+   "id": "calc-v0.3.2",
+   "type": "release",
+   "app": "calc",
+   "label": "Calc 0.3.2",
+   "version": "0.3.2",
+   "date": "2026-12-29",
+   "text": "The pressure-vessel pack in the corroded condition.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Calc/releases/tag/v0.3.2"
+  },
+  {
    "id": "calc-v0.3.1",
    "type": "release",
    "app": "calc",
@@ -34985,6 +35004,16 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Flow"
   },
   {
+   "id": "flow-v0.2.13",
+   "type": "release",
+   "app": "flow",
+   "label": "Flow 0.2.13",
+   "version": "0.2.13",
+   "date": "2026-12-29",
+   "text": "SU2 as a second solver, run as a separate program you install.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/releases/tag/v0.2.13"
+  },
+  {
    "id": "flow-v0.2.12",
    "type": "release",
    "app": "flow",
@@ -35275,22 +35304,12 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Flow/releases/tag/v0.1.0"
   },
   {
-   "id": "flow-plan-0-2-13",
-   "type": "roadmap",
-   "app": "flow",
-   "label": "0.2.13 External solver: SU2",
-   "version": "0.2.13",
-   "when": "Next",
-   "text": "Write SU2 cases, run SU2 as a separate program you install, read the results back",
-   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
-  },
-  {
    "id": "flow-plan-0-2-14",
    "type": "roadmap",
    "app": "flow",
    "label": "0.2.14 External solver: OpenFOAM",
    "version": "0.2.14",
-   "when": "Later",
+   "when": "Next",
    "text": "The same for OpenFOAM",
    "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
   },
@@ -35609,6 +35628,42 @@
    "path": "ui/src/view3d.tsx (0.2.11)",
    "text": "Extrude, Revolve and 2D Only; 3D Mesh, Import Mesh, Export .msh; the 3D view (painter's algorithm on a 2D canvas, orbit, pan, zoom, colour by boundary or quality, edges; from 0.2.12 by the solved field, with a plane cut and its legend); the 3D quality panel; the 3D shape's properties and end caps",
    "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/ui/src/view3d.tsx (0.2.11)"
+  },
+  {
+   "id": "flow-file-crates-flow-external-src-su2-0-2-13",
+   "type": "file",
+   "app": "flow",
+   "label": " (0.2.13)",
+   "path": "crates/flow-external/src/su2/ (0.2.13)",
+   "text": "SU2 as a separate program: mod.rs (found under Options, DATUM_SU2, the PATH; its version from --help; the runner with lines streamed, time limit and stop; onto: SU2's answer as Datum Flow's unknowns, the residual for reactions; solve), case.rs (the checks, the .su2 mesh as four straight triangles per element, case.cfg, inlet.dat), read.rs (CSV tables, the restart and history files, printed lines, version), tests.rs (with tests/data/ sample files and a stand-in program)",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/crates/flow-external/src/su2/ (0.2.13)"
+  },
+  {
+   "id": "flow-file-crates-flow-external-examples-su2-case-rs-0-2-13",
+   "type": "file",
+   "app": "flow",
+   "label": "su2_case.rs (0.2.13)",
+   "path": "crates/flow-external/examples/su2_case.rs (0.2.13)",
+   "text": "Exploration: an example's SU2 case written (and solved where SU2 is found), Datum Flow's and SU2's values side by side, at any mesh scale",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/crates/flow-external/examples/su2_case.rs (0.2.13)"
+  },
+  {
+   "id": "flow-file-crates-flow-verify-src-external-rs-0-2-13",
+   "type": "file",
+   "app": "flow",
+   "label": "external.rs (0.2.13)",
+   "path": "crates/flow-verify/src/external.rs (0.2.13)",
+   "text": "Datum Flow against SU2 on the same mesh (cylinder 2D-1, cavity Re 1000): rows only where SU2 is installed, else a Not verified line",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/crates/flow-verify/src/external.rs (0.2.13)"
+  },
+  {
+   "id": "flow-file-ui-src-su2-ts",
+   "type": "file",
+   "app": "flow",
+   "label": "su2.ts",
+   "path": "ui/src/su2.ts",
+   "text": "The solver choice, Write SU2 Case, SU2 Log, Options › SU2 Find; the UI tests' stand-in for SU2_CFD",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/ui/src/su2.ts"
   },
   {
    "id": "flow-file-crates-flow-solve-src-fe-rs",
@@ -37504,6 +37559,96 @@
    "id": "flow-decision-159",
    "type": "decision",
    "app": "flow",
+   "label": "Outside solvers live in their own crate, flow-external…",
+   "date": "0.2.13",
+   "text": "Outside solvers live in their own crate, flow-external (depends on flow-core, -mesh, -solve, -post; used by flow-cli and flow-verify); SU2 in su2/, OpenFOAM to join it in 0.2.14\n\nWhy: The verification rows need the runner and flow-verify cannot use flow-cli; the solver crates stay free of processes and files",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-160",
+   "type": "decision",
+   "app": "flow",
+   "label": "SU2 is given Datum Flow's own mesh node for node: each…",
+   "date": "0.2.13",
+   "text": "SU2 is given Datum Flow's own mesh node for node: each six-node triangle as four straight triangles through its corner and midside nodes (0-3-5, 3-1-4, 5-4-2, 3-4-5), each boundary edge as two lines; points numbered as the nodes\n\nWhy: The simplest sensible way: SU2's answer comes back on the same points with no interpolation, and curved sides keep their midside points on the arcs",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-161",
+   "type": "decision",
+   "app": "flow",
+   "label": "SU2's answer is read into Datum Flow's unknowns: velocities at…",
+   "date": "0.2.13",
+   "text": "SU2's answer is read into Datum Flow's unknowns: velocities at every node, pressures at the corners; fixed values (walls, inlets) are Datum Flow's own, and in a closed region the pressure is shifted so the pinned corner is zero. Forces, flows and pressure drops are worked out from that state with Datum Flow's equations (the residual at the walls' nodes); SU2's own surface forces (CFx, CFy per marker × RefForce × depth, from its history) are listed beside them\n\nWhy: The same Values, views and report as Datum Flow's own answers; tested exact by feeding Datum Flow's own answer through the reader (forces to 10⁻⁸). On the cylinder SU2's own lift is 31% below both, its drag 0.7% low: its wall gradients are cruder than the reactions",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-162",
+   "type": "decision",
+   "app": "flow",
+   "label": "Inlets through SU2's inlet profile file, the speed and…",
+   "date": "0.2.13",
+   "text": "Inlets through SU2's inlet profile file, the speed and direction Datum Flow itself would hold at each node (SPECIFIED_INLET_PROFILE)\n\nWhy: Every profile, formula, table and flow rate maps exactly, with no second implementation of them",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-163",
+   "type": "decision",
+   "app": "flow",
+   "label": "The SU2 case: INC_NAVIER_STOKES, laminar, INC_NONDIM=…",
+   "date": "0.2.13",
+   "text": "The SU2 case: INC_NAVIER_STOKES, laminar, INC_NONDIM= DIMENSIONAL, constant density and viscosity in SI; walls MARKER_HEATFLUX 0 (SU2's no-slip wall), moving walls MOVING_WALL with their speed; symmetry MARKER_SYM; outlets PRESSURE_OUTLET; FDS with MUSCL and no limiter, WEIGHTED_LEAST_SQUARES gradients, implicit Euler at CFL 1000 fixed; converged when the relative residuals of pressure and both velocities have fallen by 10⁸ (REL_RMS_*); at most 20 000 iterations; 1800 s limit; the answer written every 250 iterations (RESTART_ASCII), so a stopped run still has one\n\nWhy: Measured on a 40 × 40 cavity at Re 100 (SU2 8.3.0): Green–Gauss gradients took 1 700 iterations (21 s) whatever the CFL number, least squares 81 (1 s) for the same answer; an absolute residual criterion stalled at 10⁻¹¹. SU2 is not given -t threads: on 4 threads the same case took 56 s against 21 s",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-164",
+   "type": "decision",
+   "app": "flow",
+   "label": "What SU2 is not given, refused by the checks with the reason…",
+   "date": "0.2.13",
+   "text": "What SU2 is not given, refused by the checks with the reason: 3D, heat, flow in time, axisymmetry, solid parts, periodic boundaries, pressure inlets (SU2's holds the total pressure, Datum Flow's the pressure itself), fluids whose viscosity varies; SUPG is a warning (not used)\n\nWhy: Each could be mapped later; heat needs the heat-flux sign and Boussinesq's gravity (SU2's is fixed, Datum Flow's any vector) checked against SU2, and 3D the brick and tetrahedron splits and Setup3 (not cheap enough for this release)",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-165",
+   "type": "decision",
+   "app": "flow",
+   "label": "SU2 is found under File › Options › SU2 (a file or its…",
+   "date": "0.2.13",
+   "text": "SU2 is found under File › Options › SU2 (a file or its folder), then DATUM_SU2, then the PATH; its version from the first line of SU2_CFD --help. It runs in a temporary folder removed after, or in Options › SU2's files (kept). The log is kept in the session (Solve › SU2 Log…), not in the file\n\nWhy: As the Gmsh runner (0.2.11); no console window on Windows",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-166",
+   "type": "decision",
+   "app": "flow",
+   "label": "SolverSettings::external (Own, Su2) and su2 (iterations…",
+   "date": "0.2.13",
+   "text": "SolverSettings::external (Own, Su2) and su2 (iterations, orders, CFL, limit) are left out of the file while default, so earlier files and their stored results keep their fingerprint; switching solver changes the fingerprint and drops the results. A summary solved by SU2 names it (Summary::solver \"SU2 8.3.0\", kept in the file's summary with su2_forces); its history rows are of kind \"SU2\", 10^(SU2's relative log residuals), counted from its first iteration\n\nWhy: Results must never be taken for the other solver's",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-167",
+   "type": "decision",
+   "app": "flow",
+   "label": "A run of SU2 has monitors only at its answer (one value each…",
+   "date": "0.2.13",
+   "text": "A run of SU2 has monitors only at its answer (one value each, not per iteration)\n\nWhy: SU2 prints residuals, not Datum Flow's monitors; working them out needs the answer",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-168",
+   "type": "decision",
+   "app": "flow",
+   "label": "The SU2 comparison rows run only where SU2 is installed…",
+   "date": "0.2.13",
+   "text": "The SU2 comparison rows run only where SU2 is installed; elsewhere they are left out and the report's Not verified says why. Bands are judgements set after the first comparison (cylinder drag 1%, own-force drag 2%, lift 5%, Δp 1%, mass 10⁻³; cavity stream function 10%, centre-line velocities 0.05 of the lid speed)\n\nWhy: A skipped comparison is never a pass; CI and the release build have no SU2. The two methods differ, so mesh-convergence bands do not apply",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-decision-169",
+   "type": "decision",
+   "app": "flow",
    "label": "The window shell was built by a parallel worker session from…",
    "date": "0.1.0",
    "text": "The window shell was built by a parallel worker session from Datum Plan's shell, with a bridge so UI tests drive the real engine\n\nWhy: Speed; the engine and the shell meet only at wire::Out and Op",
@@ -37822,6 +37967,15 @@
    "label": "2026-12-28–29: Session 4, continued (0.2.12…",
    "date": "2026-12-28",
    "text": "· A sub-agent built 0.2.12 on this branch (commits \"0.2.12 (wip)\"), from the research's section D. Engine: flow_solve::three (see Files), flow_post::three, Engine::job3/field3/probes3/values3, three::check3, shell and bridge commands field3, probes3; model: Three::start/end, Probe::z, Profile::Duct, Op::SetCap; checks for 3D; the duct example made the 3D-1Z benchmark (inlet Duct, probes at the benchmark's points). Window: the 3D view's Results colouring, field and cut pickers, the cut's slider, the legend; End caps in the 3D shape's properties; the Duct profile; probes' z; help cards caps3, results3; the 0.2.12 refusals removed.\n· Measured (release, this 4-core machine, other work running at times): the quick 3D rows run in 33 s. 3D-1Z on the example's automatic mesh (3 056 bricks, 68 094 unknowns, 12.1 M nonzeros): 75–80 s, 1.1 GB, 7 iterations, about 69 GMRES iterations per system; c_D 6.585 (+6.5%), c_L −0.030, Δp 0.1735. On the structured family: k = 2 (1 584 bricks, 34 463 unknowns) 47 s iterative, 0.58 GB (68 s and 4.9 GB direct): c_D 6.190334, c_L 0.0095502, Δp 0.179234; k = 3 (6 600 bricks, 151 613 unknowns, 28.4 M nonzeros) 272 s, 2.64 GB, 93 GMRES iterations per system: c_D 6.185419, c_L 0.0094503, Δp 0.174352 (John 2002: 6.1853329, 9.4009839e−3, 0.170826996). 2D-1 extruded one layer with slip caps (bricks of size 0.03, 0.015, 0.0075): c_D 5.321, 5.507, 5.560, c_L 0.0418, 0.0141, 0.0104 (2D values 5.5795, 0.010619), the error falling at about second order on those uniform meshes.\n· The cavity (1 × 1 × 2, Re 1000, graded bricks x = ξ − 0.8 sin(2πξ)/2π, direct solve",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "flow-session-35",
+   "type": "session",
+   "app": "flow",
+   "label": "Session 4, continued (0.2.13 work in progress…",
+   "date": "2026-12-29",
+   "text": "· A sub-agent built 0.2.13 on this branch (commits \"0.2.13 (wip)\"). New crate flow-external (su2/: find, version, run, case, read, onto, solve; unit tests with sample files and a stand-in program). Model: SolverSettings::external, Su2Settings (checked in set_solver and normalize). Engine: Su2Paths, Job runs SU2 when chosen, Summary::solver/su2_forces (file round trip), Values › SU2's own forces, check_at, su2_case, su2_log. Shell and bridge: options su2, su2Folder, commands su2_info, su2_export, export su2_log, su2_paths (bridge). Window: Solve › Solver (Datum Flow, SU2), Write SU2 Case…, SU2 Log…; Solver settings › Solved by (SU2's iterations, residual drop, CFL, time limit); File › Options › SU2 (Find, version) and SU2's files; the Solve badge, results tree, Values lead and PDF report say SU2; help card su2. NOTICE records SU2 (LGPL-2.1) as an optional program never included.\n· SU2 tested: 8.3.0 (the official Linux release binary, run from the session's scratch folder; never in the repository).\n· Measured (release, this 4-core machine; SU2 single-threaded): cylinder 2D-1 on the example mesh: SU2 266 iterations, 51 s (Datum Flow 4 s). c_D: Datum Flow 5.579569, SU2's answer 5.580573 (+0.018%), SU2's own surface force 5.54028 (−0.70%); c_L 0.0105735 against 0.0107984 (+2.1%), SU2's own 0.00728 (−31%); Δp 0.117399 against 0.117636 (+0.20%); SU2's mass residue on Datum Flow's edges 1.9 × 10⁻⁴. Cavity Re 1000 on the example mesh (15 562 points): SU2 244 iterations, 47 s; ψ_min −0.118939 against −0.111692 (−6.1%); on a mesh twice as fine (53 944 points, 495 iterations, 409 s) −0",
    "url": "https://github.com/Edgar-Mendonca/Datum-Flow/blob/HEAD/docs/MEMORY.md"
   }
  ],
@@ -38649,6 +38803,11 @@
   {
    "source": "hub",
    "target": "hub-session-79",
+   "kind": "session"
+  },
+  {
+   "source": "hub",
+   "target": "hub-session-80",
    "kind": "session"
   },
   {
@@ -52452,12 +52611,17 @@
    "kind": "then"
   },
   {
+   "source": "calc-v0.3.1",
+   "target": "calc-v0.3.2",
+   "kind": "then"
+  },
+  {
    "source": "app-calc",
-   "target": "calc-v0.3.1",
+   "target": "calc-v0.3.2",
    "kind": "released"
   },
   {
-   "source": "calc-v0.3.1",
+   "source": "calc-v0.3.2",
    "target": "calc-plan-0-3",
    "kind": "next"
   },
@@ -67667,17 +67831,17 @@
    "kind": "then"
   },
   {
+   "source": "flow-v0.2.12",
+   "target": "flow-v0.2.13",
+   "kind": "then"
+  },
+  {
    "source": "app-flow",
-   "target": "flow-v0.2.12",
+   "target": "flow-v0.2.13",
    "kind": "released"
   },
   {
-   "source": "flow-v0.2.12",
-   "target": "flow-plan-0-2-13",
-   "kind": "next"
-  },
-  {
-   "source": "flow-plan-0-2-13",
+   "source": "flow-v0.2.13",
    "target": "flow-plan-0-2-14",
    "kind": "next"
   },
@@ -67849,6 +68013,26 @@
   {
    "source": "app-flow",
    "target": "flow-file-ui-src-view3d-tsx-0-2-11",
+   "kind": "contains"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-file-crates-flow-external-src-su2-0-2-13",
+   "kind": "contains"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-file-crates-flow-external-examples-su2-case-rs-0-2-13",
+   "kind": "contains"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-file-crates-flow-verify-src-external-rs-0-2-13",
+   "kind": "contains"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-file-ui-src-su2-ts",
    "kind": "contains"
   },
   {
@@ -69883,11 +70067,116 @@
   },
   {
    "source": "flow-decision-159",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-160",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-160",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-161",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-161",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-162",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-162",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-163",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-163",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-164",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-164",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-165",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-165",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "flow-decision-165",
+   "target": "flow-file-crates-flow-mesh-src-three-0-2-11",
+   "kind": "touches"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-166",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-166",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-167",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-167",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-168",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-168",
+   "target": "flow-v0.2.13",
+   "kind": "in"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-decision-169",
+   "kind": "decided"
+  },
+  {
+   "source": "flow-decision-169",
    "target": "flow-v0.1.0",
    "kind": "in"
   },
   {
-   "source": "flow-decision-159",
+   "source": "flow-decision-169",
    "target": "app-plan",
    "kind": "mentions"
   },
@@ -70259,6 +70548,16 @@
   {
    "source": "flow-session-34",
    "target": "flow-v0.2.12",
+   "kind": "shipped"
+  },
+  {
+   "source": "app-flow",
+   "target": "flow-session-35",
+   "kind": "session"
+  },
+  {
+   "source": "flow-session-35",
+   "target": "flow-v0.2.13",
    "kind": "shipped"
   },
   {
