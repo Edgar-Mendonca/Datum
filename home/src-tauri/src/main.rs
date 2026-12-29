@@ -5,12 +5,12 @@
 
 mod sys;
 
-use datum_home_core::{self as core, App, Card, Installed, Release};
+use datum_home_core::{self as core, App, Card, Installed, Release, Settings};
 use serde_json::json;
 use sha2::{Digest, Sha256};
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
 use tauri::{AppHandle, Emitter, Manager};
 
 type R<T> = Result<T, String>;
@@ -58,6 +58,200 @@ fn any_busy() -> bool {
     !BUSY.lock().unwrap_or_else(|e| e.into_inner()).is_empty()
 }
 
+/// Datum Home's own folder (%LOCALAPPDATA%\com.edgarmendonca.datumhome): settings, the log, kept installers.
+static DATA: OnceLock<PathBuf> = OnceLock::new();
+
+fn data_dir() -> PathBuf {
+    DATA.get().cloned().unwrap_or_else(|| std::env::temp_dir().join("DatumHome-data"))
+}
+
+fn now() -> u64 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+/// One line in the log (logs\home.log, on this computer only): every install, update, removal and error. Kept to about 1 MB.
+fn log(line: &str) {
+    let dir = data_dir().join("logs");
+    if std::fs::create_dir_all(&dir).is_err() {
+        return;
+    }
+    let path = dir.join("home.log");
+    if std::fs::metadata(&path).is_ok_and(|m| m.len() > 1 << 20) {
+        let _ = std::fs::rename(&path, dir.join("home.old.log"));
+    }
+    if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(&path) {
+        let _ = writeln!(f, "{}  {line}", core::utc(now()).0);
+    }
+}
+
+fn settings_path() -> PathBuf {
+    data_dir().join("settings.json")
+}
+
+fn load_settings() -> Settings {
+    std::fs::read_to_string(settings_path()).map(|t| Settings::parse(&t)).unwrap_or_default()
+}
+
+/// Datum Home's settings.
+#[tauri::command]
+fn get_settings() -> Settings {
+    load_settings()
+}
+
+/// Saves the settings (written beside, then moved into place) and applies "open when you sign in".
+#[tauri::command]
+fn set_settings(settings: Settings) -> R<Settings> {
+    let s = Settings::parse(&serde_json::to_string(&settings).map_err(|e| e.to_string())?);
+    let before = load_settings();
+    if s.signin != before.signin {
+        sys::set_signin(s.signin)?;
+    }
+    let path = settings_path();
+    std::fs::create_dir_all(data_dir()).map_err(|e| e.to_string())?;
+    let tmp = path.with_extension("json.part");
+    std::fs::write(&tmp, serde_json::to_string_pretty(&s).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+    std::fs::rename(&tmp, &path).map_err(|e| e.to_string())?;
+    Ok(s)
+}
+
+/// Every version of an app that can be installed, newest first (Choose version). Asks GitHub.
+#[tauri::command]
+async fn versions(app: App, tests: bool) -> R<Vec<Release>> {
+    blocking(move || {
+        if !core::repo_ok(&app.repo) {
+            return Err("Unknown repository.".into());
+        }
+        let url = format!("https://api.github.com/repos/{}/releases?per_page=60", app.repo);
+        let list: serde_json::Value = match agent().get(&url).set("Accept", "application/vnd.github+json").call() {
+            Ok(r) => r.into_json().map_err(|e| e.to_string())?,
+            Err(ureq::Error::Status(403 | 429, _)) => return Err("GitHub is busy (rate limit). Try again in a few minutes.".into()),
+            Err(ureq::Error::Status(c, _)) => return Err(format!("GitHub answered {c}. Try again later.")),
+            Err(_) => return Err("Could not reach GitHub. Check your internet connection.".into()),
+        };
+        Ok(core::installable_releases(&list, &app.repo, tests))
+    })
+    .await
+}
+
+/// Shows an installed app's program in Explorer.
+#[tauri::command]
+fn reveal(app: App) -> R<()> {
+    let i = core::find_installed(&app, &sys::installed()).cloned().ok_or(format!("{} is not installed.", app.name))?;
+    sys::reveal(Path::new(&i.exe))
+}
+
+/// Adds a shortcut to an installed app on the desktop.
+#[tauri::command]
+fn shortcut(app: App) -> R<String> {
+    let i = core::find_installed(&app, &sys::installed()).cloned().ok_or(format!("{} is not installed.", app.name))?;
+    let lnk = sys::shortcut(&app.name, &i.exe)?;
+    log(&format!("shortcut {} -> {}", app.name, lnk.display()));
+    Ok(lnk.display().to_string())
+}
+
+/// Where Datum Home keeps things, for the Settings page.
+#[tauri::command]
+fn places() -> serde_json::Value {
+    let d = data_dir();
+    json!({ "data": d.display().to_string(), "log": d.join("logs").join("home.log").display().to_string(),
+            "kept": d.join("installers").display().to_string(), "downloads": std::env::temp_dir().join("DatumHome").display().to_string() })
+}
+
+/// Opens Datum Home's data folder or its log folder in Explorer.
+#[tauri::command]
+fn open_place(which: String) -> R<()> {
+    let d = data_dir();
+    sys::open_folder(&match which.as_str() {
+        "logs" => d.join("logs"),
+        "kept" => d.join("installers"),
+        _ => d,
+    })
+}
+
+fn folder_size(p: &Path) -> u64 {
+    std::fs::read_dir(p).into_iter().flatten().flatten().map(|e| match e.metadata() {
+        Ok(m) if m.is_dir() => folder_size(&e.path()),
+        Ok(m) => m.len(),
+        Err(_) => 0,
+    }).sum()
+}
+
+/// How much space kept installers and leftover downloads take.
+#[tauri::command]
+fn downloads_size() -> u64 {
+    folder_size(&data_dir().join("installers")) + folder_size(&std::env::temp_dir().join("DatumHome"))
+}
+
+/// Removes kept installers and leftover downloads (not while anything is being installed). Returns the bytes freed.
+#[tauri::command]
+fn clear_downloads() -> R<u64> {
+    if any_busy() {
+        return Err("Wait until the apps being installed are done.".into());
+    }
+    let before = downloads_size();
+    let _ = std::fs::remove_dir_all(data_dir().join("installers"));
+    if let Ok(list) = std::fs::read_dir(std::env::temp_dir().join("DatumHome")) {
+        for e in list.flatten().filter(|e| e.path().is_dir()) {
+            let _ = std::fs::remove_dir_all(e.path());
+        }
+    }
+    let freed = before.saturating_sub(downloads_size());
+    log(&format!("cleared downloads: {freed} bytes"));
+    Ok(freed)
+}
+
+/// Windows and every installed Datum app's version, to paste into an issue. Nothing is sent.
+#[tauri::command]
+fn system_info() -> String {
+    let mut lines = vec![format!("Datum Home {}", env!("CARGO_PKG_VERSION")), sys::windows_version()];
+    let mut apps: Vec<Installed> = sys::installed();
+    apps.sort_by(|a, b| a.name.cmp(&b.name));
+    lines.extend(apps.iter().map(|a| format!("{} {}", a.name, a.version)));
+    lines.join("\n")
+}
+
+/// Opens a new GitHub issue in the hub repository with the system details filled in, for the user to read and send.
+#[tauri::command]
+fn report_issue(details: String) -> R<()> {
+    let body = format!("What happened, and what did you expect?\n\n\n---\n{details}");
+    let url = core::issue_url(core::HOME_REPO, "Datum Home: ", &body).ok_or("Unknown repository.")?;
+    sys::browse(&url)
+}
+
+/// Saves the newest installer of each chosen app, with a SHA256SUMS.txt and a READ ME, into a new folder in Downloads,
+/// for a computer without internet; then shows the folder. Returns its path.
+#[tauri::command]
+async fn save_installers(handle: AppHandle, apps: Vec<App>) -> R<String> {
+    blocking(move || {
+        let _job = Job::start("offline", "the installers")?;
+        let (_, date) = core::utc(now());
+        let dir = sys::downloads().join(format!("Datum installers {date}"));
+        std::fs::create_dir_all(&dir).map_err(|e| format!("Could not make the folder: {e}"))?;
+        let mut sums = String::new();
+        let mut names = vec![];
+        for app in &apps {
+            let rel = match app.latest.clone().filter(|r| core::installable(&app.repo, r)) {
+                Some(r) => r,
+                None => latest(&app.repo)?.ok_or(format!("{} has no installer to save yet.", app.name))?,
+            };
+            let (file, want) = download(&handle, "offline", &app.repo, &rel, &dir)?;
+            let name = file.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+            sums.push_str(&format!("{want}  {name}\n"));
+            names.push(format!("{} {}  {name}", app.name, rel.version));
+        }
+        std::fs::write(dir.join("SHA256SUMS.txt"), &sums).map_err(|e| e.to_string())?;
+        let readme = format!(
+            "Datum installers, saved by Datum Home on {date}.\r\n\r\n{}\r\n\r\nTo check a file before you run it, in PowerShell in this folder:\r\n  Get-FileHash .\\<file> -Algorithm SHA256\r\nThe hash must match its line in SHA256SUMS.txt.\r\n\r\nEach installer installs for the current user, with no administrator rights.\r\nMore: https://edgar-mendonca.github.io/Datum/download\r\n",
+            names.join("\r\n")
+        );
+        std::fs::write(dir.join("READ ME.txt"), readme).map_err(|e| e.to_string())?;
+        log(&format!("saved installers for another computer: {}", names.join(", ")));
+        let _ = sys::open_folder(&dir);
+        Ok(dir.display().to_string())
+    })
+    .await
+}
+
 /// A new, empty folder for one download, so two jobs never share a file.
 fn job_dir(id: &str) -> R<PathBuf> {
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
@@ -89,10 +283,11 @@ fn version() -> &'static str {
 /// says which ("site", "saved" or "builtin"). The site (rebuilt every hour) also carries each app's newest release
 /// and Datum Home's own, so a normal check asks GitHub nothing.
 #[tauri::command]
-async fn catalog(handle: AppHandle) -> R<serde_json::Value> {
+async fn catalog(handle: AppHandle, fetch: Option<bool>) -> R<serde_json::Value> {
     let saved = handle.path().app_local_data_dir().ok().map(|d| d.join("home.json"));
     blocking(move || {
-        let fresh = agent().get(core::CATALOG_URL).call().ok().and_then(|r| r.into_string().ok()).filter(|t| core::parse_catalog(t).is_some());
+        // With "check when Datum Home opens" off, the first look uses the saved list and asks nothing.
+        let fresh = fetch.unwrap_or(true).then(|| agent().get(core::CATALOG_URL).call().ok().and_then(|r| r.into_string().ok())).flatten().filter(|t| core::parse_catalog(t).is_some());
         if let (Some(text), Some(path)) = (&fresh, &saved) {
             // Written beside, then moved into place, so a crash never leaves half a file.
             let tmp = path.with_extension("json.part");
@@ -342,7 +537,16 @@ async fn install(handle: AppHandle, app: App, release: Release) -> R<()> {
             }
             still_good(&file, &want)?;
             report(&handle, &app.id, "install", json!({}));
+            log(&format!("install {} {} ({})", app.name, release.version, file.display()));
             sys::run_wait(&file, &["/S"])?;
+            if load_settings().keep {
+                let kept = data_dir().join("installers");
+                if std::fs::create_dir_all(&kept).is_ok() {
+                    if let Some(n) = file.file_name() {
+                        let _ = std::fs::copy(&file, kept.join(n));
+                    }
+                }
+            }
             report(&handle, &app.id, "validate", json!({}));
             let after = core::find_installed(&app, &sys::installed()).cloned();
             match after {
@@ -358,6 +562,10 @@ async fn install(handle: AppHandle, app: App, release: Release) -> R<()> {
             }
         })();
         let _ = std::fs::remove_dir_all(&dir);
+        match &result {
+            Ok(()) => log(&format!("installed {} {}", app.name, release.version)),
+            Err(e) => log(&format!("install {} {} failed: {e}", app.name, release.version)),
+        }
         result
     })
     .await
@@ -379,6 +587,7 @@ async fn uninstall(app: App) -> R<()> {
             args.push("/S".into());
         }
         let args: Vec<&str> = args.iter().map(String::as_str).collect();
+        log(&format!("uninstall {} {}", app.name, i.version));
         sys::run_wait(std::path::Path::new(&prog), &args)?;
         // The uninstaller hands over to a copy of itself and returns at once: wait until Windows no longer lists the app.
         for _ in 0..240 {
@@ -437,6 +646,7 @@ async fn update_home(handle: AppHandle, release: Release) -> R<()> {
     }
     still_good(&file, &want)?;
     report(&handle, "home", "install", json!({}));
+    log(&format!("updating Datum Home to {}", file.display()));
     sys::start_self_update(&file, &dir, &status_file())?;
     handle.exit(0);
     Ok(())
@@ -474,7 +684,18 @@ fn main() {
         }
     });
     tauri::Builder::default()
-        .invoke_handler(tauri::generate_handler![version, catalog, card, running, home_update, install, uninstall, open, open_url, update_home, last_update])
+        .setup(|app| {
+            if let Ok(d) = app.path().app_local_data_dir() {
+                let _ = DATA.set(d);
+            }
+            log(&format!("Datum Home {} opened", env!("CARGO_PKG_VERSION")));
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            version, catalog, card, running, home_update, install, uninstall, open, open_url, update_home, last_update,
+            get_settings, set_settings, versions, reveal, shortcut, places, open_place, downloads_size, clear_downloads,
+            system_info, report_issue, save_installers
+        ])
         .run(tauri::generate_context!())
         .expect("Datum Home could not start");
 }

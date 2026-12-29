@@ -22,7 +22,11 @@ Free and open source (MIT), Windows 10 and 11.
 | What is installed | Windows' list of programs for this user (`HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall`), matched by name and publisher |
 | Install and update | One job per app, one installer at a time. Download into a new folder in the temp folder; the installer and `SHA256SUMS.txt` must come from the same release; check SHA-256, and again just before it runs; run the installer silently (`/S`); refused while the app is open (checked before the download and again before the installer); afterwards Windows must list exactly the new version |
 | Updating Datum Home | Not while an app is being installed. A copy of Datum Home in the download's folder waits for the window to close, runs the checked installer, records how it ended and starts Datum Home again; the window says if it failed |
-| Uninstall | The app's own uninstaller, silently; waits until Windows no longer lists it |
+| Uninstall | The app's own uninstaller, silently, after the user confirms; waits until Windows no longer lists it |
+| Choose version | Every installable release from GitHub's releases API (test versions only when turned on), installed like an update |
+| Settings | `settings.json` in Datum Home's data folder (`%LOCALAPPDATA%\com.edgarmendonca.datumhome`), with the log (`logs\home.log`) and kept installers; "open when you sign in" is a value under `HKCU\…\Run` |
+| Installers for another computer | The newest installers, a `SHA256SUMS.txt` and a READ ME in a new folder in Downloads |
+| Drawings | `ui/src/glyphs.ts` and `glyphs.css`, generated from the site's AppGlyph by `node ui/scripts/glyphs.mjs` after a site build; bundled, never read from the internet |
 
 ## Code
 

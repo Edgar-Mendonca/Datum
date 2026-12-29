@@ -125,6 +125,9 @@ pub struct Release {
     pub size: u64,
     #[serde(default)]
     pub page: String,
+    /// A test version (a pre-release on GitHub).
+    #[serde(default)]
+    pub pre: bool,
 }
 
 /// Reads one release object from the GitHub API. Drafts and releases without a version are ignored.
@@ -148,6 +151,7 @@ pub fn parse_release(rel: &Value) -> Option<Release> {
         sums: find("sha256sums.txt").and_then(|a| a["browser_download_url"].as_str()).map(Into::into),
         size: exe.and_then(|a| a["size"].as_u64()).unwrap_or(0),
         page: rel["html_url"].as_str().unwrap_or("").into(),
+        pre: rel["prerelease"].as_bool().unwrap_or(false),
     })
 }
 
@@ -274,6 +278,157 @@ pub fn card(app: App, installed: Option<Installed>, release: Option<Release>) ->
         (None, _) => Action::Unavailable,
     };
     Card { app, installed, release, action }
+}
+
+/// Every installable release of an app in a GitHub release list, newest first: Datum Home's own (`home-v…`) or an
+/// app's; test versions (pre-releases) only when asked for.
+pub fn installable_releases(list: &Value, repo: &str, tests: bool) -> Vec<Release> {
+    let home = repo == HOME_REPO;
+    let mut out: Vec<Release> = list
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter(|r| tests || !r["prerelease"].as_bool().unwrap_or(false))
+        .filter(|r| r["tag_name"].as_str().is_some_and(|t| t.starts_with("home-v") == home))
+        .filter_map(parse_release)
+        .filter(|r| installable(repo, r))
+        .collect();
+    out.sort_by_key(|r| std::cmp::Reverse(version_key(&r.version)));
+    out
+}
+
+/// Datum Home's settings, saved as settings.json in its own data folder. Anything missing or unreadable takes its default.
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(default)]
+pub struct Settings {
+    /// Apps not installed in their own section below the installed ones.
+    pub group: bool,
+    /// Open Datum Home's window when the user signs in to Windows (it still checks only then).
+    pub signin: bool,
+    /// Check for new versions when Datum Home opens.
+    pub check: bool,
+    /// Show the list of updates (sizes, notes) before Update all.
+    pub review: bool,
+    /// Offer test versions (pre-releases) in Choose version.
+    pub tests: bool,
+    /// "auto", "light" or "dark".
+    pub theme: String,
+    /// "cards" or "list".
+    pub layout: String,
+    /// Show each app's animated drawing on its card.
+    pub drawings: bool,
+    /// Keep installers after installing, to reinstall without downloading.
+    pub keep: bool,
+    /// Show the apps the user hid.
+    pub show_hidden: bool,
+    /// Apps pinned to the top and apps hidden, by id.
+    pub pinned: Vec<String>,
+    pub hidden: Vec<String>,
+}
+
+impl Default for Settings {
+    fn default() -> Self {
+        Settings {
+            group: true,
+            signin: false,
+            check: true,
+            review: true,
+            tests: false,
+            theme: "auto".into(),
+            layout: "cards".into(),
+            drawings: true,
+            keep: false,
+            show_hidden: false,
+            pinned: vec![],
+            hidden: vec![],
+        }
+    }
+}
+
+impl Settings {
+    /// Reads settings.json; a damaged file gives the defaults. Unknown themes and layouts fall back too, and app ids are kept plain.
+    pub fn parse(json: &str) -> Settings {
+        let mut s: Settings = serde_json::from_str(json).unwrap_or_default();
+        if !["auto", "light", "dark"].contains(&s.theme.as_str()) {
+            s.theme = "auto".into();
+        }
+        if !["cards", "list"].contains(&s.layout.as_str()) {
+            s.layout = "cards".into();
+        }
+        let plain = |v: &mut Vec<String>| {
+            v.retain(|id| !id.is_empty() && id.len() <= 32 && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-'));
+            v.dedup();
+        };
+        plain(&mut s.pinned);
+        plain(&mut s.hidden);
+        s
+    }
+}
+
+/// Replaces `%NAME%` in a Windows path (as the registry keeps it) with `lookup(NAME)`; unknown names stay as they are.
+pub fn expand_env(s: &str, lookup: impl Fn(&str) -> Option<String>) -> String {
+    let mut out = String::new();
+    let mut rest = s;
+    while let Some(i) = rest.find('%') {
+        out.push_str(&rest[..i]);
+        let after = &rest[i + 1..];
+        match after.find('%') {
+            Some(j) if j > 0 && after[..j].chars().all(|c| c.is_ascii_alphanumeric() || c == '_') => {
+                match lookup(&after[..j]) {
+                    Some(v) => out.push_str(&v),
+                    None => out.push_str(&rest[i..i + j + 2]),
+                }
+                rest = &after[j + 1..];
+            }
+            _ => {
+                out.push('%');
+                rest = after;
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+/// A UTC time for the log and folder names: (`2026-12-29 08:41:05`, `2026-12-29`), from seconds since 1970.
+pub fn utc(secs: u64) -> (String, String) {
+    let days = (secs / 86_400) as i64;
+    let s = secs % 86_400;
+    // Days to a civil date (Howard Hinnant's algorithm).
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    let y = yoe + era * 400 + i64::from(m <= 2);
+    let date = format!("{y:04}-{m:02}-{d:02}");
+    (format!("{date} {:02}:{:02}:{:02}", s / 3600, s % 3600 / 60, s % 60), date)
+}
+
+/// A link that opens a new GitHub issue in a Datum repository with a title and text filled in (the user reads and sends it).
+pub fn issue_url(repo: &str, title: &str, body: &str) -> Option<String> {
+    if !repo_ok(repo) {
+        return None;
+    }
+    let enc = |s: &str| {
+        s.bytes()
+            .map(|b| match b {
+                b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => (b as char).to_string(),
+                _ => format!("%{b:02X}"),
+            })
+            .collect::<String>()
+    };
+    Some(format!("https://github.com/{repo}/issues/new?title={}&body={}", enc(title), enc(body)))
+}
+
+/// A file or folder name made safe for Windows (`Datum Plan` stays; `a/b:c` → `a-b-c`).
+pub fn safe_name(s: &str) -> String {
+    let out: String = s.chars().map(|c| if c.is_control() || "<>:\"/\\|?*".contains(c) { '-' } else { c }).collect();
+    let out = out.trim().trim_end_matches('.').to_string();
+    if out.is_empty() { "file".into() } else { out }
 }
 
 #[cfg(test)]
@@ -462,6 +617,54 @@ mod tests {
         assert!(!same_version("0.10.1", "0.10.0"));
         assert!(!same_version("", "0.1.0"));
         assert!(newer("0.10.0", "0.9.9") && newer("1.0.0", "1.0.0-rc.1") && !newer("0.9.0", "0.10.0"));
+    }
+
+
+    #[test]
+    fn release_lists() {
+        let repo = "Edgar-Mendonca/Datum-Plan";
+        let mut test = rel("v0.3.0", repo);
+        test["prerelease"] = json!(true);
+        let list = json!([rel("v0.1.0", repo), rel("v0.2.0", repo), test, { "tag_name": "v0.2.5", "draft": false, "assets": [] }]);
+        let all = installable_releases(&list, repo, false);
+        assert_eq!(all.iter().map(|r| r.version.as_str()).collect::<Vec<_>>(), ["0.2.0", "0.1.0"]);
+        let with_tests = installable_releases(&list, repo, true);
+        assert_eq!(with_tests[0].version, "0.3.0");
+        assert!(with_tests[0].pre);
+    }
+
+    #[test]
+    fn settings_file() {
+        let s = Settings::parse("not json");
+        assert_eq!(s, Settings::default());
+        let s = Settings::parse(r#"{"theme":"neon","layout":"list","pinned":["plan","plan","../x",""],"keep":true}"#);
+        assert_eq!((s.theme.as_str(), s.layout.as_str(), s.keep, s.check), ("auto", "list", true, true));
+        assert_eq!(s.pinned, ["plan"]);
+    }
+
+    #[test]
+    fn paths_and_names() {
+        let look = |k: &str| (k == "USERPROFILE").then(|| r"C:\Users\Ed".to_string());
+        assert_eq!(expand_env(r"%USERPROFILE%\Desktop", look), r"C:\Users\Ed\Desktop");
+        assert_eq!(expand_env(r"%NOPE%\x", look), r"%NOPE%\x");
+        assert_eq!(expand_env("100% sure", look), "100% sure");
+        assert_eq!(safe_name("Datum Plan"), "Datum Plan");
+        assert_eq!(safe_name("a/b:c?"), "a-b-c-");
+        assert_eq!(safe_name(" ..."), "file");
+    }
+
+    #[test]
+    fn times() {
+        assert_eq!(utc(0).0, "1970-01-01 00:00:00");
+        assert_eq!(utc(1_798_533_665), ("2026-12-29 08:41:05".to_string(), "2026-12-29".to_string()));
+        assert_eq!(utc(951_782_400).1, "2000-02-29");
+    }
+
+    #[test]
+    fn issue_links() {
+        let u = issue_url("Edgar-Mendonca/Datum", "Datum Home: a problem", "Windows 11\nPlan 0.14.3").unwrap();
+        assert!(u.starts_with("https://github.com/Edgar-Mendonca/Datum/issues/new?title=Datum%20Home%3A%20a%20problem&body=Windows%2011%0APlan"));
+        assert!(issue_url("someone/else", "x", "y").is_none());
     }
 
 }

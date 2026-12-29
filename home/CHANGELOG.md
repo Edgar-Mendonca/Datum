@@ -1,5 +1,18 @@
 # Datum Home changelog
 
+## 0.2.0 — 2026-12-29
+
+A new window: your apps first, a menu on every card, and settings.
+
+- Installed apps come first, then the ones not installed. Each card shows what you have and what is new (0.14.3 → 0.14.14), the app's animated drawing (the same as on the Datum site), its size and date, and that the download is checked with SHA-256.
+- One toolbar: All / Installed / Updates, sort by name, newest release or size, search (Ctrl+K), Update all, Check again, and cards or a compact list.
+- Update all first lists every update with its size and notes; you choose which ones.
+- A "…" menu on every card: release notes, choose a version (with a warning about older versions and newer files), pin to top, hide, show in Explorer, add a desktop shortcut, repair, the app's page, GitHub, all releases, report an issue, and Uninstall (which asks first; your files are kept).
+- Settings (the gear): group apps not installed; open Datum Home when you sign in (off unless you turn it on; it only opens the window); check when it opens; show what's new before updating; test versions; theme (Auto, Light, Dark), cards or list, drawings on or off; keep installers; save installers with their checksums for a computer without internet; clear downloads; show hidden apps; system details for an issue; reset. Saved in Datum Home's own folder.
+- A log on this computer only (Settings › Open log): every install, update, removal and error.
+- Help and feedback: report a problem with your system details filled in, for you to read and send. Nothing is sent by itself.
+- Still: no account, no tracking, nothing in the background, checks only when you open it, and your files are never touched.
+
 ## 0.1.9 — 2026-12-29
 
 Safer installs and updates, from an outside review of Datum Home.

@@ -4,7 +4,7 @@
 #[cfg(windows)]
 use datum_home_core as core;
 use datum_home_core::Installed;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 #[cfg(windows)]
 const NO_WINDOW: u32 = 0x0800_0000; // CREATE_NO_WINDOW
@@ -195,4 +195,113 @@ fn pid_alive(pid: &str) -> bool {
         .output()
         .map(|o| String::from_utf8_lossy(&o.stdout).contains(&format!("\"{pid}\"")))
         .unwrap_or(false)
+}
+
+/// A folder of the user's from Windows' list (it may be moved, e.g. into OneDrive): "Desktop", or the Downloads folder's id.
+#[cfg(windows)]
+fn shell_folder(name: &str) -> Option<PathBuf> {
+    use winreg::{enums::HKEY_CURRENT_USER, RegKey};
+    let key = RegKey::predef(HKEY_CURRENT_USER).open_subkey(r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders").ok()?;
+    let raw: String = key.get_value(name).ok()?;
+    let path = PathBuf::from(core::expand_env(&raw, |k| std::env::var(k).ok()));
+    path.is_dir().then_some(path)
+}
+
+/// The user's Downloads folder (else their profile folder).
+#[cfg(windows)]
+pub fn downloads() -> PathBuf {
+    shell_folder("{374DE290-123F-4565-9164-39C4925E467B}")
+        .or_else(|| std::env::var("USERPROFILE").ok().map(|p| PathBuf::from(p).join("Downloads")))
+        .unwrap_or_else(std::env::temp_dir)
+}
+
+#[cfg(not(windows))]
+pub fn downloads() -> PathBuf {
+    std::env::temp_dir()
+}
+
+/// Shows a file selected in Explorer.
+#[cfg(windows)]
+pub fn reveal(path: &Path) -> Result<(), String> {
+    use std::os::windows::process::CommandExt;
+    if !path.exists() {
+        return Err("That file is no longer there.".into());
+    }
+    // Windows paths cannot contain quotes, so the path can be quoted safely.
+    std::process::Command::new("explorer").raw_arg(format!("/select,\"{}\"", path.display())).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// Opens a folder in Explorer.
+#[cfg(windows)]
+pub fn open_folder(path: &Path) -> Result<(), String> {
+    std::fs::create_dir_all(path).map_err(|e| e.to_string())?;
+    std::process::Command::new("explorer").arg(path).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// Puts a shortcut to an app on the user's desktop. Returns where it went.
+#[cfg(windows)]
+pub fn shortcut(name: &str, exe: &str) -> Result<PathBuf, String> {
+    let target = Path::new(exe);
+    if !target.is_file() {
+        return Err("The app's program was not found. Repair it first.".into());
+    }
+    let desk = shell_folder("Desktop").ok_or("Your desktop folder was not found.")?;
+    let lnk = desk.join(format!("{}.lnk", core::safe_name(name)));
+    let mut link = mslnk::ShellLink::new(target).map_err(|e| e.to_string())?;
+    link.set_working_dir(target.parent().map(|p| p.display().to_string()));
+    link.set_icon_location(Some(exe.to_string()));
+    link.set_name(Some(name.to_string()));
+    link.create_lnk(&lnk).map_err(|e| format!("Could not add the shortcut: {e}"))?;
+    Ok(lnk)
+}
+
+/// Opens Datum Home when the user signs in (a value under HKCU\…\Run), or stops doing so.
+#[cfg(windows)]
+pub fn set_signin(on: bool) -> Result<(), String> {
+    use winreg::{enums::HKEY_CURRENT_USER, RegKey};
+    let (key, _) = RegKey::predef(HKEY_CURRENT_USER).create_subkey(r"Software\Microsoft\Windows\CurrentVersion\Run").map_err(|e| e.to_string())?;
+    if on {
+        let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+        key.set_value("Datum Home", &format!("\"{}\"", exe.display())).map_err(|e| e.to_string())
+    } else {
+        match key.delete_value("Datum Home") {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.to_string()),
+            _ => Ok(()),
+        }
+    }
+}
+
+/// "Windows 11 Pro 24H2 (build 26100)" for the system details.
+#[cfg(windows)]
+pub fn windows_version() -> String {
+    use winreg::{enums::HKEY_LOCAL_MACHINE, RegKey};
+    let Ok(k) = RegKey::predef(HKEY_LOCAL_MACHINE).open_subkey(r"SOFTWARE\Microsoft\Windows NT\CurrentVersion") else { return "Windows".into() };
+    let get = |v: &str| k.get_value::<String, _>(v).unwrap_or_default();
+    let (mut name, build) = (get("ProductName"), get("CurrentBuild"));
+    // Windows 11 still calls itself Windows 10 here; the build number tells them apart.
+    if build.parse::<u32>().is_ok_and(|b| b >= 22000) {
+        name = name.replace("Windows 10", "Windows 11");
+    }
+    format!("{name} {} (build {build})", get("DisplayVersion")).trim().to_string()
+}
+
+#[cfg(not(windows))]
+pub fn reveal(_: &Path) -> Result<(), String> {
+    Err("This works on Windows.".into())
+}
+#[cfg(not(windows))]
+pub fn open_folder(_: &Path) -> Result<(), String> {
+    Err("This works on Windows.".into())
+}
+#[cfg(not(windows))]
+pub fn shortcut(_: &str, _: &str) -> Result<PathBuf, String> {
+    Err("This works on Windows.".into())
+}
+#[cfg(not(windows))]
+pub fn set_signin(_: bool) -> Result<(), String> {
+    Ok(())
+}
+#[cfg(not(windows))]
+pub fn windows_version() -> String {
+    std::env::consts::OS.to_string()
 }
