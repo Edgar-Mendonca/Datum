@@ -29,7 +29,12 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
 ---
 <div class="hero-in">
   <div class="left">
-    <h1 id="hero-title" class="title">Datum<span class="sq" aria-hidden="true"></span></h1>
+    <h1 id="hero-title" class="title"><span class="word"><span class="d">D<svg class="hat" viewBox="0 0 100 80" aria-hidden="true" data-hat hidden>
+      <path class="cone" d="M14 60C22 34 46 10 78 9c11 0 17 9 13 19-10-4-20-1-24 6-3 6-3 15-2 26z" />
+      <path class="shade" d="M67 34c-3 6-3 15-2 26h-9c0-13 4-24 11-26z" />
+      <rect class="fur" x="6" y="54" width="70" height="17" rx="8.5" />
+      <circle class="fur" cx="90" cy="30" r="9" />
+    </svg></span>atum</span><span class="sq" aria-hidden="true"></span></h1>
     <p class="tools">Tools to <span class="say it" data-say aria-live="off">{cycle[0].text}</span></p>
     <p class="lead">Desktop software for technical work: scheduling and project control, data analysis and graphs, materials selection, system simulation and control, engineering calculations, finite-element and pipe stress analysis, fluid flow simulation, intelligent P&IDs, 3D plant layout, and more on the way. Open source; your files stay on your computer.</p>
     <div class="btns">
@@ -49,6 +54,8 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
 </div>
 
 <script>
+  // The festive season (1 December to 6 January, the visitor's own date): a Santa hat on the D of "Datum".
+  { const d = new Date(), m = d.getMonth(); if (m === 11 || (m === 0 && d.getDate() <= 6)) document.querySelector<SVGElement>("[data-hat]")?.removeAttribute("hidden"); }
   const quad = document.querySelector<HTMLElement>("[data-quad]");
   const say = document.querySelector<HTMLElement>("[data-say]");
   if (quad && say) {
@@ -79,6 +86,16 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
   .left { gap: 22px; }
   .title { margin: 0; font: 700 clamp(58px, 7.2vw, 96px)/.95 var(--display); letter-spacing: -.04em; display: flex; align-items: flex-end; gap: .08em; }
   .sq { width: .2em; height: .2em; background: var(--amber); margin-bottom: .1em; }
+  /* The Santa hat, tilted on the D's top-left corner (shown only in the festive season, by the script). */
+  .d { position: relative; display: inline-block; }
+  .hat { position: absolute; left: -.1em; top: -.23em; width: .62em; height: auto; transform: rotate(-16deg); transform-origin: 30% 90%; pointer-events: none; overflow: visible; }
+  .hat[hidden] { display: none; }
+  .hat .cone { fill: #D62839; }
+  .hat .shade { fill: #A61B2B; }
+  .hat .fur { fill: #FBFBF8; stroke: #D9D9D4; stroke-width: 1.5; }
+  .title:hover .hat { animation: wobble .9s var(--ease); }
+  @keyframes wobble { 30% { transform: rotate(-24deg); } 60% { transform: rotate(-10deg); } }
+  @media (prefers-reduced-motion: reduce) { .title:hover .hat { animation: none; } }
   .tools { margin: 0; font: 600 clamp(26px, 3vw, 38px)/1.15 var(--display); letter-spacing: -.02em; min-height: 1.2em; }
   /* the changing phrase keeps the serif italic in blue here (the hero only) */
   .tools .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
