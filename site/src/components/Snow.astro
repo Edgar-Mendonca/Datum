@@ -1,0 +1,63 @@
+---
+// Seasonal snow: small flakes drifting down in the side margins, outside the page's framed column, from December to February
+// (the visitor's own date). One canvas behind the page (the column covers it), never taking clicks; off when the visitor asks
+// for less motion or the margins are too narrow (phones), paused while the tab is hidden. A few six-armed crystals among the dots.
+---
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<script>
+  const m = new Date().getMonth();
+  const canvas = document.getElementById("snow") as HTMLCanvasElement | null;
+  if (canvas && (m === 11 || m <= 1) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ctx = canvas.getContext("2d")!;
+    type F = { x: number; y: number; r: number; vy: number; vx: number; ph: number; spin: number; a: number; star: boolean };
+    let w = 0, h = 0, dpr = 1, flakes: F[] = [], run = true, last = performance.now(), L = 0, R = 0;
+    // A place in the left or right margin, in proportion to their widths.
+    const side = () => { const a = Math.max(0, L), b = Math.max(0, w - R), u = Math.random() * (a + b); return u < a ? u : R + (u - a); };
+    const make = (top: boolean): F => {
+      const star = Math.random() < 0.12, r = star ? 3 + Math.random() * 3 : 0.8 + Math.random() * 1.8;
+      return { x: side(), y: top ? -10 - Math.random() * h * 0.2 : Math.random() * h, r, vy: 14 + r * 9 + Math.random() * 12,
+        vx: -6 + Math.random() * 12, ph: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.6, a: 0.35 + Math.random() * 0.5, star };
+    };
+    const size = () => {
+      dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight;
+      const f = document.querySelector("main .frame")?.getBoundingClientRect();
+      L = f ? f.left : 0; R = f ? f.right : w;
+      canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = L < 40 && w - R < 40 ? 0 : Math.round(Math.min(70, ((L + w - R) * h) / 6000));
+      while (flakes.length < n) flakes.push(make(false));
+      flakes.length = n;
+    };
+    const colour = () => document.documentElement.dataset.theme === "dark" ? "230, 237, 245" : "120, 150, 185";
+    const draw = (t: number) => {
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      ctx.clearRect(0, 0, w, h);
+      const c = colour();
+      for (const f of flakes) {
+        f.ph += dt; f.y += f.vy * dt; f.x += (f.vx + Math.sin(f.ph) * 10) * dt;
+        if (f.y > h + 10 || f.x < -20 || f.x > w + 20 || (f.x > L + 6 && f.x < R - 6)) Object.assign(f, make(true));
+        ctx.globalAlpha = f.a;
+        if (!f.star) { ctx.fillStyle = `rgb(${c})`; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); continue; }
+        // A small six-armed crystal.
+        ctx.strokeStyle = `rgb(${c})`; ctx.lineWidth = 1; ctx.lineCap = "round";
+        ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.ph * f.spin);
+        for (let k = 0; k < 6; k++) {
+          ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -f.r * 2);
+          ctx.moveTo(0, -f.r * 1.2); ctx.lineTo(f.r * 0.5, -f.r * 1.6); ctx.moveTo(0, -f.r * 1.2); ctx.lineTo(-f.r * 0.5, -f.r * 1.6); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+      if (run) requestAnimationFrame(draw);
+    };
+    size(); canvas.hidden = false;
+    addEventListener("resize", size);
+    document.addEventListener("visibilitychange", () => { run = !document.hidden; if (run) { last = performance.now(); requestAnimationFrame(draw); } });
+    requestAnimationFrame(draw);
+  } else if (canvas) canvas.remove();
+</script>
+
+<style>
+  /* Behind everything: the framed column's paper covers it, so the snow shows only in the margins. */
+  #snow { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: -1; }
+</style>

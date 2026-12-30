@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://edgar-mendonca.github.io/Datum/sitemap.xml

@@ -2,10 +2,14 @@
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Snow from "../components/Snow.astro";
 import { familyLogo } from "../lib/github";
 
-interface Props { title: string; description: string; footer?: boolean }
-const { title, description, footer = true } = Astro.props;
+interface Props { title: string; description: string; footer?: boolean; image?: string }
+const { title, description, footer = true, image } = Astro.props;
+// The picture shown when a page is shared (in a chat or on social media): the page's own, else the site's.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const card = new URL(image ?? `${base}/social.png`, Astro.site).href;
 ---
 <!doctype html>
 <html lang="en">
@@ -17,6 +21,8 @@ const { title, description, footer = true } = Astro.props;
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content={card} />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
   <link rel="icon" href={familyLogo} type="image/svg+xml" />
   <meta name="theme-color" content="#F2F1EE" media="(prefers-color-scheme: light)" />
@@ -47,5 +53,6 @@ const { title, description, footer = true } = Astro.props;
   <Header />
   <main id="main"><slot /></main>
   {footer && <Footer />}
+  <Snow />
 </body>
 </html>

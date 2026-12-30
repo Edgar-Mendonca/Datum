@@ -30,7 +30,7 @@ const notes = (html: string, summary: string) => {
 const hist = appHistory(a.id);
 const ch = { downloads: change(hist, "downloads"), releases: change(hist, "releases") };
 const sp = { downloads: spark(hist, "downloads"), releases: spark(hist, "releases"), stars: spark(hist, "stars") };
-const since = (c: { by: number; days: number } | null) => c && c.days > 0 ? `+${fmtNum(c.by)} in ${c.days === 7 ? "the last 7 days" : `${c.days} days`}` : "";
+const since = (c: { by: number; days: number } | null) => c && c.days > 0 ? `${c.by < 0 ? "−" : "+"}${fmtNum(Math.abs(c.by))} in ${c.days === 7 ? "the last 7 days" : `${c.days} days`}` : "";
 const iss = a.issues;
 const wkTop = iss ? Math.max(4, Math.ceil(Math.max(...iss.weeks.flatMap(w => [w.opened, w.closed])) * 1.15 / 4) * 4) : 4;
 const rw = releaseWeeks(a.releases);
@@ -41,15 +41,15 @@ const TOP = 6; // highlights shown before "Show all"
 // Sections that have something to show, numbered in order.
 const secs = [
   ["overview", "Overview", true],
-  ["activity", "Activity", !!a.stats],
   ["features", "What it does", a.highlights.length > 0],
   ["screens", "Screens", a.shots.length > 0],
+  ["activity", "Activity", !!a.stats],
   ["roadmap", "Roadmap", a.roadmap.length > 0],
   ["releases", "Releases", recent.length > 0],
 ].filter(s => s[2]).map(([id, t], i) => ({ id: id as string, t: t as string, n: String(i + 1).padStart(2, "0") }));
 const sec = (id: string) => secs.find(s => s.id === id)!;
 ---
-<Base title={`${a.name}: ${a.tagline.split(":")[0].replace(/\.$/, "")}`} description={`${a.tagline} For ${a.for.charAt(0).toLowerCase()}${a.for.slice(1)}`}>
+<Base title={`${a.name}: ${a.tagline.split(":")[0].replace(/\.$/, "")}`} image={a.shots[0] ? `${base}/${a.shots[0].file}` : undefined} description={`${a.tagline} For ${a.for.charAt(0).toLowerCase()}${a.for.slice(1)}`}>
   <div style={`--c:var(--${a.id}, ${a.accent})`}>
     <!-- Hero: the name, what it is for, download; the app's drawing on the right. -->
     <section id="top" class="ruled" aria-labelledby="app-title" data-rail>
@@ -83,7 +83,7 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
         <div class="bar glass mono"><span><b>{sec("overview").n}</b> / Overview</span><span class="r">{short(a)} in a minute</span></div>
         <div class="ov">
           <div class="pad ov-text">
-            <h2 id="ov-h" class="h2">What <span class="it">{a.name}</span> is</h2>
+            <h2 id="ov-h" class="h2">About <span class="it">{a.name}.</span></h2>
             {a.about.length ? a.about.map(p => <p>{p}</p>) : <p>{a.tagline}</p>}
           </div>
           {a.steps.length > 0 && (
@@ -94,6 +94,41 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
         </div>
       </div>
     </section>
+
+    {a.highlights.length > 0 && (
+      <section id="features" class="ruled" aria-labelledby="ft-h" data-rail>
+        <div class="frame">
+          <div class="bar glass mono"><span><b>{sec("features").n}</b> / What it does</span><span class="r">From the app's own summary</span></div>
+          <h2 id="ft-h" class="sr">What it does</h2>
+          <ul class="feats">
+            {a.highlights.slice(0, TOP).map((h, k) => <li class="reveal"><span class="mono">{String.fromCharCode(65 + k)}</span><p>{h}</p></li>)}
+          </ul>
+          {a.highlights.length > TOP && (
+            <details class="more-feats">
+              <summary class="mono">Show all {a.highlights.length} <span aria-hidden="true">+</span></summary>
+              <ul class="feats">{a.highlights.slice(TOP).map((h, k) => <li><span class="mono">{k + TOP < 26 ? String.fromCharCode(65 + k + TOP) : k + TOP + 1}</span><p>{h}</p></li>)}</ul>
+            </details>
+          )}
+        </div>
+      </section>
+    )}
+
+    {a.shots.length > 0 && (
+      <section id="screens" class="ruled" aria-labelledby="sc-h" data-rail>
+        <div class="frame">
+          <div class="bar glass mono"><span><b>{sec("screens").n}</b> / Screens</span><span class="r">The app as it is today</span></div>
+          <h2 id="sc-h" class="sr">Screens</h2>
+          <div class:list={["shots", { one: a.shots.length === 1 }]}>
+            {a.shots.map((s, k) => (
+              <figure class="reveal">
+                <a href={s.raw}><img src={`${base}/${s.file}`} width="1440" height="900" alt={s.alt} loading={k ? "lazy" : "eager"} decoding="async" /></a>
+                <figcaption class="mono">{String(k + 1).padStart(2, "0")} · {s.alt.replace(`${a.name}: `, "")}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
 
     {a.stats && (
       <section id="activity" class="ruled uc" aria-labelledby="ac-h" data-rail>
@@ -160,41 +195,6 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
                 <div class="wk-x mono" aria-hidden="true">{rw.map((w, i) => <span>{i % 2 === 0 ? wk(w.start) : ""}</span>)}</div>
               </div>
             </figure>
-          </div>
-        </div>
-      </section>
-    )}
-
-    {a.highlights.length > 0 && (
-      <section id="features" class="ruled" aria-labelledby="ft-h" data-rail>
-        <div class="frame">
-          <div class="bar glass mono"><span><b>{sec("features").n}</b> / What it does</span><span class="r">From the app's own summary</span></div>
-          <h2 id="ft-h" class="sr">What it does</h2>
-          <ul class="feats">
-            {a.highlights.slice(0, TOP).map((h, k) => <li class="reveal"><span class="mono">{String.fromCharCode(65 + k)}</span><p>{h}</p></li>)}
-          </ul>
-          {a.highlights.length > TOP && (
-            <details class="more-feats">
-              <summary class="mono">Show all {a.highlights.length} <span aria-hidden="true">+</span></summary>
-              <ul class="feats">{a.highlights.slice(TOP).map((h, k) => <li><span class="mono">{k + TOP < 26 ? String.fromCharCode(65 + k + TOP) : k + TOP + 1}</span><p>{h}</p></li>)}</ul>
-            </details>
-          )}
-        </div>
-      </section>
-    )}
-
-    {a.shots.length > 0 && (
-      <section id="screens" class="ruled" aria-labelledby="sc-h" data-rail>
-        <div class="frame">
-          <div class="bar glass mono"><span><b>{sec("screens").n}</b> / Screens</span><span class="r">The app as it is today</span></div>
-          <h2 id="sc-h" class="sr">Screens</h2>
-          <div class:list={["shots", { one: a.shots.length === 1 }]}>
-            {a.shots.map((s, k) => (
-              <figure class="reveal">
-                <a href={s.raw}><img src={`${base}/${s.file}`} width="1440" height="900" alt={s.alt} loading={k ? "lazy" : "eager"} decoding="async" /></a>
-                <figcaption class="mono">{String(k + 1).padStart(2, "0")} · {s.alt.replace(`${a.name}: `, "")}</figcaption>
-              </figure>
-            ))}
           </div>
         </div>
       </section>
@@ -321,8 +321,7 @@ const sec = (id: string) => secs.find(s => s.id === id)!;
   .shots:not(.one) figure:last-child:nth-child(odd) { grid-column: 1 / -1; padding-inline: max(var(--pad), calc((100% - 640px) / 2)); }
   .shots figure { display: grid; gap: 10px; padding: clamp(16px, 2.6vw, 32px); align-content: start;
     background-color: color-mix(in srgb, var(--c) 6%, var(--paper));
-    background-image: linear-gradient(color-mix(in srgb, var(--c) 12%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--c) 12%, transparent) 1px, transparent 1px);
-    background-size: 24px 24px; }
+    background-image: radial-gradient(ellipse 80% 70% at 50% 40%, color-mix(in srgb, var(--c) 9%, transparent), transparent 75%); }
   .shots img { width: 100%; border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line)); box-shadow: 0 20px 40px -30px rgb(12 26 43 / .5); transition: transform .5s var(--ease); }
   .shots a:hover img { transform: translateY(-3px); }
   .shots figcaption { color: var(--muted); font-size: 10.5px; }

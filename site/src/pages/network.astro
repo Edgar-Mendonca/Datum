@@ -6,9 +6,10 @@ const brain = await loadBrain();
 const count = (t: string) => brain.nodes.filter(n => n.type === t).length;
 const types = Object.entries(brain.types).filter(([t]) => count(t));
 const apps = [...brain.apps, { id: "hub", name: "Family (shared)", accent: "#F2B233", repo: "" }];
-// The page reads the graph from this JSON; the list below the canvas is the same data as text.
-const data = JSON.stringify({ types: brain.types, colors: TYPE_COLOR, anchors: ANCHOR, apps: brain.apps, nodes: brain.nodes, edges: brain.edges }).replace(/</g, "\\u003c");
-const byType = types.map(([t, name]) => ({ t, name, nodes: brain.nodes.filter(n => n.type === t).sort((a, b) => (a.app ?? "").localeCompare(b.app ?? "") || a.label.localeCompare(b.label)) }));
+// The page loads the graph from network-graph.json after it appears (it is large); the list below the canvas is the
+// same data as text, filled in when a kind is opened.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const byType = types.map(([t, name]) => ({ t, name, n: count(t) }));
 ---
 <Base title="The Datum network" description="Every Datum app, design rule, technology, source file, decision, release and plan, as one interactive map." footer={false}>
   <section class="stage" aria-label="The Datum network">
@@ -65,16 +66,16 @@ const byType = types.map(([t, name]) => ({ t, name, nodes: brain.nodes.filter(n 
       <h2 id="list-h" class="sr">The network as a list</h2>
       <div class="cols pad">
         {byType.map(g => (
-          <details>
-            <summary><i style={`--k:${TYPE_COLOR[g.t]}`}></i>{g.name} <span class="mono muted">{g.nodes.length}</span></summary>
-            <ul>{g.nodes.map(n => <li><b>{n.label}</b>{n.app && n.app !== "hub" && <span class="mono muted"> · {n.app}</span>}{n.text && <p>{n.text.slice(0, 220)}{n.text.length > 220 ? "…" : ""}</p>}</li>)}</ul>
+          <details data-list={g.t}>
+            <summary><i style={`--k:${TYPE_COLOR[g.t]}`}></i>{g.name} <span class="mono muted">{g.n}</span></summary>
+            <ul><li class="mono muted">Loading…</li></ul>
           </details>
         ))}
       </div>
     </div>
   </section>
 
-  <script type="application/json" id="brain" set:html={data}></script>
+  <div id="brain" data-src={`${base}/network-graph.json`} hidden></div>
 </Base>
 
 <script>

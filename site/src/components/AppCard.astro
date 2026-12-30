@@ -1,0 +1,113 @@
+---
+// One app as a card in Datum Home's style: a strip with the version and GitHub, the icon, name and tagline, square
+// badges, the Stats badges, the app's animated drawing, the size and checksum line, Download, About and a "…" menu
+// (a <details>, so it works without JavaScript). The homepage's toolbar filters, sorts and searches these cards
+// by their data- attributes; with `list` they show as rows (the Download page).
+import AppGlyph from "./AppGlyph.astro";
+import Stats from "./Stats.astro";
+import { statusOf, fmtDate, fmtSize, type App } from "../lib/github";
+import { GROUP_OF, groupName } from "../data/groups";
+interface Props { a: App; stats?: boolean }
+const { a, stats = true } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const gh = `https://github.com/${a.repo}`;
+const status = statusOf(a);
+const v = a.latest;
+---
+<article class="acard" id={`app-${a.id}`} style={`--c:var(--${a.id}, ${a.accent})`} aria-labelledby={`${a.id}-name`}
+  data-group={GROUP_OF[a.id] ?? ""} data-name={a.name} data-find={`${a.name} ${a.tagline} ${groupName(a.id)}`.toLowerCase()} data-date={v?.date ?? ""} data-size={v?.size ?? 0}>
+  <div class="strip mono">
+    <span>{v ? `v${v.version}` : "Coming soon"}</span>{v && <span class="dim">· {fmtDate(v.date)}</span>}
+    <span class="grow"></span><a href={gh}>GitHub ↗</a>
+  </div>
+  <div class="cbody">
+    <div class="txt">
+      <div class="who">
+        <img src={a.logo} width="40" height="40" alt="" />
+        <div><h3 id={`${a.id}-name`}><a href={`${base}/apps/${a.id}`}>{a.name}</a></h3><p>{a.tagline}</p></div>
+      </div>
+      <div class="badges mono">
+        <span class:list={["badge", status.toLowerCase().replace(/\s+/g, "-")]}>{status}</span>
+        {groupName(a.id) && <span class="badge">{groupName(a.id)}</span>}
+      </div>
+      {stats && a.stats && <Stats stats={a.stats} repo={a.repo} size="sm" />}
+      {v && <p class="meta">{v.size ? `Download ${fmtSize(v.size)} · ` : ""}released {fmtDate(v.date)}</p>}
+      {v?.sha && <p class="trust mono"><i></i>SHA-256 {v.sha.slice(0, 8)}… · built by GitHub Actions</p>}
+    </div>
+    <a class="draw" href={`${base}/apps/${a.id}`} tabindex="-1" aria-hidden="true"><AppGlyph id={a.id} logo={a.logo} /></a>
+  </div>
+  <div class="acts">
+    {v ? <a class="btn acc main" href={v.download}>Download{v.size ? <span class="dim"> · {fmtSize(v.size)}</span> : null}</a> : <span class="btn main" aria-disabled="true">Coming soon</span>}
+    <a class="btn" href={`${base}/apps/${a.id}`}>About</a>
+    <details class="more">
+      <summary class="btn sq" aria-label={`More for ${a.name}`}>…</summary>
+      <div class="menu" role="menu">
+        <a role="menuitem" href={`${base}/apps/${a.id}#releases`}>Release notes</a>
+        <a role="menuitem" href={`${base}/apps/${a.id}#screens`}>Screens</a>
+        <a role="menuitem" href={`${base}/verification#v-${a.id}`}>How it is checked</a>
+        <hr />
+        <a role="menuitem" href={gh}>GitHub repository <span>↗</span></a>
+        <a role="menuitem" href={`${gh}/releases`}>All releases <span>↗</span></a>
+        {v?.sums && <a role="menuitem" href={v.sums}>Checksums (SHA256SUMS.txt) <span>↗</span></a>}
+        <a role="menuitem" href={`${gh}/issues/new`}>Report an issue <span>↗</span></a>
+      </div>
+    </details>
+  </div>
+</article>
+
+<style>
+  .acard { background: var(--card); border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); display: grid; grid-template-rows: auto 1fr auto; box-shadow: inset 0 3px 0 var(--c); transition: background-color .3s; }
+  .acard:hover { background: color-mix(in srgb, var(--c) 3%, var(--card)); }
+  .acard[hidden] { display: none; }
+  .strip { display: flex; align-items: center; gap: 8px; padding: 11px 18px 10px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; color: var(--ink); }
+  .strip .dim { color: var(--muted); }
+  .strip .grow { flex: 1; }
+  .strip a { color: var(--muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .strip a:hover { color: var(--c); }
+  .cbody { display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 16px; padding: 16px 18px 14px; }
+  .who { display: flex; gap: 12px; align-items: flex-start; }
+  .who img { width: 40px; height: 40px; flex: none; }
+  .who h3 { margin: 0; font: 600 19px/1.2 var(--display); letter-spacing: -.015em; }
+  .who h3 a:hover { color: var(--c); }
+  .who p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 10px; }
+  .badge { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--line-2); padding: 2px 6px; color: var(--muted); }
+  .badge.alpha { color: #8A5A00; border-color: currentColor; background: color-mix(in srgb, var(--amber) 14%, var(--card)); }
+  .badge.stable { color: #1F7A4D; border-color: currentColor; }
+  :root[data-theme="dark"] .badge.alpha { color: #F0B450; }
+  :root[data-theme="dark"] .badge.stable { color: #4CC38A; }
+  .meta { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+  .trust { margin: 4px 0 0; font-size: 10.5px; color: var(--muted); letter-spacing: .04em; display: flex; gap: 6px; align-items: center; }
+  .trust i { width: 7px; height: 7px; background: #1F7A4D; flex: none; }
+  .draw { border: 1px solid var(--line); background: var(--paper); align-self: start; display: block; transition: border-color .3s; }
+  .acard:hover .draw { border-color: var(--c); }
+  .draw :global(.glyph) { background: var(--paper); }
+  .acts { display: flex; gap: 8px; padding: 0 18px 18px; align-items: center; position: relative; }
+  .acts .main { flex: 1; }
+  .btn.acc { background: var(--c); border-color: var(--c); color: #fff; }
+  .btn.acc:hover { background: var(--ink); border-color: var(--ink); }
+  :root[data-theme="dark"] .btn.acc { color: #0B1119; }
+  :root[data-theme="dark"] .btn.acc:hover { color: var(--on-ink); }
+  .btn .dim { opacity: .75; font-weight: 400; }
+  .btn.sq { width: 40px; padding: 0; justify-content: center; }
+  .more { position: relative; }
+  .more summary { list-style: none; cursor: pointer; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more[open] summary { background: var(--ink); color: var(--on-ink); }
+  .menu { position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 20; min-width: 250px; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 18px 40px -18px rgb(12 26 43 / .5); padding: 6px 0; display: grid; }
+  .menu a { display: flex; gap: 10px; padding: 8px 16px; font-size: 13.5px; color: var(--ink); }
+  .menu a span { margin-left: auto; color: var(--muted); font: 500 11px var(--mono); }
+  .menu a:hover, .menu a:focus-visible { background: var(--bg); outline: none; }
+  .menu hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+  /* rows (the Download page, or the list view) */
+  :global(.list) > .acard { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; box-shadow: inset 3px 0 0 var(--c); }
+  :global(.list) > .acard .strip, :global(.list) > .acard .draw, :global(.list) > .acard .meta, :global(.list) > .acard :global(.stats) { display: none; }
+  :global(.list) > .acard .cbody { grid-template-columns: 1fr; padding: 12px 18px; }
+  :global(.list) > .acard .badges { margin: 8px 0 0; }
+  :global(.list) > .acard .acts { padding: 12px 18px; }
+  :global(.list) > .acard .acts .main { flex: none; min-width: 170px; }
+  @media (max-width: 640px) {
+    .cbody { grid-template-columns: 1fr; } .draw { display: none; }
+    :global(.list) > .acard { grid-template-columns: 1fr; } :global(.list) > .acard .acts { padding: 0 18px 14px; }
+  }
+</style>

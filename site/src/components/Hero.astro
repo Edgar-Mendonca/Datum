@@ -1,30 +1,29 @@
 ---
-// The hero: "Datum" and "Tools to <phrase>" on the left; on the right one animated drawing per app: two columns up to four apps,
-// three columns for five to eight, four columns from nine (rows fill left to right; the last row may be short, e.g. 4 + 4 + 2).
-// Up to four, the datum is the amber square where the tiles meet. The italic phrase changes by itself every few seconds and the tile of its
-// app lights up; hovering or focusing a tile shows that app's phrase until the pointer leaves, then the cycle goes on.
+// The hero (the user's design, session 56): "Datum." and "Tools to" with the changing phrase in blue serif italic, the lead and two
+// buttons on the left; on the right one tile per app with its icon and name (five columns for nine or ten apps; rows fill left
+// to right and the last row may be short). The phrase changes by itself every few seconds and its app's tile lights up (the
+// icon lifts on a soft glow of the app's colour, a line in the app's colour under its name); hovering or focusing a tile shows
+// that app's phrase until the pointer leaves, then the cycle goes on. Tiles open the app's page.
 import type { App } from "../lib/github";
-import AppGlyph from "./AppGlyph.astro";
 interface Props { apps: App[] }
 const { apps } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const short = (a: App) => a.name.replace(/^Datum /, "");
 
-// What each app does, in the words of the changing phrase, and the tile's caption. Apps not listed get their tagline.
-const say: Record<string, { cap: string; phrases: string[] }> = {
-  plan: { cap: "Schedule and track", phrases: ["plan projects.", "track progress."] },
-  plot: { cap: "Analyse and graph", phrases: ["analyse data.", "fit curves."] },
-  atlas: { cap: "Select materials", phrases: ["choose materials.", "map properties."] },
-  sim: { cap: "Model and simulate", phrases: ["simulate systems.", "tune control loops."] },
-  calc: { cap: "Calculate and check", phrases: ["write calculations.", "check designs."] },
-  mesh: { cap: "Analyse stresses", phrases: ["analyse stresses.", "mesh parts."] },
-  pipe: { cap: "Pipe stress analysis", phrases: ["analyse piping.", "check pipe stresses."] },
-  schema: { cap: "Intelligent P&IDs", phrases: ["draw P&IDs.", "check the plant."] },
-  layout: { cap: "3D plant layout", phrases: ["lay out plants.", "route pipes in 3D."] },
-  flow: { cap: "Fluid flow (CFD)", phrases: ["simulate fluid flow.", "trace streamlines."] },
+// What each app does, in the words of the changing phrase. Apps not listed get their tagline.
+const say: Record<string, string[]> = {
+  plan: ["plan projects.", "track progress."],
+  plot: ["analyse data.", "fit curves."],
+  atlas: ["choose materials.", "map properties."],
+  sim: ["simulate systems.", "tune control loops."],
+  calc: ["write calculations.", "check designs."],
+  mesh: ["analyse stresses.", "mesh parts."],
+  pipe: ["analyse piping.", "check pipe stresses."],
+  schema: ["draw P&IDs.", "check the plant."],
+  layout: ["lay out plants.", "route pipes in 3D."],
+  flow: ["simulate fluid flow.", "trace streamlines."],
 };
-const tiles = apps.slice(0, 16).map(a => ({ a, cap: say[a.id]?.cap ?? a.tagline, phrases: say[a.id]?.phrases ?? [`${a.tagline.split(":")[0].replace(/\.$/, "").toLowerCase()}.`] }));
-const twelve = tiles.length > 8;
+const tiles = apps.slice(0, 15).map(a => ({ a, phrases: say[a.id] ?? [`${a.tagline.split(":")[0].replace(/\.$/, "").toLowerCase()}.`] }));
+const cols = tiles.length <= 4 ? 2 : tiles.length <= 6 ? 3 : tiles.length <= 8 ? 4 : 5;
 // The phrase cycle takes the first phrase of every app, then the second, so the tiles take turns.
 const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, text: t.phrases[k] }] : []));
 ---
@@ -39,17 +38,13 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
     </div>
   </div>
 
-  <div class:list={["quad", { three: tiles.length > 4 && !twelve, twelve }]} data-quad data-cycle={JSON.stringify(cycle)}>
-    {tiles.map(({ a, cap }, i) => (
-      <Fragment>
-        <a class:list={["q", { on: i === 0 }]} href={`${base}/apps/${a.id}`} data-q={i} style={`--c:var(--${a.id}, ${a.accent})`} aria-label={`${a.name}: ${cap}`}>
-          <span class="q-top mono"><img src={a.logo} width="18" height="18" alt="" /><b>{short(a)}</b><span class="arrow" aria-hidden="true">→</span></span>
-          <AppGlyph id={a.id} logo={a.logo} />
-          <span class="q-cap mono">{cap}</span>
-        </a>
-      </Fragment>
+  <div class="icons" style={`--cols:${cols}`} data-quad data-cycle={JSON.stringify(cycle)}>
+    {tiles.map(({ a }, i) => (
+      <a class:list={["q", { on: i === 0 }]} href={`${base}/apps/${a.id}`} data-q={i} style={`--c:var(--${a.id}, ${a.accent})`} aria-label={`${a.name}: ${a.tagline}`}>
+        <span class="ic"><img src={a.logo} width="96" height="96" alt="" /></span>
+        <span class="nm">{a.name}</span>
+      </a>
     ))}
-    {tiles.length <= 4 && <span class="origin" aria-hidden="true"></span>}
   </div>
 </div>
 
@@ -79,39 +74,37 @@ const cycle = [0, 1].flatMap(k => tiles.flatMap((t, i) => t.phrases[k] ? [{ i, t
 </script>
 
 <style>
-  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
-
-  .left { display: grid; gap: 22px; justify-items: start; }
-  .title { font: 600 clamp(56px, 7vw, 92px)/.95 var(--display); letter-spacing: -.035em; display: flex; align-items: flex-end; gap: .08em; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding-block: clamp(24px, 4vw, 56px); }
+  .left { display: grid; gap: 28px; justify-items: start; }
+  .left { gap: 22px; }
+  .title { margin: 0; font: 700 clamp(58px, 7.2vw, 96px)/.95 var(--display); letter-spacing: -.04em; display: flex; align-items: flex-end; gap: .08em; }
   .sq { width: .2em; height: .2em; background: var(--amber); margin-bottom: .1em; }
-  .tools { font: 600 clamp(26px, 3vw, 38px)/1.15 var(--display); letter-spacing: -.02em; min-height: 1.2em; }
+  .tools { margin: 0; font: 600 clamp(26px, 3vw, 38px)/1.15 var(--display); letter-spacing: -.02em; min-height: 1.2em; }
+  /* the changing phrase keeps the serif italic in blue here (the hero only) */
+  .tools .it { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
   .say { font-size: 1.12em; display: inline-block; }
   .say.in { animation: swap .5s var(--ease); }
-  @keyframes swap { from { opacity: 0; transform: translateY(.3em); filter: blur(3px); } }
-  .lead { max-width: 48ch; }
+  @keyframes swap { from { opacity: .25; transform: translateY(.2em); filter: blur(2px); } }
+  .lead { max-width: 52ch; font-size: clamp(16px, 1.35vw, 19px); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
 
-  /* Four tiles in a square; the datum square sits where they meet. */
-  .quad { justify-self: end; width: min(100%, 540px); position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start; }
-  .q { display: grid; background: var(--card); border: 1px solid var(--line); transition: border-color .25s, box-shadow .25s, transform .25s var(--ease); }
-  .q :global(.glyph) { background: var(--paper); border-block: 1px solid var(--line); }
-  .q-top, .q-cap { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 10.5px; letter-spacing: .1em; white-space: nowrap; overflow: hidden; }
-  .q-top b { color: var(--ink); font-weight: 600; }
-  .q-top .arrow { margin-left: auto; color: var(--c); opacity: 0; transform: translateX(-4px); transition: opacity .25s, transform .25s var(--ease); }
-  .q-cap { color: var(--muted); font-size: 9.5px; }
-  .q.on, .q:hover { border-color: var(--c); box-shadow: 0 14px 30px -22px rgb(12 26 43 / .55), inset 0 2px 0 var(--c); transform: translateY(-2px); }
-  .q.on .q-cap, .q:hover .q-cap { color: var(--c); }
-  .q.on .arrow, .q:hover .arrow { opacity: 1; transform: none; }
-  .q:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
-  .quad.three { width: min(100%, 600px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .quad.three .q-top, .quad.three .q-cap { padding: 6px 8px; letter-spacing: .06em; }
-  .quad.three .q-cap { font-size: 9px; }
-  .quad.twelve { width: min(100%, 700px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .quad.twelve .q-top, .quad.twelve .q-cap { padding: 5px 7px; letter-spacing: .05em; }
-  .quad.twelve .q-top { font-size: 9.5px; }
-  .quad.twelve .q-cap { font-size: 8.5px; }
-  .origin { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; background: var(--amber); outline: 4px solid var(--bg); pointer-events: none; }
+  .icons { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(18px, 2.6vw, 36px) clamp(10px, 1.6vw, 24px); }
+  .q { display: grid; justify-items: center; gap: 14px; text-decoration: none; outline: none; }
+  .ic { position: relative; width: min(100%, 120px); aspect-ratio: 1; display: grid; place-items: center; transition: transform .35s var(--ease); }
+  /* the soft light of the app's colour behind its icon */
+  .ic::before { content: ""; position: absolute; inset: 8%; border-radius: 28%; background: var(--c); filter: blur(22px); opacity: 0; transform: translateY(10%) scale(.8); transition: opacity .35s, transform .35s var(--ease); }
+  .ic img { position: relative; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgb(12 26 43 / .10)); transition: filter .35s; }
+  .nm { position: relative; font: 500 clamp(12px, 1.1vw, 15px) var(--mono); color: var(--muted); white-space: nowrap; padding-bottom: 8px; transition: color .25s; }
+  .nm::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 0; height: 3px; background: var(--c); transform: translateX(-50%); transition: width .35s var(--ease); }
+  .q.on .ic, .q:hover .ic, .q:focus-visible .ic { transform: translateY(-8px); }
+  .q.on .ic::before, .q:hover .ic::before, .q:focus-visible .ic::before { opacity: .38; transform: translateY(14%) scale(1); }
+  .q.on .ic img, .q:hover .ic img { filter: drop-shadow(0 14px 18px color-mix(in srgb, var(--c) 30%, transparent)); }
+  .q.on .nm, .q:hover .nm, .q:focus-visible .nm { color: var(--ink); }
+  .q.on .nm::after, .q:hover .nm::after, .q:focus-visible .nm::after { width: 58%; }
+  .q:focus-visible .nm { outline: 2px solid var(--c); outline-offset: 4px; }
+  :global(:root[data-theme="dark"]) .q.on .ic::before, :global(:root[data-theme="dark"]) .q:hover .ic::before { opacity: .5; }
 
-  @media (max-width: 960px) { .hero-in { grid-template-columns: 1fr; } .quad { justify-self: stretch; width: 100%; } }
-  @media (max-width: 560px) { .quad.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } .quad.twelve { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 420px) { .quad { gap: 6px; } .q-top, .q-cap { padding: 6px 7px; letter-spacing: .05em; } .q-cap { font-size: 8.5px; } }
+  @media (max-width: 1000px) { .hero-in { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .icons { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px 6px; } .q { gap: 6px; } .nm { font-size: 9.5px; white-space: normal; text-align: center; line-height: 1.25; } .nm::after { height: 2px; } }
+  @media (prefers-reduced-motion: reduce) { .say.in, .ic, .ic::before { animation: none; transition: none; } }
 </style>

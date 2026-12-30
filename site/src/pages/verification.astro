@@ -1,0 +1,93 @@
+---
+// How the apps are checked: for each app, its tests, what is checked against what, its report, and what is not checked yet.
+import Base from "../layouts/Base.astro";
+import Rail from "../components/Rail.astro";
+import { loadAll, fmtDate } from "../lib/github";
+import { CHECKS, REVIEWED } from "../data/checks";
+
+const apps = (await loadAll()).filter(a => CHECKS[a.id]);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="How the Datum apps are checked" description="For each Datum app: its automated tests, what is checked against published or real-world references, its verification report, and what is not checked yet.">
+  <section id="top" class="ruled" aria-labelledby="v-title" data-rail>
+    <div class="frame pad graph">
+      <p class="mono kick">Checks</p>
+      <h1 id="v-title" class="title">How the apps <span class="it">are checked.</span></h1>
+      <p class="lead">Every app has its own engine with automated tests, run on every change. Where an answer is known (a textbook case, a published benchmark, a real project), the app is checked against it, and what is not checked yet is listed too. These are the developers' own checks: they are not a certification, and they do not replace your engineering judgement.</p>
+      <p class="mono fine">Reviewed {fmtDate(REVIEWED)} from each app's repository · the apps change faster than this page</p>
+    </div>
+  </section>
+
+  <section id="apps" class="ruled" aria-labelledby="v-apps" data-rail>
+    <div class="frame">
+      <div class="bar glass mono"><span><b>01</b> / App by app</span><span class="r">Tests · checked against · not yet</span></div>
+      <h2 id="v-apps" class="sr">App by app</h2>
+      <div class="rows">
+        {apps.map(a => {
+          const c = CHECKS[a.id];
+          return (
+            <article class="row reveal" style={`--c:var(--${a.id}, ${a.accent})`} aria-labelledby={`v-${a.id}`}>
+              <div class="who">
+                <img src={a.logo} width="32" height="32" alt="" />
+                <div>
+                  <h3 id={`v-${a.id}`}><a href={`${base}/apps/${a.id}`}>{a.name}</a></h3>
+                  <p class="mono muted">{c.tests}</p>
+                  {c.report && <p class="mono rep">Report: {c.report}</p>}
+                </div>
+              </div>
+              <div>
+                <p class="mono lab">Checked</p>
+                <ul class="ok">{c.checked.map(x => <li>{x}</li>)}</ul>
+              </div>
+              <div>
+                <p class="mono lab">Not yet</p>
+                <ul class="no">{c.notYet.map(x => <li>{x}</li>)}</ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="ruled" aria-labelledby="v-how" data-rail>
+    <div class="frame graph">
+      <div class="bar glass mono"><span><b>02</b> / The method</span><span class="r">The same for every app</span></div>
+      <div class="pad">
+        <h2 id="v-how" class="h2">Checked, <span class="it">not claimed.</span></h2>
+        <ol class="how">
+          <li><b>Engine first.</b> The calculations live in a separate engine with unit tests; the window only shows what the engine computes.</li>
+          <li><b>Known answers.</b> Hand-worked cases, published benchmarks and reference values, each with its source and the tolerance it must meet.</li>
+          <li><b>Real work.</b> Real plans, drawings and data sets from people who use the apps; their reports become fixes and tests.</li>
+          <li><b>Every release.</b> The tests run in public on GitHub Actions; installers are published with their SHA-256 checksums.</li>
+        </ol>
+        <p class="muted">Found a wrong answer? <a href="https://github.com/Edgar-Mendonca/Datum/issues/new">Report it</a> with the input and the value you expected: it becomes a test.</p>
+      </div>
+    </div>
+  </section>
+  <Rail items={[["top", "Checks"], ["apps", "App by app"], ["how", "The method"]]} />
+</Base>
+
+<style>
+  .kick { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .title { font: 600 clamp(44px, 6vw, 76px)/1 var(--display); letter-spacing: -.03em; margin: 10px 0 14px; }
+  .lead { max-width: 70ch; }
+  .fine { font-size: 10.5px; letter-spacing: .06em; color: var(--muted); }
+  .rows { display: grid; }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.1fr); gap: 28px; padding: 22px var(--pad, 32px); border-bottom: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--c); }
+  .who { display: flex; gap: 12px; align-items: flex-start; }
+  .who h3 { margin: 0 0 4px; font-size: 18px; }
+  .who h3 a { color: var(--ink); }
+  .who p { margin: 0; font-size: 11.5px; }
+  .rep { color: var(--c); margin-top: 6px !important; }
+  .lab { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; }
+  li { position: relative; padding-left: 18px; }
+  .ok li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; background: var(--c); }
+  .no li { color: var(--muted); }
+  .no li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border: 1px solid var(--muted); }
+  .how { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; padding-left: 1.2em; max-width: 1000px; }
+  .how b { color: var(--ink); }
+  .pad a { color: var(--ink); border-bottom: 1px solid var(--line-2); }
+  @media (max-width: 900px) { .row { grid-template-columns: 1fr; gap: 14px; } .how { grid-template-columns: 1fr; } }
+</style>

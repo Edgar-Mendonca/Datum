@@ -12,12 +12,12 @@ const short = sha ? `${sha.slice(0, 8)}…${sha.slice(-6)}` : "";
         <b>Is it safe?</b> Every installer is built in public by GitHub Actions from its public source and published with its SHA-256 checksum;
         Datum Home checks it before it runs anything. The installers are not code-signed yet, so Windows may ask you to confirm,
         and a few virus scanners that judge a file by its shape can flag a new unsigned installer. Compare the checksum with the file
-        you downloaded, or read the public scan report.
+        you downloaded, or look it up on VirusTotal (a report shows only if the file has been scanned there).
       </p>
     )}
     <p class="mono line">
       <span title={sha}>SHA-256 <span class="hash">{short}</span></span>
-      <a href={`https://www.virustotal.com/gui/file/${sha}`} rel="noopener">Scan report</a>
+      <a href={`https://www.virustotal.com/gui/file/${sha}`} rel="noopener" title="Opens VirusTotal's page for this checksum. It shows a report only if the file has been scanned there; it is not a guarantee.">Look up on VirusTotal</a>
       {sums && <a href={sums}>Checksums</a>}
     </p>
   </div>

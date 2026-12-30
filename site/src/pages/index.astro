@@ -3,8 +3,8 @@ import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Rail from "../components/Rail.astro";
 import Safe from "../components/Safe.astro";
-import Stats from "../components/Stats.astro";
-import AppGlyph from "../components/AppGlyph.astro";
+import AppCard from "../components/AppCard.astro";
+import { GROUPS } from "../data/groups";
 import { loadAll, loadHome, latestPerApp, statusOf, fmtDate, fmtSize, familyLogo, totals, cadence, fmtNum, history, change, spark, loadHub, familyIssues } from "../lib/github";
 
 const apps = await loadAll();
@@ -24,7 +24,7 @@ const cad = cadence(apps);
 const hist = history();
 const ch = { downloads: change(hist, "downloads"), releases: change(hist, "releases"), stars: change(hist, "stars") };
 const sp = { downloads: spark(hist, "downloads"), releases: spark(hist, "releases"), stars: spark(hist, "stars") };
-const since = (c: { by: number; days: number } | null) => c && c.days > 0 ? `+${fmtNum(c.by)} in ${c.days === 7 ? "the last 7 days" : `${c.days} days`}` : "";
+const since = (c: { by: number; days: number } | null) => c && c.days > 0 ? `${c.by < 0 ? "−" : "+"}${fmtNum(Math.abs(c.by))} in ${c.days === 7 ? "the last 7 days" : `${c.days} days`}` : "";
 // Downloads over time (all apps, from zero): a 100 × 100 plot stretched to the box, with the labels in HTML so they stay readable.
 const dMax = hist.length ? Math.max(...hist.map(d => d.downloads)) : 0;
 const step = dMax > 0 ? Math.pow(10, Math.floor(Math.log10(dMax / 2))) * (dMax / 2 / Math.pow(10, Math.floor(Math.log10(dMax / 2))) > 5 ? 5 : dMax / 2 / Math.pow(10, Math.floor(Math.log10(dMax / 2))) > 2 ? 2 : 1) : 1;
@@ -67,51 +67,60 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
         <h2 id="apps-h" class="h2"><span class="words">{words("Tools that work the same way, for every").map(w => <span>{w}</span>)}</span><span class="rot it" aria-hidden="true"><span>project.</span><span>dataset.</span><span>material.</span><span>next idea.</span></span><span class="sr">project.</span></h2>
         <p class="lead">Each app does one kind of technical work well. They share one window, one ribbon, one help system and one updater, so learning one means knowing them all.</p>
       </div>
-      <!-- The apps as cards in one grid with shared borders: the window, the app's animated drawing over its corner, the badges.
-           Datum Home and "What should come next?" take the last cells. -->
-      <div class="cards">
-        {apps.map(a => (
-          <article id={`app-${a.id}`} class="card reveal" style={`--c:var(--${a.id}, ${a.accent})`} aria-labelledby={`${a.id}-name`}>
-            <a class="card-shot" href={`${base}/apps/${a.id}`} tabindex="-1" aria-hidden="true">
-              {a.shots[0]
-                ? <img src={`${base}/${a.shots[0].file}`} width="1440" height="900" alt="" loading="lazy" decoding="async" />
-                : <span class="noshot"></span>}
-              <span class="card-glyph"><AppGlyph id={a.id} logo={a.logo} /></span>
-            </a>
-            <div class="card-body">
-              <div class="card-head">
-                <img src={a.logo} width="30" height="30" alt="" />
-                <h3 id={`${a.id}-name`} class="card-name"><a href={`${base}/apps/${a.id}`}>{a.name}</a></h3>
-                <span class:list={["badge", "mono", statusOf(a).toLowerCase().replace(/\s+/g, "-")]}>{statusOf(a)}</span>
+      <!-- The apps as cards in Datum Home's style (AppCard), with the same toolbar: show a kind of work, sort, search,
+           cards or list. Without JavaScript every card shows and the toolbar stays hidden. -->
+      <div class="tools" data-tools hidden>
+        <div class="seg mono" role="group" aria-label="Show">
+          <button type="button" aria-pressed="true" data-group="all">All</button>
+          {GROUPS.map(([k, t]) => <button type="button" aria-pressed="false" data-group={k}>{t}</button>)}
+        </div>
+        <label class="sort mono">Sort <select data-sort><option value="name">Name (A–Z)</option><option value="date">Newest release</option><option value="size">Download size</option></select></label>
+        <span class="grow"></span>
+        <label class="find"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          <input type="search" placeholder="Search apps" aria-label="Search apps" data-find autocomplete="off" /></label>
+        <div class="seg mono" role="group" aria-label="Layout">
+          <button type="button" aria-pressed="true" data-view="cards" title="Cards">▦</button><button type="button" aria-pressed="false" data-view="list" title="List">☰</button>
+        </div>
+      </div>
+      <div class="cards" data-cards>
+        {apps.map(a => <AppCard a={a} />)}
+      </div>
+      <p class="none mono" data-none hidden>No app matches.</p>
+      <!-- Datum Home, with a picture of its window, and "What should come next?" -->
+      <div class="cards tail">
+        <article class="homecard" style="--c:var(--em)" aria-labelledby="home-name">
+          <div class="strip mono"><span>{home ? `v${home.version}` : "Datum Home"}</span>{home && <span class="dim">· {fmtDate(home.date)}</span>}<span class="grow"></span><span class="rec">Recommended</span></div>
+          <div class="hbody">
+            <div class="htxt">
+              <div class="who"><img src={familyLogo} width="40" height="40" alt="" /><div><h3 id="home-name">Datum Home</h3><p>One window to install, update, open and remove every Datum app. It checks for new versions when you open it, never in the background, and runs an installer only after its SHA-256 matches.</p></div></div>
+              <ul class="ticks">
+                <li>Your apps first, with what is new in each</li>
+                <li>Update all, after a list of what changes</li>
+                <li>Installers for a computer without internet</li>
+              </ul>
+              <Safe compact sha={home?.sha} sums={home?.sums} />
+              <div class="btns">
+                {home ? <a class="btn btn-solid" href={home.download}>Download Datum Home{home.size ? <span class="dim"> · {fmtSize(home.size)}</span> : null}</a> : <span class="btn btn-line" aria-disabled="true">Coming soon</span>}
+                <a class="btn btn-line" href={`${base}/download`}>All downloads</a>
               </div>
-              <p class="card-tag">{a.tagline}</p>
-              {a.stats && <Stats stats={a.stats} repo={a.repo} size="sm" />}
-              <p class="mono card-links">
-                {a.latest ? <a href={a.latest.download}>Download{a.latest.size ? ` · ${fmtSize(a.latest.size)}` : ""}</a> : <span>Coming soon</span>}
-                <a href={`${base}/apps/${a.id}`}>About {a.name.replace(/^Datum /, "")} →</a>
-                <a href={`https://github.com/${a.repo}/issues/new`}>Report an issue</a>
-              </p>
             </div>
-          </article>
-        ))}
-        <article class="card extra reveal" style="--c:var(--em)" aria-labelledby="home-name">
-          <div class="card-body">
-            <div class="card-head"><img src={familyLogo} width="30" height="30" alt="" /><h3 id="home-name" class="card-name">Datum Home</h3>{home && <span class="mono muted vtag">v{home.version}</span>}</div>
-            <p class="card-tag">One small window to install, update, open and remove every Datum app. It checks for new versions when you open it.</p>
-            <Safe compact sha={home?.sha} sums={home?.sums} />
-            <div class="btns">
-              {home
-                ? <a class="btn btn-solid" href={home.download}>Get Datum Home{home.size ? <span class="dim">{fmtSize(home.size)}</span> : null}</a>
-                : <span class="btn btn-line" aria-disabled="true">Coming soon</span>}
-              <a class="btn btn-line" href="https://github.com/Edgar-Mendonca/Datum/tree/HEAD/home">Source</a>
-            </div>
+            <a class="shot" href={`${base}/download`} tabindex="-1" aria-hidden="true">
+              <img class="lt" src={`${base}/home-window.webp`} width="1860" height="1170" alt="" loading="lazy" decoding="async" />
+              <img class="dk" src={`${base}/home-window-dark.webp`} width="1860" height="1170" alt="" loading="lazy" decoding="async" />
+            </a>
           </div>
         </article>
-        <article class="card extra reveal" style="--c:var(--amber)" aria-labelledby="next-name">
-          <div class="card-body">
-            <h3 id="next-name" class="card-name">What should come next?</h3>
-            <p class="card-tag">Suggest a tool for the family, or tell us what your field is missing.</p>
-            <div class="btns"><a class="btn btn-line" href="https://github.com/Edgar-Mendonca/Datum/issues/new">Suggest an app</a></div>
+        <article class="nextcard" style="--c:var(--amber)" aria-labelledby="next-name">
+          <div class="strip mono"><span>Next app</span><span class="grow"></span><a href="https://github.com/Edgar-Mendonca/Datum/issues">Ideas on GitHub ↗</a></div>
+          <div class="nbody">
+            <svg class="slot" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="10" y="10" width="100" height="100" rx="26" />
+              <path d="M60 40v40M40 60h40" />
+              <path class="dia" d="M92 22l7 7-7 7-7-7z" />
+            </svg>
+            <h3 id="next-name">What should come next?</h3>
+            <p>Suggest a tool for the family, or tell us what your field is missing. Every app started as an idea like this.</p>
+            <a class="btn btn-line" href="https://github.com/Edgar-Mendonca/Datum/issues/new">Suggest an app</a>
           </div>
         </article>
       </div>
@@ -123,7 +132,8 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
     <div class="frame graph">
       <div class="bar glass mono"><span><b>02</b> / Built the same way</span><span class="r">Engine · window · release · memory</span></div>
       <div class="pad sec-intro">
-        <h2 id="built-h" class="h2 words">{words("One method for every app.").map(w => <span>{w}</span>)}</h2>
+        <h2 id="built-h" class="h2">One method <span class="it">for every app.</span></h2>
+        <p class="lead">Each app is built, checked and released the same way, so what you learn in one carries over to the next.</p>
       </div>
       <ol class="steps">
         <li class="reveal"><span class="mono">A · Engine</span><h3 class="h3">Calculation first</h3><p class="muted">Every app has its own engine in a pure Rust crate, with unit tests. The window only shows what the engine computes.</p>
@@ -142,11 +152,14 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
   <section id="releases" class="ruled" aria-labelledby="rel-h" data-rail>
     <div class="frame">
       <div class="bar glass mono"><span><b>03</b> / Latest releases</span><span class="r">The newest of each app</span></div>
-      <h2 id="rel-h" class="sr">Latest releases</h2>
+      <div class="pad sec-intro">
+        <h2 id="rel-h" class="h2">Small releases, <span class="it">often.</span></h2>
+        <p class="lead">The newest release of each app and what it changed. Every app updates itself from inside its window.</p>
+      </div>
       <ol class="rel">
         {recent.map(r => (
           <li class="reveal" style={`--c:var(--${r.app}, ${r.accent})`}>
-            <span class="mono rel-app">{r.name}</span>
+            <span class="mono rel-app"><img src={apps.find(a => a.id === r.app)?.logo} width="22" height="22" alt="" loading="lazy" />{r.name}</span>
             <a class="rel-v mono" href={r.url}>v{r.version}</a>
             <time class="mono muted" datetime={r.date}>{fmtDate(r.date)}</time>
             <span class="rel-sum">{r.summary || "See the release notes."}</span>
@@ -162,7 +175,7 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
     <div class="frame graph">
       <div class="bar glass mono"><span><b>04</b> / In use</span><span class="r">From GitHub · read {readAt}</span></div>
       <div class="pad sec-intro">
-        <h2 id="use-h" class="h2 words">{words("Built in the open, used every day.").map(w => <span>{w}</span>)}</h2>
+        <h2 id="use-h" class="h2">Built in the open, <span class="it">used every day.</span></h2>
         <p class="lead">Every number here comes from the public Datum repositories (each app, and the hub with Datum Home) and their releases, read when the site is built.</p>
       </div>
       <dl class="figs">
@@ -290,6 +303,50 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
 </Base>
 
 
+<script>
+  // The apps toolbar, as in Datum Home: show one kind of work, sort, search, and cards or list (remembered in this browser).
+  const tools = document.querySelector<HTMLElement>("[data-tools]");
+  const grid = document.querySelector<HTMLElement>("[data-cards]");
+  if (tools && grid) {
+    tools.hidden = false;
+    const cards = [...grid.querySelectorAll<HTMLElement>(".acard")];
+    const none = document.querySelector<HTMLElement>("[data-none]");
+    const find = tools.querySelector<HTMLInputElement>("[data-find]")!;
+    const sort = tools.querySelector<HTMLSelectElement>("[data-sort]")!;
+    let group = "all";
+    const show = () => {
+      const q = find.value.trim().toLowerCase();
+      let n = 0;
+      for (const c of cards) { const on = (group === "all" || c.dataset.group === group) && (!q || (c.dataset.find ?? "").includes(q)); c.hidden = !on; if (on) n++; }
+      if (none) none.hidden = n > 0;
+      const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+        name: (a, b) => (a.dataset.name ?? "").localeCompare(b.dataset.name ?? ""),
+        date: (a, b) => (b.dataset.date ?? "").localeCompare(a.dataset.date ?? ""),
+        size: (a, b) => Number(b.dataset.size) - Number(a.dataset.size),
+      };
+      [...cards].sort(by[sort.value]).forEach(c => grid.append(c));
+    };
+    const view = (v: string) => {
+      grid.classList.toggle("list", v === "list");
+      tools.querySelectorAll<HTMLButtonElement>("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+      try { localStorage.setItem("datum-view", v); } catch {}
+    };
+    tools.addEventListener("click", e => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button"); if (!b) return;
+      if (b.dataset.group) { group = b.dataset.group; tools.querySelectorAll<HTMLButtonElement>("[data-group]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); show(); }
+      if (b.dataset.view) view(b.dataset.view);
+    });
+    find.addEventListener("input", show);
+    sort.addEventListener("change", show);
+    try { const v = localStorage.getItem("datum-view"); if (v === "list") view(v); } catch {}
+    // One "…" menu open at a time; a click elsewhere or Escape closes it.
+    const menus = [...grid.querySelectorAll<HTMLDetailsElement>("details.more")];
+    menus.forEach(d => d.addEventListener("toggle", () => { if (d.open) menus.forEach(o => o !== d && (o.open = false)); }));
+    document.addEventListener("click", e => menus.forEach(d => { if (d.open && !d.contains(e.target as Node)) d.open = false; }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") menus.forEach(d => { if (d.open) { d.open = false; d.querySelector("summary")?.focus(); } }); });
+  }
+</script>
+
 <style>
   .hero .frame.pad { padding-block: clamp(48px, 7vw, 96px); }
 
@@ -303,55 +360,82 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
   @media (prefers-reduced-motion: reduce) { .rot span:first-child { opacity: 1; } }
 
   /* The apps: one grid with shared borders (no gaps), three across on a wide screen */
-  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); border-top: 1px solid var(--line-2); }
-  .card { position: relative; display: flex; flex-direction: column; background: var(--card); border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); transition: background-color .35s; }
-  .card::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--c); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); z-index: 2; }
-  .card:hover { background: color-mix(in srgb, var(--c) 4%, var(--card)); }
-  .card:hover::before { transform: none; }
-  .card-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line-2); background: color-mix(in srgb, var(--c) 6%, var(--paper)); }
-  .card-shot > img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
-  .card:hover .card-shot > img { transform: scale(1.05); }
-  .noshot { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent) 1px, transparent 1px); background-size: 24px 24px; }
-  .card-glyph { position: absolute; right: 10px; bottom: 10px; width: 42%; background: var(--card); border: 1px solid var(--line-2); box-shadow: 0 12px 26px -16px rgb(12 26 43 / .5); }
-  .card-glyph :global(.glyph) { background: var(--paper); }
-  .card-body { display: grid; gap: 12px; align-content: start; padding: 18px 20px 20px; flex: 1; }
-  .card-head { display: flex; align-items: center; gap: 10px; }
-  .card-head img { width: 30px; height: 30px; }
-  .card-name { font: 600 20px/1.2 var(--display); letter-spacing: -.015em; }
-  .card-name a:hover { color: var(--c); }
-  .card-head .badge, .card-head .vtag { margin-left: auto; }
-  .vtag { font-size: 10.5px; }
-  .card-tag { color: var(--ink-2); font-size: 15px; }
-  .card-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 10.5px; margin-top: auto; padding-top: 4px; }
-  .card-links a { color: var(--muted); border-bottom: 1px solid var(--line-2); }
-  .card-links a:hover { color: var(--c); border-color: var(--c); }
-  .card.extra { background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 9px), var(--paper); }
-  .card.extra .card-body { align-content: center; padding: 28px; }
-  .card.extra .btn { min-height: 42px; padding: 0 18px; font-size: 11px; }
-  .badge { font-size: 10px; padding: 3px 8px; border: 1px solid currentColor; letter-spacing: .12em; }
-  .badge.stable { color: #1F7A4D; } .badge.beta { color: var(--c); } .badge.alpha { color: #8A5A00; background: color-mix(in srgb, var(--amber) 14%, var(--card)); } .badge.coming-soon { color: var(--muted); }
-  :root[data-theme="dark"] .badge.stable { color: #4CC38A; } :root[data-theme="dark"] .badge.alpha { color: #F0B450; }
+  /* 01: the toolbar and the cards, as in Datum Home */
+  .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 var(--pad) 16px; }
+  .tools .grow { flex: 1; }
+  .seg { display: flex; border: 1px solid var(--line-2); flex-wrap: wrap; }
+  .seg button { background: var(--card); border: 0; border-right: 1px solid var(--line-2); padding: 0 14px; height: 36px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+  .sort { display: flex; align-items: center; gap: 8px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .sort select { height: 36px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); padding: 0 8px; border-radius: 0; font: 500 12px var(--mono); }
+  .find { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line-2); background: var(--card); padding: 0 10px; height: 36px; width: min(260px, 100%); color: var(--muted); }
+  .find input { flex: 1; border: 0; background: none; outline: none; font: 14px var(--sans); color: var(--ink); height: 100%; }
+  .find:focus-within { border-color: var(--ink); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); border-top: 1px solid var(--line-2); }
+  .cards.list { grid-template-columns: 1fr; }
+  .none { padding: 32px var(--pad); color: var(--muted); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .cards.tail { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); border-top: 0; }
+  .homecard, .nextcard { border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); box-shadow: inset 0 3px 0 var(--c); }
+  .homecard { background: var(--card); display: grid; grid-template-rows: auto 1fr; }
+  .homecard .strip, .homecard .htxt { min-width: 0; }
+  .strip { display: flex; align-items: center; gap: 8px; padding: 11px 18px 10px; border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: .08em; }
+  .strip .dim { color: var(--muted); } .strip .grow { flex: 1; }
+  .rec { font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--em); border: 1px solid currentColor; padding: 2px 6px; }
+  .hbody { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 22px; padding: 18px; align-items: start; }
+  .htxt { display: grid; gap: 14px; }
+  .who { display: flex; gap: 12px; align-items: flex-start; }
+  .who img { width: 40px; height: 40px; flex: none; }
+  .who h3 { margin: 0; font: 600 19px/1.2 var(--display); }
+  .who p { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+  .ticks li { position: relative; padding-left: 16px; }
+  .ticks li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; background: var(--amber); }
+  .homecard .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .homecard .btn .dim { opacity: .75; font-weight: 400; }
+  .shot { display: block; border: 1px solid var(--line-2); box-shadow: 0 18px 40px -26px rgb(12 26 43 / .55); background: var(--bg); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .shot .dk { display: none; }
+  :root[data-theme="dark"] .shot .lt { display: none; }
+  :root[data-theme="dark"] .shot .dk { display: block; }
+  .nextcard { background: var(--card); display: grid; grid-template-rows: auto 1fr; }
+  .nextcard .strip a { color: var(--muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+  .nextcard .strip a:hover { color: var(--ink); }
+  .nbody { display: grid; gap: 14px; align-content: center; justify-items: start; padding: 28px; background: radial-gradient(ellipse 70% 60% at 85% 20%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 70%); }
+  .slot { width: 84px; height: 84px; transition: transform .35s var(--ease); }
+  .slot rect { fill: var(--paper); stroke: var(--line-2); stroke-width: 2; stroke-dasharray: 7 6; transition: stroke .3s; }
+  .slot path { fill: none; stroke: var(--muted); stroke-width: 5; stroke-linecap: round; transition: stroke .3s; }
+  .slot .dia { fill: var(--amber); stroke: none; }
+  .nextcard:hover .slot { transform: translateY(-4px) rotate(-3deg); }
+  .nextcard:hover .slot rect { stroke: var(--amber); }
+  .nextcard:hover .slot path:not(.dia) { stroke: var(--ink); }
+  .nextcard h3 { margin: 0; font: 600 19px/1.2 var(--display); }
+  .nextcard p { margin: 0; color: var(--muted); font-size: 14px; max-width: 34ch; }
+  @media (max-width: 980px) { .cards.tail, .hbody { grid-template-columns: 1fr; } }
 
   /* Method: A–D cells; each little drawing draws itself on hover */
-  .steps { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
-  .steps li { display: grid; gap: 10px; align-content: start; padding: 28px var(--pad) 32px; border-right: 1px solid var(--line); transition: background-color .3s; }
-  .steps li:hover { background: var(--paper); }
-  .steps li:last-child { border-right: 0; }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; padding: 0 var(--pad) clamp(32px, 5vw, 64px); }
+  .steps li { display: grid; gap: 10px; align-content: start; padding: 26px 24px 28px; background: var(--card); border: 1px solid var(--line-2); box-shadow: inset 0 3px 0 var(--em); transition: transform .3s var(--ease), box-shadow .3s; }
+  .steps li:hover { transform: translateY(-4px); box-shadow: inset 0 3px 0 var(--em), 0 18px 36px -24px rgb(12 26 43 / .45); }
+  .steps li:nth-child(4) { box-shadow: inset 0 3px 0 var(--amber); }
+  .steps h3 { font-size: 20px; }
   .steps .mono { color: var(--em); font-size: 11px; }
   .steps p { font-size: 14.5px; }
   .steps svg { width: 104px; margin-top: 6px; }
-  .steps svg :is(rect, path, circle) { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .steps svg :is(rect, path, circle) { fill: none; stroke: var(--em); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .steps li:hover svg :is(rect, path, circle) { animation: sketch 1s var(--ease) both; }
   @keyframes sketch { from { stroke-dashoffset: 1; } }
   .steps svg .amber { fill: var(--amber); stroke: none; }
-  @media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } .steps li:nth-child(2) { border-right: 0; } .steps li:nth-child(-n+2) { border-bottom: 1px solid var(--line); } }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } .steps li { border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (max-width: 1000px) { .steps { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
 
   /* Releases: one row per app */
-  .rel li { display: grid; grid-template-columns: 160px 110px 120px 1fr; gap: 16px; align-items: baseline; padding: 18px var(--pad); border-bottom: 1px solid var(--line); transition: background-color .3s; }
-  .rel li:hover { background: var(--paper); }
+  .rel { margin: 0 var(--pad) clamp(32px, 5vw, 64px); padding: 0; list-style: none; background: var(--card); border: 1px solid var(--line-2); }
+  .rel li { display: grid; grid-template-columns: 190px 110px 120px 1fr; gap: 16px; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--line); box-shadow: inset 3px 0 0 var(--c); transition: background-color .3s; }
+  .rel li:hover { background: color-mix(in srgb, var(--c) 5%, var(--card)); }
   .rel li:last-child { border-bottom: 0; }
-  .rel-app { color: var(--c); }
+  .rel-app { color: var(--ink); display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 600; }
+  .rel-v { color: var(--c); }
   .rel-v { font-size: 16px; font-weight: 600; letter-spacing: 0; }
   .rel-v:hover { color: var(--c); }
   .rel-sum { color: var(--ink-2); font-size: 15px; }
@@ -360,21 +444,21 @@ const short = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-G
   /* Card stats: stars, forks, downloads, releases */
 
   /* Release activity */
-  .heat-wrap { border-top: 1px solid var(--line-2); }
-  .heat { display: grid; gap: 4px; }
-  .hrow { display: grid; grid-template-columns: 84px minmax(0, 1fr) 36px; gap: 12px; align-items: center; }
-  .hlab { display: inline-flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--ink-2); }
+  .heat-wrap { margin: 0 var(--pad) clamp(32px, 5vw, 64px); }
+  .heat { display: grid; gap: 8px; }
+  .hrow { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; gap: 14px; align-items: center; }
+  .hlab { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--ink-2); }
   .hlab:hover { color: var(--c); }
   .hlab img { width: 16px; height: 16px; }
-  .hcells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 3px; }
-  .hcells span { position: relative; height: 18px; background: var(--bg-2); }
+  .hcells { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 5px; }
+  .hcells span { position: relative; height: 28px; background: var(--bg-2); }
   .hcells .l1 { background: color-mix(in srgb, var(--c) 30%, var(--card)); }
   .hcells .l2 { background: color-mix(in srgb, var(--c) 55%, var(--card)); }
   .hcells .l3 { background: color-mix(in srgb, var(--c) 78%, var(--card)); }
   .hcells .l4 { background: var(--c); }
   .hrow:not(.hx) .hcells span:hover { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 1; }
   .hrow:not(.hx) .hcells span:hover::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); padding: 5px 8px; white-space: nowrap; font: 600 11px var(--mono); color: var(--on-ink, #fff); background: var(--ink); pointer-events: none; z-index: 3; }
-  .htot { font-size: 11px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .htot { font-size: 14px; letter-spacing: 0; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
   .hx .hcells span { background: none; height: auto; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: visible; }
   .hkey { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); }
   .hkey span { width: 12px; height: 12px; margin-left: 6px; --c: var(--ink-2); }

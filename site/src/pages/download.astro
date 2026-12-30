@@ -1,0 +1,141 @@
+---
+// Download: Datum Home (recommended) and each app on its own, with versions, sizes and checksums, how to check a
+// download, what the installers do, and help when something goes wrong.
+import Base from "../layouts/Base.astro";
+import Rail from "../components/Rail.astro";
+import AppCard from "../components/AppCard.astro";
+import { loadAll, loadHome, fmtDate, fmtSize, familyLogo } from "../lib/github";
+
+const apps = await loadAll();
+const home = await loadHome();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const HOME_REL = "https://github.com/Edgar-Mendonca/Datum/releases";
+const file = (url?: string) => url && /setup\.exe$/i.test(url) ? url.split("/").pop()! : "";
+---
+<Base title="Download Datum" description="Download Datum Home, which installs and updates every Datum app, or each app's installer on its own, with its version, size and SHA-256 checksum.">
+  <section id="top" class="ruled" aria-labelledby="dl-title" data-rail>
+    <div class="frame pad graph">
+      <p class="mono kick">Download</p>
+      <h1 id="dl-title" class="title">Get <span class="it">Datum.</span></h1>
+      <p class="lead">Free and open source (MIT). For Windows 10 and 11. Every installer is built in public by GitHub Actions and published with its SHA-256 checksum. Apps install for your user account, with no administrator rights, and your files stay on your computer.</p>
+    </div>
+  </section>
+
+  <section id="home" class="ruled" aria-labelledby="home-h" data-rail>
+    <div class="frame">
+      <div class="bar glass mono"><span><b>01</b> / Recommended</span><span class="r">One window for every app</span></div>
+      <div class="pick pad">
+        <div>
+          <div class="who"><img src={familyLogo} width="44" height="44" alt="" /><h2 id="home-h" class="h2">Datum Home</h2>{home && <span class="mono muted">v{home.version} · {fmtDate(home.date)}</span>}</div>
+          <p>Installs, updates, opens and removes the Datum apps. It checks for new versions when you open it, never in the background, and runs an installer only after its SHA-256 matches the checksum list of the same release.</p>
+          <ol class="mini">
+            <li>Download and run Datum Home. It installs in seconds for your account.</li>
+            <li>Press Install on the apps you need. Each card shows the file, its size and where it comes from.</li>
+            <li>Open Datum Home now and then: it shows which apps have a new version.</li>
+          </ol>
+        </div>
+        <div class="side">
+          {home ? <a class="btn btn-solid" href={home.download}>Download Datum Home{home.size ? <span class="dim"> · {fmtSize(home.size)}</span> : null}</a> : <span class="btn btn-line" aria-disabled="true">Coming soon</span>}
+          <dl class="facts mono">
+            {home && <div><dt>File</dt><dd>{file(home.download) || "—"}</dd></div>}
+            {home?.sha && <div><dt>SHA-256</dt><dd class="hash">{home.sha}</dd></div>}
+            <div><dt>Built by</dt><dd><a href="https://github.com/Edgar-Mendonca/Datum/attestations">GitHub Actions, with build provenance</a></dd></div>
+            <div><dt>Notes</dt><dd><a href={home?.url ?? HOME_REL}>Release notes</a> · <a href={HOME_REL}>All releases</a></dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="win pad">
+        <img class="lt" src={`${base}/home-window.webp`} width="1860" height="1170" alt="The Datum Home window: installed apps first, each with its version, what is new, its drawing, and Open, Update and … buttons." loading="lazy" decoding="async" />
+        <img class="dk" src={`${base}/home-window-dark.webp`} width="1860" height="1170" alt="" loading="lazy" decoding="async" />
+        <p class="mono cap">Datum Home 0.2 · your apps first, then the rest · Update all shows what changes before it starts</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps" class="ruled" aria-labelledby="apps-h" data-rail>
+    <div class="frame graph">
+      <div class="bar glass mono"><span><b>02</b> / Each app on its own</span><span class="r">Straight from each app's releases</span></div>
+      <div class="pad sec-intro">
+        <h2 id="apps-h" class="h2">Or download <span class="it">one app.</span></h2>
+        <p class="muted">Every app also updates itself from inside its own window. Datum Home is a convenience, not a requirement.</p>
+      </div>
+      <div class="cards list">
+        {apps.map(a => <AppCard a={a} stats={false} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="check" class="ruled" aria-labelledby="check-h" data-rail>
+    <div class="frame">
+      <div class="bar glass mono"><span><b>03</b> / Check a download</span><span class="r">Before you run it</span></div>
+      <div class="two pad">
+        <div>
+          <h2 id="check-h" class="h2">Check it <span class="it">yourself.</span></h2>
+          <p>Each release has a <code>SHA256SUMS.txt</code> beside its installer. In PowerShell, in the folder you downloaded to:</p>
+          <pre class="mono"><code>Get-FileHash .\DatumPlan-0.14.14-setup.exe -Algorithm SHA256</code></pre>
+          <p class="muted">The hash it prints must be the same as the line for that file in the release's <code>SHA256SUMS.txt</code> (and the SHA-256 shown above). If it is not, delete the file and download it again.</p>
+        </div>
+        <div>
+          <h3 class="h3">Why Windows may ask you to confirm</h3>
+          <p class="muted">The installers are not code-signed yet; signing comes with each app's 1.0. Until then Windows SmartScreen may warn about an unknown publisher, and a few virus scanners that judge a file by its shape can flag a new unsigned installer. A matching checksum shows the file is the one GitHub Actions built from the public source; it is not a virus scan. If you are unsure, don't run it, and <a href="https://github.com/Edgar-Mendonca/Datum/issues/new">ask in an issue</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help" class="ruled" aria-labelledby="help-h" data-rail>
+    <div class="frame graph">
+      <div class="bar glass mono"><span><b>04</b> / Install and help</span><span class="r">What the installers do</span></div>
+      <div class="pad">
+        <h2 id="help-h" class="h2">What to <span class="it">expect.</span></h2>
+        <div class="qa">
+          <details open><summary>Where do the apps go?</summary><p>Into your user account's programs folder, with a Start menu entry. No administrator rights are needed, and nothing is installed for other users.</p></details>
+          <details><summary>How do I remove an app?</summary><p>From Datum Home (Uninstall), or from Windows Settings › Apps. Removing an app never touches your files and documents.</p></details>
+          <details><summary>The installer says the app is open</summary><p>Close the app (check the taskbar and the system tray), then press Install or Update again.</p></details>
+          <details><summary>Datum Home cannot reach the site</summary><p>It shows the list of apps from its last check, and installed apps open as usual. New versions show again once you are online.</p></details>
+          <details><summary>Is there a version for macOS or Linux?</summary><p>Not yet: the apps are Windows-only for now. <a href="https://github.com/Edgar-Mendonca/Datum/issues/3">Follow the request for macOS</a>.</p></details>
+          <details><summary>Does anything run in the background or send data?</summary><p>No. There are no accounts and no tracking. Datum Home and the apps check for new versions only when you open them.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Rail items={[["top", "Download"], ["home", "Datum Home"], ["apps", "Each app"], ["check", "Check it"], ["help", "Help"]]} />
+</Base>
+
+<style>
+  .kick { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .title { font: 600 clamp(44px, 6vw, 76px)/1 var(--display); letter-spacing: -.03em; margin: 10px 0 14px; }
+  .lead { max-width: 64ch; }
+  .pick { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; }
+  .who { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+  .who .h2 { margin: 0; }
+  .mini { padding-left: 1.2em; display: grid; gap: 6px; color: var(--muted); }
+  .side { display: grid; gap: 18px; align-content: start; }
+  .side .btn { justify-self: start; }
+  .facts { display: grid; gap: 8px; font-size: 12px; margin: 0; }
+  .facts div { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .facts dt { color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+  .facts dd { margin: 0; text-transform: none; letter-spacing: .02em; }
+  .facts a, .qa a, .two a { color: var(--ink); border-bottom: 1px solid var(--line-2); }
+  .hash { overflow-wrap: anywhere; }
+  .cards { display: grid; border-top: 1px solid var(--line-2); grid-template-columns: 1fr; }
+  .win { padding-top: 0; }
+  .win img { display: block; width: 100%; height: auto; border: 1px solid var(--line-2); box-shadow: 0 24px 50px -30px rgb(12 26 43 / .55); }
+  .win .dk { display: none; }
+  :root[data-theme="dark"] .win .lt { display: none; }
+  :root[data-theme="dark"] .win .dk { display: block; }
+  .cap { font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 10px; }
+
+  .badge { font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--line-2); padding: 2px 6px; color: var(--muted); font-weight: 500; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+  pre { background: var(--card); border: 1px solid var(--line); padding: 12px 14px; overflow-x: auto; font-size: 12.5px; }
+  code { font-family: var(--mono); font-size: .92em; }
+  .qa { display: grid; border-top: 1px solid var(--line); margin-top: 18px; max-width: 860px; }
+  .qa details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+  .qa summary { cursor: pointer; font-weight: 600; }
+  .qa p { color: var(--muted); margin: 8px 0 0; max-width: 70ch; }
+  .pick > *, .two > * { min-width: 0; }
+  @media (max-width: 860px) { .pick, .two { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 640px) {
+        }
+</style>

@@ -14,8 +14,40 @@ const FLOW: Record<string, number> = { guide: 0, workflow: 0, hub: 1, tech: 2, a
 let LANE: string[] = ["hub"];
 const COLS = ["Design guide · how we work", "Hub", "Technology", "Apps", "Decisions", "Source files", "Sessions", "Releases", "Planned · ideas"];
 
-export function start() {
-  const data: Data = JSON.parse(document.getElementById("brain")!.textContent!);
+/** Loads the graph (a separate file, so the page shows at once), then starts the map and fills the list on demand. */
+export async function start() {
+  const src = document.getElementById("brain")?.dataset.src;
+  const tip = document.getElementById("qn");
+  if (tip) tip.textContent = "Loading the network…";
+  let data: Data;
+  try {
+    const r = await fetch(src!);
+    data = await r.json();
+  } catch {
+    if (tip) tip.textContent = "The network could not be loaded. Reload the page to try again.";
+    return;
+  }
+  if (tip) tip.textContent = "";
+  list(data);
+  map(data);
+}
+
+/** The list below the map: each kind's nodes, written when its section is first opened. */
+function list(data: Data) {
+  const esc = (s: string) => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  document.querySelectorAll<HTMLDetailsElement>("details[data-list]").forEach(d => {
+    const fill = () => {
+      if (d.dataset.done) return;
+      d.dataset.done = "1";
+      const nodes = data.nodes.filter(n => n.type === d.dataset.list).sort((a, b) => (a.app ?? "").localeCompare(b.app ?? "") || a.label.localeCompare(b.label));
+      d.querySelector("ul")!.innerHTML = nodes.map(n => `<li><b>${esc(n.label)}</b>${n.app && n.app !== "hub" ? `<span class="mono muted"> · ${esc(n.app)}</span>` : ""}${n.text ? `<p>${esc(n.text.slice(0, 220))}${n.text.length > 220 ? "…" : ""}</p>` : ""}</li>`).join("");
+    };
+    d.addEventListener("toggle", () => d.open && fill());
+    if (d.open) fill();
+  });
+}
+
+function map(data: Data) {
   const canvas = document.getElementById("net") as HTMLCanvasElement;
   const ctx = canvas.getContext("2d")!;
   const $ = (id: string) => document.getElementById(id)!;

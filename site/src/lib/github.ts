@@ -36,8 +36,11 @@ export type App = {
 const ROOT = new URL("../", pathToFileURL(`${process.cwd()}/`));
 const read = (p: string) => readFileSync(new URL(p, ROOT), "utf8");
 const TOKEN = process.env.GITHUB_TOKEN;
+// Offline and preview builds: DATUM_FIXTURE names a JSON file of { "<url>": <answer> } that stands in for GitHub's API.
+const FIXTURE: Record<string, any> | null = process.env.DATUM_FIXTURE ? JSON.parse(readFileSync(process.env.DATUM_FIXTURE, "utf8")) : null;
 
 async function get(url: string, kind: "text" | "json" | "bytes" = "text"): Promise<any> {
+  if (FIXTURE && url in FIXTURE) return kind === "json" ? FIXTURE[url] : typeof FIXTURE[url] === "string" ? FIXTURE[url] : JSON.stringify(FIXTURE[url]);
   try {
     const api = url.startsWith("https://api.github.com/");
     const headers: Record<string, string> = { "User-Agent": "datum-site" };
@@ -63,6 +66,22 @@ const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).to
 const localSvg = (name: string) => existsSync(new URL(`brand/${name}`, ROOT)) ? read(`brand/${name}`) : null;
 export const familyLogo = svgUri(read("brand/datum-icon.svg"));
 
+// Release notes come from each app's CHANGELOG (Markdown). Any HTML written in it is shown as text, never run, and
+// links go only to web pages (https or http), mail addresses or other parts of the site.
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const safeHref = (h: string) => /^(https?:|mailto:|#|\/(?!\/))/i.test(h.trim()) ? h.trim() : null;
+marked.use({
+  renderer: {
+    html: (t: any) => esc(String(t.text ?? t.raw ?? "")),
+    link(this: any, t: any) {
+      const text = this.parser.parseInline(t.tokens);
+      const href = safeHref(String(t.href ?? ""));
+      return href ? `<a href="${esc(href)}"${t.title ? ` title="${esc(String(t.title))}"` : ""}>${text}</a>` : text;
+    },
+    image: (t: any) => esc(String(t.text ?? "")),
+  },
+});
+
 /** Splits a CHANGELOG on "## X.Y.Z — date" headings; the first plain paragraph is the summary. */
 export function parseChangelog(md: string, where = "CHANGELOG"): Section[] {
   const out: Section[] = [];
@@ -75,7 +94,10 @@ export function parseChangelog(md: string, where = "CHANGELOG"): Section[] {
     const first = body.split(/\n\s*\n/)[0] ?? "";
     // The summary is the first plain paragraph, else the first bullet, as plain text.
     const bullet = body.match(/^[-*] (.+)$/m)?.[1] ?? "";
-    const summary = (first && !/^(\*\*|[-*] |#)/.test(first) ? first : bullet).replace(/\s+/g, " ").replace(/\*\*|`/g, "").trim();
+    // A paragraph that opens with a bold title ("**Checked on a real plan.** …") is summed up by that title.
+    const lead = /^\*\*(.+?)\*\*/.exec(first)?.[1];
+    let summary = (lead ?? (first && !/^([-*] |#)/.test(first) ? first : bullet)).replace(/\s+/g, " ").replace(/\*\*|`/g, "").trim();
+    if (summary.length > 240) summary = `${summary.slice(0, 240).replace(/\s+\S*$/, "")}…`;
     out.push({ version: m[1], date: m[2], summary, html: marked.parse(body, { async: false }) as string });
   }
   return out;
@@ -229,6 +251,10 @@ export async function copyShots(dist: URL) {
     home: h && h.sums ? { version: h.version, date: h.date, notes: h.notes, setup: h.download, sums: h.sums, size: h.size ?? 0, page: h.url } : null,
     apps: apps.map(a => ({ id: a.id, name: a.name, repo: a.repo, accent: a.accent, tagline: a.tagline, logo: a.logo, latest: latest(a) })) };
   writeFileSync(new URL("home.json", dist), JSON.stringify(home, null, 1));
+  // The sitemap: every page of the site, for search engines.
+  const site = "https://edgar-mendonca.github.io/Datum";
+  const pages = ["", "download", "verification", "network", ...apps.map(a => `apps/${a.id}`)];
+  writeFileSync(new URL("sitemap.xml", dist), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${site}/${p}</loc></url>`).join("\n")}\n</urlset>\n`);
 }
 
 /** Datum Home, the app that installs and updates the others: its newest release in this repository (tags home-vX.Y.Z). */
@@ -304,8 +330,8 @@ export const fmtNum = (n: number) => n.toLocaleString("en-GB");
 
 /** One day of the family's public numbers (every app, plus the hub repository's stars and Datum Home), from stats/history.json. */
 export type Day = { date: string; downloads: number; releases: number; stars: number };
-/** The daily history for the In use section. A failed read on one day can leave an app out or make it look smaller, so each
- * app's numbers are carried forward and never fall below the day before. Empty when the file is missing. */
+/** The daily history for the In use section. A day on which an app could not be read carries its last numbers forward;
+ * otherwise the numbers are shown as read, so a real fall (a star taken back, a release deleted) shows too. Empty when the file is missing. */
 export function history(): Day[] {
   let days: any[] = [];
   try { days = JSON.parse(read("stats/history.json")).days ?? []; } catch { return []; }
@@ -313,14 +339,14 @@ export function history(): Day[] {
   return days.map(d => {
     for (const [id, v] of Object.entries<any>(d.apps ?? {})) {
       const p = last[id];
-      last[id] = { downloads: Math.max(v.downloads ?? 0, p?.downloads ?? 0), releases: Math.max(v.releases ?? 0, p?.releases ?? 0), stars: Math.max(v.stars ?? 0, p?.stars ?? 0) };
+      last[id] = { downloads: v.downloads ?? p?.downloads ?? 0, releases: v.releases ?? p?.releases ?? 0, stars: v.stars ?? p?.stars ?? 0 };
     }
     const s = (k: "downloads" | "releases" | "stars") => Object.values(last).reduce((n, x) => n + x[k], 0);
     return { date: d.date, downloads: s("downloads"), releases: s("releases"), stars: s("stars") };
   });
 }
 
-/** One app's daily history (carried forward like the family's), for its own page; empty when the app is not in the file. */
+/** One app's daily history (a missing day carried forward, like the family's), for its own page; empty when the app is not in the file. */
 export function appHistory(id: string): Day[] {
   let days: any[] = [];
   try { days = JSON.parse(read("stats/history.json")).days ?? []; } catch { return []; }
@@ -328,7 +354,7 @@ export function appHistory(id: string): Day[] {
   const out: Day[] = [];
   for (const d of days) {
     const v = d.apps?.[id]; if (!v && !p) continue;
-    const day = { date: d.date, downloads: Math.max(v?.downloads ?? 0, p?.downloads ?? 0), releases: Math.max(v?.releases ?? 0, p?.releases ?? 0), stars: Math.max(v?.stars ?? 0, p?.stars ?? 0) };
+    const day = { date: d.date, downloads: v?.downloads ?? p?.downloads ?? 0, releases: v?.releases ?? p?.releases ?? 0, stars: v?.stars ?? p?.stars ?? 0 };
     out.push(day); p = day;
   }
   return out;

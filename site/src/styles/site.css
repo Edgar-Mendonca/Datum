@@ -37,8 +37,8 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--head) + 16px); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 body { margin: 0; color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip;
-  /* Outside the framed column: fine diagonal hatching, as in the margin of a drawing sheet. */
-  background: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 9px) var(--bg); }
+  /* Outside the framed column: plain paper (the hatching was removed in session 56). */
+  background: var(--bg); }
 
 /* The scrollbar: a square ink thumb on a paper track (Firefox takes the colours only). */
 html { scrollbar-color: var(--ink-2) var(--paper); }
@@ -262,3 +262,47 @@ em, .em { font-style: normal; color: var(--em); }
     .wk-x span:nth-child(4n+3) { visibility: hidden; }
   }
 .wk-col .g.one { width: 56%; }
+
+/* ── The user's brighter design (session 56) ───────────────────────────────────────────────────────────────
+   Headings as before (the blue words in serif italic, as in the hero); a nav with the homepage's sections, GitHub and
+   "Get Datum Home"; charts as bright white panels with solid colours; no graph-paper lines: plain paper with a soft
+   light of the family's blue and amber in the corners. */
+.graph { background-image:
+    radial-gradient(ellipse 60% 70% at 100% 0%, color-mix(in srgb, var(--em) 7%, transparent), transparent 70%),
+    radial-gradient(ellipse 45% 60% at 0% 100%, color-mix(in srgb, var(--amber) 9%, transparent), transparent 70%);
+  background-size: auto; background-position: 0 0; }
+.hero .graph { background-image:
+    radial-gradient(ellipse 42% 62% at 76% 52%, color-mix(in srgb, var(--em) 11%, transparent), transparent 72%),
+    radial-gradient(ellipse 30% 40% at 92% 85%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 50% at 8% 10%, color-mix(in srgb, var(--em) 5%, transparent), transparent 70%); }
+
+.head-links { margin-left: 28px; display: flex; align-items: center; gap: 2px; font: 500 14px var(--mono); letter-spacing: 0; }
+.head-links a { padding: 8px 12px; }
+.head-links a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--em); }
+.head-right { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+.gh { display: inline-flex; align-items: center; gap: 8px; font: 500 14px var(--mono); color: var(--ink-2); }
+.gh svg { width: 18px; height: 18px; }
+.gh:hover { color: var(--ink); }
+.theme { margin-left: 0; }
+.get { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; background: var(--ink); color: var(--on-ink); font: 500 14px var(--mono); white-space: nowrap; transition: background-color .2s; }
+.get:hover { background: var(--em); color: #fff; }
+@media (max-width: 1100px) { .head-links a.wide { display: none; } }
+@media (max-width: 640px) { .gh span, .head-links { display: none; } .get { height: 36px; padding: 0 12px; font-size: 12px; } .theme button { width: 26px; height: 26px; } }
+
+.uc .figs { margin: 0 var(--pad) 22px; border: 1px solid var(--line-2); background: var(--card); }
+.charts { gap: 22px; border-top: 0; padding: 0 var(--pad) 22px; }
+.chart { border: 1px solid var(--line-2); padding: 26px 28px 28px; gap: 18px; }
+.chart + .chart { border-left: 1px solid var(--line-2); }
+.chart figcaption { font: 600 14px var(--mono); color: var(--ink); letter-spacing: 0; text-transform: none; }
+.chart figcaption span { font-weight: 400; font-size: 12px; }
+.hbars { gap: 14px; }
+.hbars li { grid-template-columns: 92px minmax(0, 1fr) 96px; }
+.hbars a { font-size: 13px; letter-spacing: 0; text-transform: none; }
+.hbars .num { font-size: 13px; letter-spacing: 0; }
+.glassy .track { height: 18px; background: var(--bg-2); border: 0; }
+.glassy .track span { background: var(--c); border: 0; box-shadow: none; }
+.g { border: 0; background: var(--k); box-shadow: none; }
+.wk-col .g { width: 34%; }
+.key { text-transform: none; letter-spacing: 0; font-size: 13px; }
+@media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .chart + .chart { border-left: 1px solid var(--line-2); border-top: 1px solid var(--line-2); } }
+@media (max-width: 640px) { .chart { padding: 20px 16px; } .hbars li { grid-template-columns: 70px minmax(0, 1fr) 70px; } }
