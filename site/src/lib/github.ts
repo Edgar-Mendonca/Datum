@@ -147,7 +147,12 @@ async function releasesOf(repo: string): Promise<any[] | null> {
 
 async function loadApp(e: any): Promise<App> {
   const raw = (p: string) => `https://raw.githubusercontent.com/${e.repo}/${e.branch ?? "HEAD"}/${p}`;
-  const site = JSON.parse((await get(raw("docs/site.json"))) ?? "null");
+  // A missing, empty or broken site.json never drops the app: its details then come from apps.json, and its releases,
+  // downloads, stars and issues are still read and counted.
+  const siteText: string | null = await get(raw("docs/site.json"));
+  let site: any = null;
+  try { site = siteText?.trim() ? JSON.parse(siteText) : null; } catch { site = null; }
+  if (siteText !== null && !site) console.warn(`[datum] ${e.id}: docs/site.json is empty or not valid JSON; using apps.json for its details`);
   const [md, rels, repo, closed, issues] = await Promise.all([get(raw("CHANGELOG.md")), releasesOf(e.repo),
     get(`https://api.github.com/repos/${e.repo}`, "json"), get(`https://api.github.com/search/issues?q=repo:${e.repo}+is:issue+is:closed&per_page=1`, "json"), issuesOf(e.repo)]);
   const s = site ?? {};

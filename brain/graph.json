@@ -1138,7 +1138,7 @@
    "app": "hub",
    "label": "Session 56 (outside audit of the site and…",
    "date": "2026-12-29",
-   "text": "· The user shared an outside audit (site and Datum Home at 787d26e). Checked every finding against the source: the Home race and self-update findings were real; the version-ordering one was overstated (0.10 > 0.9 already works). Kept the user's own decisions (the changing hero phrase, Stats badges, signing at 1.0, no macOS CI yet); deferred the project workbench, durable job queue, receipts and channels.\n· Built Datum Home 0.1.9 (CHANGELOG there). Checked: npm run check:ui, build:ui, clippy (Linux and the Windows target), cargo test, a Windows release build (cross-compiled); not run on Windows here.\n· Datum Home 0.2.0 built from a mock-up (private preview pages, not in the repo): see the Datum Home line in §1 and home/CHANGELOG.md. Checked: check:ui, build:ui, clippy (Linux and Windows target), cargo test (17 core tests), the window in a browser with a simulated backend at 1240 and 760 px, light and dark; not run on Windows here.\n· The site update (audit fixes, Download and Checks pages) is built and shown as a private preview; held back, not committed, until the user finishes their own design work.\n· A Santa hat on the D of \"Datum\" in the hero, from 1 December to 6 January by the visitor's date (the user's idea, after the redesign).\n· Site redesign pushed after the user's review of seven preview versions (private preview page, not in the repo): see the s56 decision. CLAUDE.md's site rules rewritten to match; FAMILY §1 has Flow's row. Checked: build without a token and with recorded data, Playwright at 1440/1280/375, light and dark, every page: no overflow, no errors.\n· Done (was next): (agreed order): site fixes from the audit (network page loads its graph separately, raw stats without the running maximum, sanitised release notes, \"Look up on VirusTotal\", Flow in FAMILY §1, Home's built-in list from apps.json, social previews and a sitemap); then the design changes the user picks (Datum Home as the hero's first button, features before Activity on app pages, /download and /verification pages).",
+   "text": "· The user shared an outside audit (site and Datum Home at 787d26e). Checked every finding against the source: the Home race and self-update findings were real; the version-ordering one was overstated (0.10 > 0.9 already works). Kept the user's own decisions (the changing hero phrase, Stats badges, signing at 1.0, no macOS CI yet); deferred the project workbench, durable job queue, receipts and channels.\n· Built Datum Home 0.1.9 (CHANGELOG there). Checked: npm run check:ui, build:ui, clippy (Linux and the Windows target), cargo test, a Windows release build (cross-compiled); not run on Windows here.\n· Datum Home 0.2.0 built from a mock-up (private preview pages, not in the repo): see the Datum Home line in §1 and home/CHANGELOG.md. Checked: check:ui, build:ui, clippy (Linux and Windows target), cargo test (17 core tests), the window in a browser with a simulated backend at 1240 and 760 px, light and dark; not run on Windows here.\n· The site update (audit fixes, Download and Checks pages) is built and shown as a private preview; held back, not committed, until the user finishes their own design work.\n· 2027-01-01: the family totals on the site dropped because Plot's docs/site.json was empty (0 bytes) in Plot's repo, and the site then dropped Plot entirely (stars, downloads, releases, issues). Fixed in the hub: a missing, empty or broken site.json now falls back to apps.json and the app's numbers are still counted. Plot's chat asked (paste-in) to restore its site.json.\n· A Santa hat on the D of \"Datum\" in the hero, from 1 December to 6 January by the visitor's date (the user's idea, after the redesign).\n· Site redesign pushed after the user's review of seven preview versions (private preview page, not in the repo): see the s56 decision. CLAUDE.md's site rules rewritten to match; FAMILY §1 has Flow's row. Checked: build without a token and with recorded data, Playwright at 1440/1280/375, light and dark, every page: no overflow, no errors.\n· Done (was next): (agreed order): site fixes from the audit (network page loads its graph separately, raw stats without the running maximum, sanitised release notes, \"Look up on VirusTotal\", Flow in FAMILY §1, Home's built-in list from apps.json, social previews and a sitemap); then the design changes the user picks (Datum Home as the hero's first button, features before Activity on app pages, /download and /verification pages).",
    "url": "https://github.com/Edgar-Mendonca/Datum/blob/HEAD/MEMORY.md"
   },
   {
@@ -9015,6 +9015,16 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot"
   },
   {
+   "id": "plot-v0.7.2",
+   "type": "release",
+   "app": "plot",
+   "label": "Plot 0.7.2",
+   "version": "0.7.2",
+   "date": "2027-01-01",
+   "text": "Bayesian estimate of a mean and SD, and NIST's six MCMC cases: every NIST reference dataset on Help › Verification",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/releases/tag/v0.7.2"
+  },
+  {
    "id": "plot-v0.7.1",
    "type": "release",
    "app": "plot",
@@ -14109,13 +14119,22 @@
    "id": "plot-decision-262",
    "type": "decision",
    "app": "plot",
+   "label": "0.7.2 (B62): PLAN-0.7.1 Part 1",
+   "date": "Session 14",
+   "text": "0.7.2 (B62): PLAN-0.7.1 Part 1\n\nWhy: the user, 2027-01-01",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "plot-decision-263",
+   "type": "decision",
+   "app": "plot",
    "label": "Languages (0.6.0) as Datum Plan: English, 简体中文, 日本語, Français…",
    "date": "2026-12-14",
    "text": "Languages (0.6.0) as Datum Plan: English, 简体中文, 日本語, Français, Español; English by default and never switched by itself; File › Options › Language and View › Language switch at once and are kept with the options (lang, langTerms, langGraphs, langAsked); the first start asks once only when Windows is in one of the four\n\nWhy: The user's request: same as Plan, on a branch of its own, merged when complete.",
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-263",
+   "id": "plot-decision-264",
    "type": "decision",
    "app": "plot",
    "label": "Statistical terms stay English (P value, SD, SEM, CI, R²…",
@@ -14124,7 +14143,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-264",
+   "id": "plot-decision-265",
    "type": "decision",
    "app": "plot",
    "label": "Results come from the engine in English and are translated in…",
@@ -14133,7 +14152,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-265",
+   "id": "plot-decision-266",
    "type": "decision",
    "app": "plot",
    "label": "0.6.1 Classification (B59): the Answer is y = \"rows\" (the row…",
@@ -14142,7 +14161,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-266",
+   "id": "plot-decision-267",
    "type": "decision",
    "app": "plot",
    "label": "Predict New Rows contract (0.6.1 side): mlclass.predict(table…",
@@ -14151,7 +14170,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-267",
+   "id": "plot-decision-268",
    "type": "decision",
    "app": "plot",
    "label": "CRAN unreachable from the build container (e1071 could not be…",
@@ -14160,7 +14179,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Plot/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "plot-decision-268",
+   "id": "plot-decision-269",
    "type": "decision",
    "app": "plot",
    "label": "0.6.2 (B60): machine learning regression, redundancy analysis…",
@@ -25125,6 +25144,16 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe"
   },
   {
+   "id": "pipe-v0.8.9",
+   "type": "release",
+   "app": "pipe",
+   "label": "Pipe 0.8.9",
+   "version": "0.8.9",
+   "date": "2027-01-01",
+   "text": "A review release: everything added since 0.8.1 was reviewed independently, and what it found is fixed.",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/releases/tag/v0.8.9"
+  },
+  {
    "id": "pipe-v0.8.8",
    "type": "release",
    "app": "pipe",
@@ -26890,8 +26919,8 @@
    "app": "pipe",
    "label": "0.8.9 Review",
    "version": "0.8.9",
-   "when": "Next",
-   "text": "The audit leftovers reviewed independently; the largest files split",
+   "when": "Done",
+   "text": "Everything since 0.8.1 reviewed independently, and its findings fixed\nA check of every window command against the real shell",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
@@ -26900,7 +26929,7 @@
    "app": "pipe",
    "label": "0.8.10–0.8.16 Instruments",
    "version": "0.8.10–0.8.16",
-   "when": "Planned",
+   "when": "Next",
    "text": "Orifice plates (ISO 5167-2 equations)\nRestriction orifices\nRelief valve sizing (API 520 Part I equations), inlet loss and back pressure\nControl valve sizing (IEC 60534-2-1 equations)\nIn the stress report and on the piping; reviewed",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
@@ -27045,13 +27074,13 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/crates/core/src/code.rs"
   },
   {
-   "id": "pipe-file-crates-core-src-solve-rs",
+   "id": "pipe-file-crates-core-src-solve",
    "type": "file",
    "app": "pipe",
-   "label": "solve.rs",
-   "path": "crates/core/src/solve.rs",
-   "text": "The analysis: parts (sections, weights, strains, SIFs), assembly, supports (rigid axis-aligned ones held exactly with imposed displacements as prescribed values; skewed or flexible ones as springs), basic loads, every case solved together, ranges as differences, forces in local axes, reactions, code stresses per segment end, nozzle loads in nozzle axes, minimum wall, the equilibrium check",
-   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/crates/core/src/solve.rs"
+   "label": "",
+   "path": "crates/core/src/solve/",
+   "text": "mod.rs the analysis (solve_model, still one long function), types.rs the results' types, conditional.rs the conditional supports (gaps, friction, soil, slip joints), split in 0.8.9 with identical results. The analysis: parts (sections, weights, strains, SIFs), assembly, supports (rigid axis-aligned ones held exactly with imposed displacements as prescribed values; skewed or flexible ones as springs), basic loads, every case solved together, ranges as differences, forces in local axes, reactions, code stresses per segment end, nozzle loads in nozzle axes, minimum wall, the equilibrium check",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/crates/core/src/solve/"
   },
   {
    "id": "pipe-file-crates-core-src-relief-rs",
@@ -27417,13 +27446,22 @@
    "id": "pipe-decision-0",
    "type": "decision",
    "app": "pipe",
+   "label": "Independent review of 0.8.2–0.8.8, findings fixed: Chapter IX…",
+   "date": "0.8.9",
+   "text": "Independent review of 0.8.2–0.8.8, findings fixed: Chapter IX factor Settings.k9 (1.155 default, or 1; editions differ: the owner's research file quotes 2024 without it, the reviewer found it in 2016) and process code only; a test row passes only when every limit that applies ran (not_checked → None; rating limit only on lines with flanges/valves, else info); ST/S ≤ 6.5; pneumatic with no design pressure has no range; pneumatic HYD case empty; an external row with the code check applicable but not run is None in the engine; compare lists every setting the analysis reads, and notes a hash difference it cannot name. Examples: every process example with a test pressure gets the HYD case in examples::get (owner's choice; bench 42 now lists HYD among the design cases), tank and header get example flange ratings (the header's 8\" joint fails leakage under the anchored header's thrust, so only its valve is rated). tests_ui/bridge.cjs checks every window call against the shell's commands and parameters. solve.rs → solve/{mod,types,conditional}.rs (results identical, fixture diffed)\n\nWhy: The review release the owner planned; examples open fully checked",
+   "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
+  },
+  {
+   "id": "pipe-decision-1",
+   "type": "decision",
+   "app": "pipe",
    "label": "pressure.rs: external pressure at minimum wall (vacuum, jacket…",
    "date": "0.8.8",
    "text": "pressure.rs: external pressure at minimum wall (vacuum, jacket p − core p per case, the core empty in the jacket's test, a jacket under vacuum): von Mises finite-length elastic collapse (n searched; no stiffener = long tube; supports are never stiffeners), DNV-ST-F101 cubic as a screening (pc / factor 3), UG-28(c) only with the user's A/B (else not checked; the window reads INCOMPLETE, the strip counts it). Pressure test per line condition (process code only): 1.5 P max(1, ST/S) (no 6.5 cap), limits referred to the highest point less water head: Lamé hoop yield, longitudinal yield from the HYD case's forces (no SIF), 1.5 × flange rating; pneumatic 1.1P to min(1.33P, 0.9 limit). Thick wall: D/6 or P/(SE) > 0.385 (process only) → special consideration with Lamé; Chapter IX eq. 34a as an option (co = 0). Material.sy (yield table, user values; old files read empty → not checked)\n\nWhy: The audit's external pressure, test and thick-wall items; research files 11 and 12, every number reproduced independently by the lead",
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-1",
+   "id": "pipe-decision-2",
    "type": "decision",
    "app": "pipe",
    "label": "import::pcf returns Reconcile (counts file vs model, pipe…",
@@ -27432,7 +27470,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-2",
+   "id": "pipe-decision-3",
    "type": "decision",
    "app": "pipe",
    "label": "schedule.rs: loads on the steel = −(load on the pipe), global…",
@@ -27441,7 +27479,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-3",
+   "id": "pipe-decision-4",
    "type": "decision",
    "app": "pipe",
    "label": "preflight.rs (Issue { group, severity, text, node, element }…",
@@ -27450,7 +27488,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-4",
+   "id": "pipe-decision-5",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.modal_state (0 installed, default; n = as OPEn left…",
@@ -27459,7 +27497,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-5",
+   "id": "pipe-decision-6",
    "type": "decision",
    "app": "pipe",
    "label": "Load.pattern (0 = with the weight, 1–9 = Fk, N_PAT)…",
@@ -27468,7 +27506,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-6",
+   "id": "pipe-decision-7",
    "type": "decision",
    "app": "pipe",
    "label": "Newer-edition fitting factors (B31J) stay the user's inputs…",
@@ -27477,7 +27515,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-7",
+   "id": "pipe-decision-8",
    "type": "decision",
    "app": "pipe",
    "label": "A nozzle's connection (solve::nozzle_holders): the anchors at…",
@@ -27486,7 +27524,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-8",
+   "id": "pipe-decision-9",
    "type": "decision",
    "app": "pipe",
    "label": "The audit's open items go first as 0.8.2–0.8.9 (no outside…",
@@ -27495,7 +27533,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-9",
+   "id": "pipe-decision-10",
    "type": "decision",
    "app": "pipe",
    "label": "Research the owner gathers with an outside tool (as .md and…",
@@ -27504,7 +27542,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-10",
+   "id": "pipe-decision-11",
    "type": "decision",
    "app": "pipe",
    "label": "Fluids live in Model.fluids (fluid::Fluid, numbered by…",
@@ -27513,7 +27551,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-11",
+   "id": "pipe-decision-12",
    "type": "decision",
    "app": "pipe",
    "label": "0.8 grows by small 0.8.x releases until the owner is satisfied…",
@@ -27522,7 +27560,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-12",
+   "id": "pipe-decision-13",
    "type": "decision",
    "app": "pipe",
    "label": "Independent review (a fresh reviewer, the code only) of…",
@@ -27531,7 +27569,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-13",
+   "id": "pipe-decision-14",
    "type": "decision",
    "app": "pipe",
    "label": "Dynamic subdivision inside solve.rs only: after a first modal…",
@@ -27540,7 +27578,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-14",
+   "id": "pipe-decision-15",
    "type": "decision",
    "app": "pipe",
    "label": "The validation report is engine HTML (validation.rs, scope and…",
@@ -27549,7 +27587,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-15",
+   "id": "pipe-decision-16",
    "type": "decision",
    "app": "pipe",
    "label": "Occasional cases for every used operating case: case 1 keeps…",
@@ -27558,7 +27596,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-16",
+   "id": "pipe-decision-17",
    "type": "decision",
    "app": "pipe",
    "label": "Hot-modulus loads as a result (Results.hot), not a re-solve: R…",
@@ -27567,7 +27605,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-17",
+   "id": "pipe-decision-18",
    "type": "decision",
    "app": "pipe",
    "label": "Overrides live on the element (Element.sif: Option<SifOver…",
@@ -27576,7 +27614,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-18",
+   "id": "pipe-decision-19",
    "type": "decision",
    "app": "pipe",
    "label": "0.8.0 split into 0.7.27 (basis), 0.7.28 (SIF and k overrides…",
@@ -27585,7 +27623,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-19",
+   "id": "pipe-decision-20",
    "type": "decision",
    "app": "pipe",
    "label": "basis.rs builds the report's basis from the model…",
@@ -27594,7 +27632,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-20",
+   "id": "pipe-decision-21",
    "type": "decision",
    "app": "pipe",
    "label": "Spectrum (per mode) and harmonic (real and imaginary parts)…",
@@ -27603,7 +27641,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-21",
+   "id": "pipe-decision-22",
    "type": "decision",
    "app": "pipe",
    "label": "No automatic subdivision for modes (the eigen solver has a…",
@@ -27612,7 +27650,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-22",
+   "id": "pipe-decision-23",
    "type": "decision",
    "app": "pipe",
    "label": "Updater: release_files (installer and SHA256SUMS.txt of the…",
@@ -27621,7 +27659,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-23",
+   "id": "pipe-decision-24",
    "type": "decision",
    "app": "pipe",
    "label": "A repaired file opens with no path and unsaved; check refuses…",
@@ -27630,7 +27668,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-24",
+   "id": "pipe-decision-25",
    "type": "decision",
    "app": "pipe",
    "label": "Interior stresses by recovery, not subdivision: raw_mid holds…",
@@ -27639,7 +27677,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-25",
+   "id": "pipe-decision-26",
    "type": "decision",
    "app": "pipe",
    "label": "Every pair of operating cases is a range; SUS (t 0, p n) takes…",
@@ -27648,7 +27686,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-26",
+   "id": "pipe-decision-27",
    "type": "decision",
    "app": "pipe",
    "label": "Wind on straight pipe is q + dq τ/L (Elem::loads_varying…",
@@ -27657,7 +27695,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-27",
+   "id": "pipe-decision-28",
    "type": "decision",
    "app": "pipe",
    "label": "Conflicting prescribed movements on one rigid DOF are an…",
@@ -27666,7 +27704,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-28",
+   "id": "pipe-decision-29",
    "type": "decision",
    "app": "pipe",
    "label": "Family rule (owner, 2026-12-27): no commercial software names…",
@@ -27675,7 +27713,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-29",
+   "id": "pipe-decision-30",
    "type": "decision",
    "app": "pipe",
    "label": "An external audit of 0.7.23 (owner's, private, not in the…",
@@ -27684,7 +27722,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-30",
+   "id": "pipe-decision-31",
    "type": "decision",
    "app": "pipe",
    "label": "Three-state checks: pass: Option<bool> with missing reasons…",
@@ -27693,7 +27731,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-31",
+   "id": "pipe-decision-32",
    "type": "decision",
    "app": "pipe",
    "label": "Allowables are refused above their table's last temperature…",
@@ -27702,7 +27740,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-32",
+   "id": "pipe-decision-33",
    "type": "decision",
    "app": "pipe",
    "label": "\"Stabilized\" (open supports with 1 N/mm) stays valid with a…",
@@ -27711,7 +27749,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-33",
+   "id": "pipe-decision-34",
    "type": "decision",
    "app": "pipe",
    "label": "The report builder copies Datum Mesh's (0.10.21: sections…",
@@ -27720,7 +27758,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-34",
+   "id": "pipe-decision-35",
    "type": "decision",
    "app": "pipe",
    "label": "Section keys: cover (always first), contents (off by default)…",
@@ -27729,7 +27767,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-35",
+   "id": "pipe-decision-36",
    "type": "decision",
    "app": "pipe",
    "label": "\"What was checked, and what was not\" lists only checks that…",
@@ -27738,7 +27776,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-36",
+   "id": "pipe-decision-37",
    "type": "decision",
    "app": "pipe",
    "label": "A SetReport (and an undo that changes only the report) does…",
@@ -27747,7 +27785,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-37",
+   "id": "pipe-decision-38",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel part edits go through setParts(parts, to) in…",
@@ -27756,7 +27794,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-38",
+   "id": "pipe-decision-39",
    "type": "decision",
    "app": "pipe",
    "label": "Thermowell damping must be > 0 (repair sets 0.0005 with a…",
@@ -27765,7 +27803,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-39",
+   "id": "pipe-decision-40",
    "type": "decision",
    "app": "pipe",
    "label": "PCF elbows: R = min(tangents) / tan(θ/2); sizes by size_of…",
@@ -27774,7 +27812,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-40",
+   "id": "pipe-decision-41",
    "type": "decision",
    "app": "pipe",
    "label": "The 3D view sets near/far from the camera distance on every…",
@@ -27783,7 +27821,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-41",
+   "id": "pipe-decision-42",
    "type": "decision",
    "app": "pipe",
    "label": "Commands that read the model call commit() (blur the focused…",
@@ -27792,7 +27830,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-42",
+   "id": "pipe-decision-43",
    "type": "decision",
    "app": "pipe",
    "label": "One remap_nodes for every item on a node; finish unlinks…",
@@ -27801,7 +27839,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-43",
+   "id": "pipe-decision-44",
    "type": "decision",
    "app": "pipe",
    "label": "Saves through write_whole (.saving then rename); a discarded…",
@@ -27810,7 +27848,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-44",
+   "id": "pipe-decision-45",
    "type": "decision",
    "app": "pipe",
    "label": "Doc numbers its states (state, undo_n, redo_n, saved)…",
@@ -27819,7 +27857,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-45",
+   "id": "pipe-decision-46",
    "type": "decision",
    "app": "pipe",
    "label": "Supports with friction at one point settle as one contact…",
@@ -27828,7 +27866,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-46",
+   "id": "pipe-decision-47",
    "type": "decision",
    "app": "pipe",
    "label": "Two different nodes at one place are separate points (with a…",
@@ -27837,7 +27875,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-47",
+   "id": "pipe-decision-48",
    "type": "decision",
    "app": "pipe",
    "label": "Non-algebraic combinations combine each segment end's forces…",
@@ -27846,7 +27884,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-48",
+   "id": "pipe-decision-49",
    "type": "decision",
    "app": "pipe",
    "label": "The window ties every solve to a generation counter (edits and…",
@@ -27855,7 +27893,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-49",
+   "id": "pipe-decision-50",
    "type": "decision",
    "app": "pipe",
    "label": "3D symbols are sized from the largest pipe at their node…",
@@ -27864,7 +27902,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-50",
+   "id": "pipe-decision-51",
    "type": "decision",
    "app": "pipe",
    "label": "Audit plan: 0.7.19–0.7.22 fix the 47 audit findings worst…",
@@ -27873,7 +27911,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-51",
+   "id": "pipe-decision-52",
    "type": "decision",
    "app": "pipe",
    "label": "The isometric's CAD export is drawn by the engine (isocad.rs)…",
@@ -27882,7 +27920,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-52",
+   "id": "pipe-decision-53",
    "type": "decision",
    "app": "pipe",
    "label": "DXF: a hand-written R12 (AC1009) ASCII writer following Datum…",
@@ -27891,7 +27929,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-53",
+   "id": "pipe-decision-54",
    "type": "decision",
    "app": "pipe",
    "label": "Thermowells calculate using the published equations of ASME…",
@@ -27900,7 +27938,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-54",
+   "id": "pipe-decision-55",
    "type": "decision",
    "app": "pipe",
    "label": "New thermowell fields default to the old meaning (mount…",
@@ -27909,7 +27947,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-55",
+   "id": "pipe-decision-56",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.spectrum [(Hz, g)], rs_dir, damping (0.05); in…",
@@ -27918,7 +27956,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-56",
+   "id": "pipe-decision-57",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.harmonic: Option<Harmonic{node, f, m, freq}>; after…",
@@ -27927,7 +27965,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-57",
+   "id": "pipe-decision-58",
    "type": "decision",
    "app": "pipe",
    "label": "Element.cold (m, straight pipe only, < L/10) as an initial…",
@@ -27936,7 +27974,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-58",
+   "id": "pipe-decision-59",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.code: PipingCode (serde \"b31.3\"/\"b31.1\", default…",
@@ -27945,7 +27983,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-59",
+   "id": "pipe-decision-60",
    "type": "decision",
    "app": "pipe",
    "label": "PipingCode::European (\"en13480\"): σ1, σ2, σ3 by the power-code…",
@@ -27954,7 +27992,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-60",
+   "id": "pipe-decision-61",
    "type": "decision",
    "app": "pipe",
    "label": "soil.rs: Soil (depth to centre, γ, φ, c, f, α, yield…",
@@ -27963,7 +28001,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-61",
+   "id": "pipe-decision-62",
    "type": "decision",
    "app": "pipe",
    "label": "vessel::Rules (\"default\"/\"en13445\") per vessel; pressure_by…",
@@ -27972,7 +28010,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-62",
+   "id": "pipe-decision-63",
    "type": "decision",
    "app": "pipe",
    "label": "rstate.modeNo (cleared on load); the 3D view takes the mode's…",
@@ -27981,7 +28019,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-63",
+   "id": "pipe-decision-64",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.modes (0 = off); System::modes subspace iteration (q…",
@@ -27990,7 +28028,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-64",
+   "id": "pipe-decision-65",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.pe, ext_fs (3), ring_spacing, ring_i; cylinder_collapse…",
@@ -27999,7 +28037,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-65",
+   "id": "pipe-decision-66",
    "type": "decision",
    "app": "pipe",
    "label": "VNozzle.link = a piping Nozzle id; vessel::link_checks(m…",
@@ -28008,7 +28046,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-66",
+   "id": "pipe-decision-67",
    "type": "decision",
    "app": "pipe",
    "label": "Fixed: the 3D view's cleanup now calls forceContextLoss() and…",
@@ -28017,7 +28055,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-67",
+   "id": "pipe-decision-68",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.lifting (Lifting: lugs and trunnions, impact, Sy) and…",
@@ -28026,7 +28064,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-68",
+   "id": "pipe-decision-69",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.flanges (BodyFlange): ring (loose, Y Mo/(t² B), Y =…",
@@ -28035,7 +28073,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-69",
+   "id": "pipe-decision-70",
    "type": "decision",
    "app": "pipe",
    "label": "Fixed: the nozzle editor multiplied the library's sizes…",
@@ -28044,7 +28082,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-70",
+   "id": "pipe-decision-71",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.skirt (Skirt), wind_cd (0.7), wind_dfac (1.2), seis…",
@@ -28053,7 +28091,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-71",
+   "id": "pipe-decision-72",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.saddles (Saddles: a, θ, b, welded, rings); zick_k from…",
@@ -28062,7 +28100,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-72",
+   "id": "pipe-decision-73",
    "type": "decision",
    "app": "pipe",
    "label": "Small openings exempt from the area calculation (finished d ≤…",
@@ -28071,7 +28109,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-73",
+   "id": "pipe-decision-74",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel.nozzles (VNozzle: part, pos, angle, nps, od, t, pipe…",
@@ -28080,7 +28118,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-74",
+   "id": "pipe-decision-75",
    "type": "decision",
    "app": "pipe",
    "label": "vessel.rs: Vessel (design data, parts bottom→top), Part (kind…",
@@ -28089,7 +28127,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-75",
+   "id": "pipe-decision-76",
    "type": "decision",
    "app": "pipe",
    "label": "Heads only first or last; cones up to 30° half angle…",
@@ -28098,7 +28136,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-76",
+   "id": "pipe-decision-77",
    "type": "decision",
    "app": "pipe",
    "label": "The window's edit and load hooks are lists (every hook runs)",
@@ -28107,7 +28145,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-77",
+   "id": "pipe-decision-78",
    "type": "decision",
    "app": "pipe",
    "label": "Owner, later on 2026-11-01: the vessel formulas may be taken…",
@@ -28116,7 +28154,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-78",
+   "id": "pipe-decision-79",
    "type": "decision",
    "app": "pipe",
    "label": "Source audit: piping equations from published papers (von…",
@@ -28125,7 +28163,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-79",
+   "id": "pipe-decision-80",
    "type": "decision",
    "app": "pipe",
    "label": "Owner's rules, 2026-11-01. (1) One app: everything (piping…",
@@ -28134,7 +28172,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-80",
+   "id": "pipe-decision-81",
    "type": "decision",
    "app": "pipe",
    "label": "First rule (owner, 2026-11-01): never compare Datum Pipe with…",
@@ -28143,7 +28181,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-81",
+   "id": "pipe-decision-82",
    "type": "decision",
    "app": "pipe",
    "label": "Vessel nozzle local stresses are not implemented: the methods…",
@@ -28152,7 +28190,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-82",
+   "id": "pipe-decision-83",
    "type": "decision",
    "app": "pipe",
    "label": "Nozzle.stiff [axial, shear, torsion, longitudinal bending…",
@@ -28161,7 +28199,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-83",
+   "id": "pipe-decision-84",
    "type": "decision",
    "app": "pipe",
    "label": "Comp::Bellows(Bellows) (axial, lateral, angular, torsion…",
@@ -28170,7 +28208,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-84",
+   "id": "pipe-decision-85",
    "type": "decision",
    "app": "pipe",
    "label": "Untied thrust P·A at both ends (cases with pressure 1–3 and…",
@@ -28179,7 +28217,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-85",
+   "id": "pipe-decision-86",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.wind_profile [(Y, Pa)] interpolated and held beyond…",
@@ -28188,7 +28226,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-86",
+   "id": "pipe-decision-87",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.occ_both (default false, so old files keep their…",
@@ -28197,7 +28235,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-87",
+   "id": "pipe-decision-88",
    "type": "decision",
    "app": "pipe",
    "label": "export::pcf writes from the analysis geometry (trimmed…",
@@ -28206,7 +28244,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-88",
+   "id": "pipe-decision-89",
    "type": "decision",
    "app": "pipe",
    "label": "Flange leakage by Kellogg's equivalent pressure (flange.rs)…",
@@ -28215,7 +28253,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-89",
+   "id": "pipe-decision-90",
    "type": "decision",
    "app": "pipe",
    "label": "Relief thrust from first principles (relief.rs): momentum and…",
@@ -28224,7 +28262,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-90",
+   "id": "pipe-decision-91",
    "type": "decision",
    "app": "pipe",
    "label": "Model.reliefs via Op::SetReliefs; a point force at the open…",
@@ -28233,7 +28271,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-91",
+   "id": "pipe-decision-92",
    "type": "decision",
    "app": "pipe",
    "label": "Unchoked exit: pressure term 0, sound speed kept",
@@ -28242,7 +28280,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-92",
+   "id": "pipe-decision-93",
    "type": "decision",
    "app": "pipe",
    "label": "New units mflow, area, speed in the display table",
@@ -28251,7 +28289,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-93",
+   "id": "pipe-decision-94",
    "type": "decision",
    "app": "pipe",
    "label": "No flange check in the hydrotest (and none in ranges)",
@@ -28260,7 +28298,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-94",
+   "id": "pipe-decision-95",
    "type": "decision",
    "app": "pipe",
    "label": "Model.equipment (equip.rs), edited whole with Op::SetEquipment…",
@@ -28269,7 +28307,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-95",
+   "id": "pipe-decision-96",
    "type": "decision",
    "app": "pipe",
    "label": "Turbines and compressors: the criteria as equations with every…",
@@ -28278,7 +28316,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-96",
+   "id": "pipe-decision-97",
    "type": "decision",
    "app": "pipe",
    "label": "Pumps: components and resultants against the user's table…",
@@ -28287,7 +28325,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-97",
+   "id": "pipe-decision-98",
    "type": "decision",
    "app": "pipe",
    "label": "Equipment is checked in Sum cases only (not ranges); a case…",
@@ -28296,7 +28334,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-98",
+   "id": "pipe-decision-99",
    "type": "decision",
    "app": "pipe",
    "label": "Over 64 supports with friction (EXACT_FRICS), sliding forces…",
@@ -28305,7 +28343,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-99",
+   "id": "pipe-decision-100",
    "type": "decision",
    "app": "pipe",
    "label": "The element table draws only the rows in view (25 px rows, 15…",
@@ -28314,7 +28352,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-100",
+   "id": "pipe-decision-101",
    "type": "decision",
    "app": "pipe",
    "label": "The 3D view merges every still mesh sharing a material into…",
@@ -28323,7 +28361,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-101",
+   "id": "pipe-decision-102",
    "type": "decision",
    "app": "pipe",
    "label": "The grey blocks in the 3D view under the test display…",
@@ -28332,7 +28370,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-102",
+   "id": "pipe-decision-103",
    "type": "decision",
    "app": "pipe",
    "label": "The sparse solver marks a mechanism with the free unknown…",
@@ -28341,7 +28379,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-103",
+   "id": "pipe-decision-104",
    "type": "decision",
    "app": "pipe",
    "label": "Analyze automatically is a per-user option (on by default)…",
@@ -28350,7 +28388,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-104",
+   "id": "pipe-decision-105",
    "type": "decision",
    "app": "pipe",
    "label": "Typed units: the engine sends every unit symbol with its…",
@@ -28359,7 +28397,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-105",
+   "id": "pipe-decision-106",
    "type": "decision",
    "app": "pipe",
    "label": "3D view: right-click menus; a node within 14 px of the pointer…",
@@ -28368,7 +28406,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-106",
+   "id": "pipe-decision-107",
    "type": "decision",
    "app": "pipe",
    "label": "Stage 0.3 split into 0.2.1–0.2.6 with 0.3.0 as the milestone…",
@@ -28377,7 +28415,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-107",
+   "id": "pipe-decision-108",
    "type": "decision",
    "app": "pipe",
    "label": "Touching one-way or gapped supports held exactly on one…",
@@ -28386,7 +28424,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-108",
+   "id": "pipe-decision-109",
    "type": "decision",
    "app": "pipe",
    "label": "A custom bend radius ≤ D/2 is refused by check (and repaired…",
@@ -28395,7 +28433,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-109",
+   "id": "pipe-decision-110",
    "type": "decision",
    "app": "pipe",
    "label": "Hanger travel = the pipe's movement minus the hanger's own…",
@@ -28404,7 +28442,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-110",
+   "id": "pipe-decision-111",
    "type": "decision",
    "app": "pipe",
    "label": "The .pcf import splits a piece at any support or olet point…",
@@ -28413,7 +28451,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-111",
+   "id": "pipe-decision-112",
    "type": "decision",
    "app": "pipe",
    "label": "The regulator's piping benchmark problems (NUREG/CR-1677…",
@@ -28422,7 +28460,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-112",
+   "id": "pipe-decision-113",
    "type": "decision",
    "app": "pipe",
    "label": ".pcf import in crates/core/src/import.rs: a new unsaved model…",
@@ -28431,7 +28469,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-113",
+   "id": "pipe-decision-114",
    "type": "decision",
    "app": "pipe",
    "label": "Public words name the format by its extension only (.pcf…",
@@ -28440,7 +28478,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-114",
+   "id": "pipe-decision-115",
    "type": "decision",
    "app": "pipe",
    "label": "SupKind::Hanger { k, cold } (0 in the file); analyze sizes…",
@@ -28449,7 +28487,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-115",
+   "id": "pipe-decision-116",
    "type": "decision",
    "app": "pipe",
    "label": "Choice: the first table row (in the user's order) with H and C…",
@@ -28458,7 +28496,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-116",
+   "id": "pipe-decision-117",
    "type": "decision",
    "app": "pipe",
    "label": "The final solve models a hanger as a Y spring of rate k plus…",
@@ -28467,7 +28505,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-117",
+   "id": "pipe-decision-118",
    "type": "decision",
    "app": "pipe",
    "label": "Settings.springs (default typical_springs(): series A/B/C with…",
@@ -28476,7 +28514,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-118",
+   "id": "pipe-decision-119",
    "type": "decision",
    "app": "pipe",
    "label": "Wind and seismic are model settings (wind_q, wind_cd…",
@@ -28485,7 +28523,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-119",
+   "id": "pipe-decision-120",
    "type": "decision",
    "app": "pipe",
    "label": "Wind per metre = q Cd D (w − (w·t) t) with D over insulation…",
@@ -28494,7 +28532,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-120",
+   "id": "pipe-decision-121",
    "type": "decision",
    "app": "pipe",
    "label": "Recommended: OPE1+WIN / OPE1+SEIS (Sum with wind/seis) and OCC…",
@@ -28503,7 +28541,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-121",
+   "id": "pipe-decision-122",
    "type": "decision",
    "app": "pipe",
    "label": "An occasional range's stress = the largest SUS stress at the…",
@@ -28512,7 +28550,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-122",
+   "id": "pipe-decision-123",
    "type": "decision",
    "app": "pipe",
    "label": "Recipe::Sum.wind/seis and the settings have serde defaults, so…",
@@ -28521,7 +28559,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-123",
+   "id": "pipe-decision-124",
    "type": "decision",
    "app": "pipe",
    "label": "Support.mu on rests, guides, line stops and restraints…",
@@ -28530,7 +28568,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-124",
+   "id": "pipe-decision-125",
    "type": "decision",
    "app": "pipe",
    "label": "Sticking holds the pipe across (exactly along a global axis…",
@@ -28539,7 +28577,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-125",
+   "id": "pipe-decision-126",
    "type": "decision",
    "app": "pipe",
    "label": "A sliding force is solved exactly for each support from its…",
@@ -28548,7 +28586,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-126",
+   "id": "pipe-decision-127",
    "type": "decision",
    "app": "pipe",
    "label": "N is taken from the previous solve (lagged); friction is in…",
@@ -28557,7 +28595,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-127",
+   "id": "pipe-decision-128",
    "type": "decision",
    "app": "pipe",
    "label": "When a case does not settle, the loads returned are those of…",
@@ -28566,7 +28604,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-128",
+   "id": "pipe-decision-129",
    "type": "decision",
    "app": "pipe",
    "label": "The 1500-element speed gate runs without friction; a…",
@@ -28575,7 +28613,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-129",
+   "id": "pipe-decision-130",
    "type": "decision",
    "app": "pipe",
    "label": "Support.one_way (rests) and Support.gap (rests, guides, line…",
@@ -28584,7 +28622,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-130",
+   "id": "pipe-decision-131",
    "type": "decision",
    "app": "pipe",
    "label": "Each Sum case is solved by iteration with its own support…",
@@ -28593,7 +28631,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-131",
+   "id": "pipe-decision-132",
    "type": "decision",
    "app": "pipe",
    "label": "A touching rigid support along a global axis is held exactly…",
@@ -28602,7 +28640,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-132",
+   "id": "pipe-decision-133",
    "type": "decision",
    "app": "pipe",
    "label": "When open gaps leave a mechanism, the open supports get 1 N/mm…",
@@ -28611,7 +28649,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-133",
+   "id": "pipe-decision-134",
    "type": "decision",
    "app": "pipe",
    "label": "Linear-only models keep the one-factorisation path, bit for bit",
@@ -28620,7 +28658,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-134",
+   "id": "pipe-decision-135",
    "type": "decision",
    "app": "pipe",
    "label": "The Windows publisher is \"Datum\" (bundle.publisher in…",
@@ -28629,7 +28667,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-135",
+   "id": "pipe-decision-136",
    "type": "decision",
    "app": "pipe",
    "label": "Public words about the code: \"calculates using the published…",
@@ -28638,7 +28676,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-136",
+   "id": "pipe-decision-137",
    "type": "decision",
    "app": "pipe",
    "label": "Bend wall: an extra check per bend at its intrados with I =…",
@@ -28647,7 +28685,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-137",
+   "id": "pipe-decision-138",
    "type": "decision",
    "app": "pipe",
    "label": "t ≥ D/6 fails the wall check, with a warning, rather than…",
@@ -28656,7 +28694,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-138",
+   "id": "pipe-decision-139",
    "type": "decision",
    "app": "pipe",
    "label": "Ze = π r₂² Ts at a tee's branch end (setting branch_ze, on)…",
@@ -28665,7 +28703,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-139",
+   "id": "pipe-decision-140",
    "type": "decision",
    "app": "pipe",
    "label": "Pressure elongation (setting pressure_elongation, off) is…",
@@ -28674,7 +28712,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-140",
+   "id": "pipe-decision-141",
    "type": "decision",
    "app": "pipe",
    "label": "Two rigid supports holding one direction at a node share its…",
@@ -28683,7 +28721,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-141",
+   "id": "pipe-decision-142",
    "type": "decision",
    "app": "pipe",
    "label": "The 0.2 stage is split into the small releases 0.1.5–0.1.11…",
@@ -28692,7 +28730,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-142",
+   "id": "pipe-decision-143",
    "type": "decision",
    "app": "pipe",
    "label": "Everything in the brief §1 (name, moss accent, identifier…",
@@ -28701,7 +28739,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-143",
+   "id": "pipe-decision-144",
    "type": "decision",
    "app": "pipe",
    "label": "The shell and window are copied from Datum Mesh (Plan's…",
@@ -28710,7 +28748,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-144",
+   "id": "pipe-decision-145",
    "type": "decision",
    "app": "pipe",
    "label": "Y is up; X east, Z south (right-handed). The first node of…",
@@ -28719,7 +28757,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-145",
+   "id": "pipe-decision-146",
    "type": "decision",
    "app": "pipe",
    "label": "Bends and tees are components on the element that ends at…",
@@ -28728,7 +28766,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-146",
+   "id": "pipe-decision-147",
    "type": "decision",
    "app": "pipe",
    "label": "Line conditions are named sets (T1–T3, P1–P3, hydrotest) that…",
@@ -28737,7 +28775,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-147",
+   "id": "pipe-decision-148",
    "type": "decision",
    "app": "pipe",
    "label": "Temperatures are kelvin in the file (SI base), shown in °C or °F",
@@ -28746,7 +28784,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-148",
+   "id": "pipe-decision-149",
    "type": "decision",
    "app": "pipe",
    "label": "Typical allowables are worked out from typical strengths as…",
@@ -28755,7 +28793,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-149",
+   "id": "pipe-decision-150",
    "type": "decision",
    "app": "pipe",
    "label": "Modulus and expansion against temperature: Atlas's room values…",
@@ -28764,7 +28802,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-150",
+   "id": "pipe-decision-151",
    "type": "decision",
    "app": "pipe",
    "label": "The display table comes from the engine (Calc's units), not…",
@@ -28773,7 +28811,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-151",
+   "id": "pipe-decision-152",
    "type": "decision",
    "app": "pipe",
    "label": "SI lengths in mm everywhere; US lengths along the pipe in ft…",
@@ -28782,7 +28820,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-152",
+   "id": "pipe-decision-153",
    "type": "decision",
    "app": "pipe",
    "label": "Load cases are rebuilt after every edit while \"automatic\" is…",
@@ -28791,7 +28829,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-153",
+   "id": "pipe-decision-154",
    "type": "decision",
    "app": "pipe",
    "label": "Every element (straight, arc, reducer, rigid) from its exact…",
@@ -28800,7 +28838,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-154",
+   "id": "pipe-decision-155",
    "type": "decision",
    "app": "pipe",
    "label": "Shear deformation with κ = 0.5 (thin tube); the beam-theory…",
@@ -28809,7 +28847,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-155",
+   "id": "pipe-decision-156",
    "type": "decision",
    "app": "pipe",
    "label": "Rigid supports along global axes hold their degree of freedom…",
@@ -28818,7 +28856,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-156",
+   "id": "pipe-decision-157",
    "type": "decision",
    "app": "pipe",
    "label": "The modulus at the installed temperature for every case…",
@@ -28827,7 +28865,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-157",
+   "id": "pipe-decision-158",
    "type": "decision",
    "app": "pipe",
    "label": "Bend flexibility and SIF pressure corrections use the highest…",
@@ -28836,7 +28874,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-158",
+   "id": "pipe-decision-159",
    "type": "decision",
    "app": "pipe",
    "label": "Rigid elements are 1000 × the pipe's stiffness; their weight…",
@@ -28845,7 +28883,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-159",
+   "id": "pipe-decision-160",
    "type": "decision",
    "app": "pipe",
    "label": "Tee SIFs apply at every segment end on the tee's point, with…",
@@ -28854,7 +28892,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-160",
+   "id": "pipe-decision-161",
    "type": "decision",
    "app": "pipe",
    "label": "The equilibrium check is judged against the larger of the…",
@@ -28863,7 +28901,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-161",
+   "id": "pipe-decision-162",
    "type": "decision",
    "app": "pipe",
    "label": "The window gets the analysis geometry (arcs, points) with…",
@@ -28872,7 +28910,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-162",
+   "id": "pipe-decision-163",
    "type": "decision",
    "app": "pipe",
    "label": "Releases follow the brief's steps, but 0.1.1 already shows…",
@@ -28881,7 +28919,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-163",
+   "id": "pipe-decision-164",
    "type": "decision",
    "app": "pipe",
    "label": "The isometric and the full report (brief step 6) came in…",
@@ -28890,7 +28928,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-164",
+   "id": "pipe-decision-165",
    "type": "decision",
    "app": "pipe",
    "label": "Example supports chosen like a designer would: a line stop…",
@@ -28899,7 +28937,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-165",
+   "id": "pipe-decision-166",
    "type": "decision",
    "app": "pipe",
    "label": "An independent review of the engine (a separate agent, told to…",
@@ -28908,7 +28946,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-166",
+   "id": "pipe-decision-167",
    "type": "decision",
    "app": "pipe",
    "label": "A guide or line stop takes the run through its node (two…",
@@ -28917,7 +28955,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-167",
+   "id": "pipe-decision-168",
    "type": "decision",
    "app": "pipe",
    "label": "Tees take their SIF from the run's pipe and their plane from…",
@@ -28926,7 +28964,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-168",
+   "id": "pipe-decision-169",
    "type": "decision",
    "app": "pipe",
    "label": "Bend SIF pressure correction with the lowest operating…",
@@ -28935,7 +28973,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-169",
+   "id": "pipe-decision-170",
    "type": "decision",
    "app": "pipe",
    "label": "A flexible anchor's stiffness is translational; its rotations…",
@@ -28944,7 +28982,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-170",
+   "id": "pipe-decision-171",
    "type": "decision",
    "app": "pipe",
    "label": "The equilibrium help says what the check proves (loads…",
@@ -28953,7 +28991,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-171",
+   "id": "pipe-decision-172",
    "type": "decision",
    "app": "pipe",
    "label": "The element table keys its rows by position (Solid's Index)…",
@@ -28962,7 +29000,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-172",
+   "id": "pipe-decision-173",
    "type": "decision",
    "app": "pipe",
    "label": "The loop wizard puts the loop in the middle of a straight…",
@@ -28971,7 +29009,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-173",
+   "id": "pipe-decision-174",
    "type": "decision",
    "app": "pipe",
    "label": "Copy Section joins the copy's first node to a chosen node and…",
@@ -28980,7 +29018,7 @@
    "url": "https://github.com/Edgar-Mendonca/Datum-Pipe/blob/HEAD/docs/MEMORY.md"
   },
   {
-   "id": "pipe-decision-174",
+   "id": "pipe-decision-175",
    "type": "decision",
    "app": "pipe",
    "label": "Iso tags: one per element, on its longest line; dimensions…",
@@ -47077,12 +47115,17 @@
    "kind": "then"
   },
   {
+   "source": "plot-v0.7.1",
+   "target": "plot-v0.7.2",
+   "kind": "then"
+  },
+  {
    "source": "app-plot",
-   "target": "plot-v0.7.1",
+   "target": "plot-v0.7.2",
    "kind": "released"
   },
   {
-   "source": "plot-v0.7.1",
+   "source": "plot-v0.7.2",
    "target": "plot-plan-1-0-0",
    "kind": "next"
   },
@@ -49782,14 +49825,14 @@
    "kind": "decided"
   },
   {
-   "source": "plot-decision-262",
-   "target": "app-plan",
-   "kind": "mentions"
-  },
-  {
    "source": "app-plot",
    "target": "plot-decision-263",
    "kind": "decided"
+  },
+  {
+   "source": "plot-decision-263",
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "app-plot",
@@ -49797,14 +49840,14 @@
    "kind": "decided"
   },
   {
-   "source": "plot-decision-264",
-   "target": "app-plan",
-   "kind": "mentions"
-  },
-  {
    "source": "app-plot",
    "target": "plot-decision-265",
    "kind": "decided"
+  },
+  {
+   "source": "plot-decision-265",
+   "target": "app-plan",
+   "kind": "mentions"
   },
   {
    "source": "app-plot",
@@ -49822,7 +49865,12 @@
    "kind": "decided"
   },
   {
-   "source": "plot-decision-268",
+   "source": "app-plot",
+   "target": "plot-decision-269",
+   "kind": "decided"
+  },
+  {
+   "source": "plot-decision-269",
    "target": "tech-numpy",
    "kind": "about"
   },
@@ -60402,12 +60450,17 @@
    "kind": "then"
   },
   {
+   "source": "pipe-v0.8.8",
+   "target": "pipe-v0.8.9",
+   "kind": "then"
+  },
+  {
    "source": "app-pipe",
-   "target": "pipe-v0.8.8",
+   "target": "pipe-v0.8.9",
    "kind": "released"
   },
   {
-   "source": "pipe-v0.8.8",
+   "source": "pipe-v0.8.9",
    "target": "pipe-plan-0-1-5",
    "kind": "next"
   },
@@ -60918,7 +60971,7 @@
   },
   {
    "source": "app-pipe",
-   "target": "pipe-file-crates-core-src-solve-rs",
+   "target": "pipe-file-crates-core-src-solve",
    "kind": "contains"
   },
   {
@@ -61138,7 +61191,7 @@
   },
   {
    "source": "pipe-decision-0",
-   "target": "pipe-v0.8.8",
+   "target": "pipe-v0.8.9",
    "kind": "in"
   },
   {
@@ -61148,7 +61201,7 @@
   },
   {
    "source": "pipe-decision-1",
-   "target": "pipe-v0.8.7",
+   "target": "pipe-v0.8.8",
    "kind": "in"
   },
   {
@@ -61158,7 +61211,7 @@
   },
   {
    "source": "pipe-decision-2",
-   "target": "pipe-v0.8.6",
+   "target": "pipe-v0.8.7",
    "kind": "in"
   },
   {
@@ -61168,13 +61221,8 @@
   },
   {
    "source": "pipe-decision-3",
-   "target": "pipe-v0.8.5",
+   "target": "pipe-v0.8.6",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-3",
-   "target": "pipe-file-ui-src-rstate-ts",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61183,8 +61231,13 @@
   },
   {
    "source": "pipe-decision-4",
-   "target": "pipe-v0.8.4",
+   "target": "pipe-v0.8.5",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-4",
+   "target": "pipe-file-ui-src-rstate-ts",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61193,7 +61246,7 @@
   },
   {
    "source": "pipe-decision-5",
-   "target": "pipe-v0.8.3",
+   "target": "pipe-v0.8.4",
    "kind": "in"
   },
   {
@@ -61202,14 +61255,14 @@
    "kind": "decided"
   },
   {
+   "source": "pipe-decision-6",
+   "target": "pipe-v0.8.3",
+   "kind": "in"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-7",
    "kind": "decided"
-  },
-  {
-   "source": "pipe-decision-7",
-   "target": "pipe-v0.8.2",
-   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -61217,14 +61270,14 @@
    "kind": "decided"
   },
   {
+   "source": "pipe-decision-8",
+   "target": "pipe-v0.8.2",
+   "kind": "in"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-9",
    "kind": "decided"
-  },
-  {
-   "source": "pipe-decision-9",
-   "target": "pipe-v0.8.1",
-   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -61242,14 +61295,14 @@
    "kind": "decided"
   },
   {
+   "source": "pipe-decision-11",
+   "target": "pipe-v0.8.1",
+   "kind": "in"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-12",
    "kind": "decided"
-  },
-  {
-   "source": "pipe-decision-12",
-   "target": "pipe-v0.8.0",
-   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -61258,13 +61311,8 @@
   },
   {
    "source": "pipe-decision-13",
-   "target": "pipe-v0.7.30",
+   "target": "pipe-v0.8.0",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-13",
-   "target": "pipe-file-crates-core-src-solve-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61283,7 +61331,7 @@
   },
   {
    "source": "pipe-decision-15",
-   "target": "pipe-v0.7.29",
+   "target": "pipe-v0.7.30",
    "kind": "in"
   },
   {
@@ -61303,7 +61351,7 @@
   },
   {
    "source": "pipe-decision-17",
-   "target": "pipe-v0.7.28",
+   "target": "pipe-v0.7.29",
    "kind": "in"
   },
   {
@@ -61313,7 +61361,7 @@
   },
   {
    "source": "pipe-decision-18",
-   "target": "pipe-v0.7.27",
+   "target": "pipe-v0.7.28",
    "kind": "in"
   },
   {
@@ -61333,7 +61381,7 @@
   },
   {
    "source": "pipe-decision-20",
-   "target": "pipe-v0.7.26",
+   "target": "pipe-v0.7.27",
    "kind": "in"
   },
   {
@@ -61373,7 +61421,7 @@
   },
   {
    "source": "pipe-decision-24",
-   "target": "pipe-v0.7.25",
+   "target": "pipe-v0.7.26",
    "kind": "in"
   },
   {
@@ -61413,13 +61461,8 @@
   },
   {
    "source": "pipe-decision-28",
-   "target": "pipe-v0.7.24",
+   "target": "pipe-v0.7.25",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-28",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -61430,6 +61473,11 @@
    "source": "pipe-decision-29",
    "target": "pipe-v0.7.24",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-29",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -61468,13 +61516,8 @@
   },
   {
    "source": "pipe-decision-33",
-   "target": "pipe-v0.7.23",
+   "target": "pipe-v0.7.24",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-33",
-   "target": "app-mesh",
-   "kind": "mentions"
   },
   {
    "source": "app-pipe",
@@ -61485,6 +61528,11 @@
    "source": "pipe-decision-34",
    "target": "pipe-v0.7.23",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-34",
+   "target": "app-mesh",
+   "kind": "mentions"
   },
   {
    "source": "app-pipe",
@@ -61513,13 +61561,8 @@
   },
   {
    "source": "pipe-decision-37",
-   "target": "pipe-v0.7.22",
+   "target": "pipe-v0.7.23",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-37",
-   "target": "pipe-file-ui-src-vessel-tsx",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61532,13 +61575,18 @@
    "kind": "in"
   },
   {
+   "source": "pipe-decision-38",
+   "target": "pipe-file-ui-src-vessel-tsx",
+   "kind": "touches"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-39",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-39",
-   "target": "pipe-v0.7.21",
+   "target": "pipe-v0.7.22",
    "kind": "in"
   },
   {
@@ -61558,7 +61606,7 @@
   },
   {
    "source": "pipe-decision-41",
-   "target": "pipe-v0.7.20",
+   "target": "pipe-v0.7.21",
    "kind": "in"
   },
   {
@@ -61598,7 +61646,7 @@
   },
   {
    "source": "pipe-decision-45",
-   "target": "pipe-v0.7.19",
+   "target": "pipe-v0.7.20",
    "kind": "in"
   },
   {
@@ -61658,13 +61706,8 @@
   },
   {
    "source": "pipe-decision-51",
-   "target": "pipe-v0.7.18",
+   "target": "pipe-v0.7.19",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-51",
-   "target": "pipe-file-crates-core-src-isocad-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61677,13 +61720,18 @@
    "kind": "in"
   },
   {
+   "source": "pipe-decision-52",
+   "target": "pipe-file-crates-core-src-isocad-rs",
+   "kind": "touches"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-53",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-53",
-   "target": "pipe-v0.7.17",
+   "target": "pipe-v0.7.18",
    "kind": "in"
   },
   {
@@ -61703,7 +61751,7 @@
   },
   {
    "source": "pipe-decision-55",
-   "target": "pipe-v0.4.3",
+   "target": "pipe-v0.7.17",
    "kind": "in"
   },
   {
@@ -61713,7 +61761,7 @@
   },
   {
    "source": "pipe-decision-56",
-   "target": "pipe-v0.4.4",
+   "target": "pipe-v0.4.3",
    "kind": "in"
   },
   {
@@ -61723,7 +61771,7 @@
   },
   {
    "source": "pipe-decision-57",
-   "target": "pipe-v0.5.1",
+   "target": "pipe-v0.4.4",
    "kind": "in"
   },
   {
@@ -61733,7 +61781,7 @@
   },
   {
    "source": "pipe-decision-58",
-   "target": "pipe-v0.5.2",
+   "target": "pipe-v0.5.1",
    "kind": "in"
   },
   {
@@ -61743,7 +61791,7 @@
   },
   {
    "source": "pipe-decision-59",
-   "target": "pipe-v0.5.3",
+   "target": "pipe-v0.5.2",
    "kind": "in"
   },
   {
@@ -61753,7 +61801,7 @@
   },
   {
    "source": "pipe-decision-60",
-   "target": "pipe-v0.5.4",
+   "target": "pipe-v0.5.3",
    "kind": "in"
   },
   {
@@ -61763,7 +61811,7 @@
   },
   {
    "source": "pipe-decision-61",
-   "target": "pipe-v0.5.5",
+   "target": "pipe-v0.5.4",
    "kind": "in"
   },
   {
@@ -61773,7 +61821,7 @@
   },
   {
    "source": "pipe-decision-62",
-   "target": "pipe-v0.4.2",
+   "target": "pipe-v0.5.5",
    "kind": "in"
   },
   {
@@ -61783,7 +61831,7 @@
   },
   {
    "source": "pipe-decision-63",
-   "target": "pipe-v0.4.1",
+   "target": "pipe-v0.4.2",
    "kind": "in"
   },
   {
@@ -61793,7 +61841,7 @@
   },
   {
    "source": "pipe-decision-64",
-   "target": "pipe-v0.3.8",
+   "target": "pipe-v0.4.1",
    "kind": "in"
   },
   {
@@ -61803,7 +61851,7 @@
   },
   {
    "source": "pipe-decision-65",
-   "target": "pipe-v0.3.7",
+   "target": "pipe-v0.3.8",
    "kind": "in"
   },
   {
@@ -61823,7 +61871,7 @@
   },
   {
    "source": "pipe-decision-67",
-   "target": "pipe-v0.3.6",
+   "target": "pipe-v0.3.7",
    "kind": "in"
   },
   {
@@ -61833,7 +61881,7 @@
   },
   {
    "source": "pipe-decision-68",
-   "target": "pipe-v0.3.5",
+   "target": "pipe-v0.3.6",
    "kind": "in"
   },
   {
@@ -61853,7 +61901,7 @@
   },
   {
    "source": "pipe-decision-70",
-   "target": "pipe-v0.3.4",
+   "target": "pipe-v0.3.5",
    "kind": "in"
   },
   {
@@ -61863,7 +61911,7 @@
   },
   {
    "source": "pipe-decision-71",
-   "target": "pipe-v0.3.3",
+   "target": "pipe-v0.3.4",
    "kind": "in"
   },
   {
@@ -61883,7 +61931,7 @@
   },
   {
    "source": "pipe-decision-73",
-   "target": "pipe-v0.3.2",
+   "target": "pipe-v0.3.3",
    "kind": "in"
   },
   {
@@ -61893,13 +61941,8 @@
   },
   {
    "source": "pipe-decision-74",
-   "target": "pipe-v0.3.1",
+   "target": "pipe-v0.3.2",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-74",
-   "target": "pipe-file-crates-core-src-vessel-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61910,6 +61953,11 @@
    "source": "pipe-decision-75",
    "target": "pipe-v0.3.1",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-75",
+   "target": "pipe-file-crates-core-src-vessel-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -61928,7 +61976,7 @@
   },
   {
    "source": "pipe-decision-77",
-   "target": "pipe-v0.3.0",
+   "target": "pipe-v0.3.1",
    "kind": "in"
   },
   {
@@ -61958,13 +62006,8 @@
   },
   {
    "source": "pipe-decision-80",
-   "target": "pipe-v0.2.6",
+   "target": "pipe-v0.3.0",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-80",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -61975,6 +62018,11 @@
    "source": "pipe-decision-81",
    "target": "pipe-v0.2.6",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-81",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -61993,7 +62041,7 @@
   },
   {
    "source": "pipe-decision-83",
-   "target": "pipe-v0.2.7",
+   "target": "pipe-v0.2.6",
    "kind": "in"
   },
   {
@@ -62013,7 +62061,7 @@
   },
   {
    "source": "pipe-decision-85",
-   "target": "pipe-v0.2.8",
+   "target": "pipe-v0.2.7",
    "kind": "in"
   },
   {
@@ -62033,7 +62081,7 @@
   },
   {
    "source": "pipe-decision-87",
-   "target": "pipe-v0.2.9",
+   "target": "pipe-v0.2.8",
    "kind": "in"
   },
   {
@@ -62043,13 +62091,8 @@
   },
   {
    "source": "pipe-decision-88",
-   "target": "pipe-v0.2.4",
+   "target": "pipe-v0.2.9",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-88",
-   "target": "pipe-file-crates-core-src-flange-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -62058,12 +62101,12 @@
   },
   {
    "source": "pipe-decision-89",
-   "target": "pipe-v0.2.5",
+   "target": "pipe-v0.2.4",
    "kind": "in"
   },
   {
    "source": "pipe-decision-89",
-   "target": "pipe-file-crates-core-src-relief-rs",
+   "target": "pipe-file-crates-core-src-flange-rs",
    "kind": "touches"
   },
   {
@@ -62075,6 +62118,11 @@
    "source": "pipe-decision-90",
    "target": "pipe-v0.2.5",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-90",
+   "target": "pipe-file-crates-core-src-relief-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -62103,7 +62151,7 @@
   },
   {
    "source": "pipe-decision-93",
-   "target": "pipe-v0.2.4",
+   "target": "pipe-v0.2.5",
    "kind": "in"
   },
   {
@@ -62113,7 +62161,7 @@
   },
   {
    "source": "pipe-decision-94",
-   "target": "pipe-v0.2.3",
+   "target": "pipe-v0.2.4",
    "kind": "in"
   },
   {
@@ -62153,7 +62201,7 @@
   },
   {
    "source": "pipe-decision-98",
-   "target": "pipe-v0.2.2",
+   "target": "pipe-v0.2.3",
    "kind": "in"
   },
   {
@@ -62187,19 +62235,19 @@
    "kind": "in"
   },
   {
-   "source": "pipe-decision-101",
-   "target": "tech-xvfb",
-   "kind": "about"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-102",
    "kind": "decided"
   },
   {
    "source": "pipe-decision-102",
-   "target": "pipe-v0.2.1",
+   "target": "pipe-v0.2.2",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-102",
+   "target": "tech-xvfb",
+   "kind": "about"
   },
   {
    "source": "app-pipe",
@@ -62222,11 +62270,6 @@
    "kind": "in"
   },
   {
-   "source": "pipe-decision-104",
-   "target": "pipe-file-ui-src-units-ts",
-   "kind": "touches"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-105",
    "kind": "decided"
@@ -62237,19 +62280,24 @@
    "kind": "in"
   },
   {
+   "source": "pipe-decision-105",
+   "target": "pipe-file-ui-src-units-ts",
+   "kind": "touches"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-106",
    "kind": "decided"
   },
   {
+   "source": "pipe-decision-106",
+   "target": "pipe-v0.2.1",
+   "kind": "in"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-107",
    "kind": "decided"
-  },
-  {
-   "source": "pipe-decision-107",
-   "target": "pipe-v0.2.0",
-   "kind": "in"
   },
   {
    "source": "app-pipe",
@@ -62288,7 +62336,7 @@
   },
   {
    "source": "pipe-decision-111",
-   "target": "pipe-v0.1.11",
+   "target": "pipe-v0.2.0",
    "kind": "in"
   },
   {
@@ -62302,11 +62350,6 @@
    "kind": "in"
   },
   {
-   "source": "pipe-decision-112",
-   "target": "pipe-file-crates-core-src-import-rs",
-   "kind": "touches"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-113",
    "kind": "decided"
@@ -62318,8 +62361,8 @@
   },
   {
    "source": "pipe-decision-113",
-   "target": "hub",
-   "kind": "family-wide"
+   "target": "pipe-file-crates-core-src-import-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -62328,8 +62371,13 @@
   },
   {
    "source": "pipe-decision-114",
-   "target": "pipe-v0.1.10",
+   "target": "pipe-v0.1.11",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-114",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -62368,7 +62416,7 @@
   },
   {
    "source": "pipe-decision-118",
-   "target": "pipe-v0.1.9",
+   "target": "pipe-v0.1.10",
    "kind": "in"
   },
   {
@@ -62418,7 +62466,7 @@
   },
   {
    "source": "pipe-decision-123",
-   "target": "pipe-v0.1.8",
+   "target": "pipe-v0.1.9",
    "kind": "in"
   },
   {
@@ -62478,7 +62526,7 @@
   },
   {
    "source": "pipe-decision-129",
-   "target": "pipe-v0.1.7",
+   "target": "pipe-v0.1.8",
    "kind": "in"
   },
   {
@@ -62528,13 +62576,8 @@
   },
   {
    "source": "pipe-decision-134",
-   "target": "pipe-v0.1.6",
+   "target": "pipe-v0.1.7",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-134",
-   "target": "hub",
-   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -62543,13 +62586,13 @@
   },
   {
    "source": "pipe-decision-135",
-   "target": "pipe-v0.1.5",
+   "target": "pipe-v0.1.6",
    "kind": "in"
   },
   {
    "source": "pipe-decision-135",
-   "target": "pipe-file-ui-src-help-tsx",
-   "kind": "touches"
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -62560,6 +62603,11 @@
    "source": "pipe-decision-136",
    "target": "pipe-v0.1.5",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-136",
+   "target": "pipe-file-ui-src-help-tsx",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -62607,14 +62655,14 @@
    "kind": "decided"
   },
   {
+   "source": "pipe-decision-141",
+   "target": "pipe-v0.1.5",
+   "kind": "in"
+  },
+  {
    "source": "app-pipe",
    "target": "pipe-decision-142",
    "kind": "decided"
-  },
-  {
-   "source": "pipe-decision-142",
-   "target": "tech-rust",
-   "kind": "about"
   },
   {
    "source": "app-pipe",
@@ -62623,18 +62671,8 @@
   },
   {
    "source": "pipe-decision-143",
-   "target": "app-plan",
-   "kind": "mentions"
-  },
-  {
-   "source": "pipe-decision-143",
-   "target": "app-sim",
-   "kind": "mentions"
-  },
-  {
-   "source": "pipe-decision-143",
-   "target": "app-mesh",
-   "kind": "mentions"
+   "target": "tech-rust",
+   "kind": "about"
   },
   {
    "source": "app-pipe",
@@ -62643,8 +62681,18 @@
   },
   {
    "source": "pipe-decision-144",
-   "target": "pipe-v0.1.0",
-   "kind": "in"
+   "target": "app-plan",
+   "kind": "mentions"
+  },
+  {
+   "source": "pipe-decision-144",
+   "target": "app-sim",
+   "kind": "mentions"
+  },
+  {
+   "source": "pipe-decision-144",
+   "target": "app-mesh",
+   "kind": "mentions"
   },
   {
    "source": "app-pipe",
@@ -62677,11 +62725,6 @@
    "kind": "in"
   },
   {
-   "source": "pipe-decision-147",
-   "target": "hub",
-   "kind": "family-wide"
-  },
-  {
    "source": "app-pipe",
    "target": "pipe-decision-148",
    "kind": "decided"
@@ -62708,11 +62751,6 @@
   },
   {
    "source": "pipe-decision-149",
-   "target": "app-atlas",
-   "kind": "mentions"
-  },
-  {
-   "source": "pipe-decision-149",
    "target": "hub",
    "kind": "family-wide"
   },
@@ -62728,8 +62766,13 @@
   },
   {
    "source": "pipe-decision-150",
-   "target": "app-calc",
+   "target": "app-atlas",
    "kind": "mentions"
+  },
+  {
+   "source": "pipe-decision-150",
+   "target": "hub",
+   "kind": "family-wide"
   },
   {
    "source": "app-pipe",
@@ -62740,6 +62783,11 @@
    "source": "pipe-decision-151",
    "target": "pipe-v0.1.0",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-151",
+   "target": "app-calc",
+   "kind": "mentions"
   },
   {
    "source": "app-pipe",
@@ -62758,7 +62806,7 @@
   },
   {
    "source": "pipe-decision-153",
-   "target": "pipe-v0.1.1",
+   "target": "pipe-v0.1.0",
    "kind": "in"
   },
   {
@@ -62858,7 +62906,7 @@
   },
   {
    "source": "pipe-decision-163",
-   "target": "pipe-v0.1.2",
+   "target": "pipe-v0.1.1",
    "kind": "in"
   },
   {
@@ -62878,13 +62926,8 @@
   },
   {
    "source": "pipe-decision-165",
-   "target": "pipe-v0.1.4",
+   "target": "pipe-v0.1.2",
    "kind": "in"
-  },
-  {
-   "source": "pipe-decision-165",
-   "target": "pipe-file-crates-core-src-worked-rs",
-   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -62895,6 +62938,11 @@
    "source": "pipe-decision-166",
    "target": "pipe-v0.1.4",
    "kind": "in"
+  },
+  {
+   "source": "pipe-decision-166",
+   "target": "pipe-file-crates-core-src-worked-rs",
+   "kind": "touches"
   },
   {
    "source": "app-pipe",
@@ -62943,7 +62991,7 @@
   },
   {
    "source": "pipe-decision-171",
-   "target": "pipe-v0.1.3",
+   "target": "pipe-v0.1.4",
    "kind": "in"
   },
   {
@@ -62973,6 +63021,16 @@
   },
   {
    "source": "pipe-decision-174",
+   "target": "pipe-v0.1.3",
+   "kind": "in"
+  },
+  {
+   "source": "app-pipe",
+   "target": "pipe-decision-175",
+   "kind": "decided"
+  },
+  {
+   "source": "pipe-decision-175",
    "target": "pipe-v0.1.2",
    "kind": "in"
   },
